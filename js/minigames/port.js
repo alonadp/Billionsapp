@@ -113,7 +113,7 @@ export default function port(env) {
         cellEls.push({ el, x, y }); gridEl.append(el);
       }
       const mk = (cls, txt, row) => { const m = h('div', { class: 'pt-mark ' + cls }, txt); m.style.top = ((row + 0.5) / n) * 100 + '%'; return m; };
-      wrap.append(gridEl, mk('in', 'ВХОД ▶', r0), mk('out', '▶ ВЫХОД', r1));
+      wrap.append(gridEl, mk('in', 'ВХОД', r0), mk('out', 'ВЫХОД', r1));
       body.append(h('div', { class: 'pt-box' }, wrap, h('p', { class: 'hint' }, 'Тап по клетке — поворот на 90°. Соедини ВХОД с ВЫХОДОМ.')));
       refresh();
     },
@@ -123,7 +123,7 @@ export default function port(env) {
       let coins, rows;
       if (solved) {
         coins = c.baseWin + timeLeftAtSolve * c.perSecLeft + c.effBonus * eff;
-        rows = [['Цепь замкнута', 'да ✔'], ['Осталось времени', timeLeftAtSolve.toFixed(1) + ' с'],
+        rows = [['Цепь замкнута', 'да'], ['Осталось времени', timeLeftAtSolve.toFixed(1) + ' с'],
           ['Поворотов', `${moves} (минимум ${minMoves})`], ['Экономия поворотов', Math.round(eff * 100) + '%']];
       } else {
         coins = c.partialMax * progress;

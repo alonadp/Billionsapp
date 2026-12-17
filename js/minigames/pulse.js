@@ -63,31 +63,31 @@ export default function pulse(env) {
     lo += (mn - pad - lo) * 0.15; hi += (mx + pad - hi) * 0.15;
     const X = t => ((t - t0) / c.windowSec) * (W - 56), Y = p => H - 10 - ((p - lo) / (hi - lo)) * (H - 20);
 
-    ctx.strokeStyle = 'rgba(120,160,220,.12)'; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1; ctx.beginPath();
     for (let i = 1; i < 5; i++) { ctx.moveTo(0, (H / 5) * i); ctx.lineTo(W, (H / 5) * i); }
     ctx.stroke();
     if (pos) {
-      ctx.setLineDash([6, 5]); ctx.strokeStyle = '#ffd24d'; ctx.beginPath();
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = '#d8b46b'; ctx.beginPath();
       ctx.moveTo(0, Y(pos.entry)); ctx.lineTo(W, Y(pos.entry)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#ffd24d'; ctx.font = '11px sans-serif'; ctx.fillText('вход', 6, Y(pos.entry) - 4);
+      ctx.fillStyle = '#d8b46b'; ctx.font = '10px -apple-system,sans-serif'; ctx.fillText('вход', 6, Y(pos.entry) - 4);
     }
     const last = series[series.length - 1], prev = series[Math.max(0, series.length - 6)];
-    const up = last.p >= prev.p, col = up ? '#3dff9a' : '#ff4d6d';
+    const up = last.p >= prev.p, col = up ? '#86d6ae' : '#e8737f';
     const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, up ? 'rgba(61,255,154,.25)' : 'rgba(255,77,109,.25)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    grad.addColorStop(0, up ? 'rgba(134,214,174,.18)' : 'rgba(232,115,127,.18)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.beginPath();
     vis.forEach((s, i) => (i ? ctx.lineTo(X(s.t), Y(s.p)) : ctx.moveTo(X(s.t), Y(s.p))));
-    ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.shadowColor = col; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.shadowColor = col; ctx.shadowBlur = 6; ctx.stroke(); ctx.shadowBlur = 0;
     ctx.lineTo(X(last.t), H); ctx.lineTo(X(vis[0].t), H); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
     ctx.beginPath(); ctx.arc(X(last.t), Y(last.p), 4.5, 0, 7); ctx.fillStyle = col; ctx.fill();
-    ctx.fillStyle = '#e8f1ff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#f1efe9'; ctx.font = '600 13px -apple-system,sans-serif'; ctx.textAlign = 'right';
     ctx.fillText(price.toFixed(2), W - 4, Y(last.p) + 5); ctx.textAlign = 'left';
 
     if (flash) {
       flash.t += 1 / 60; if (flash.t > 1.1) flash = null;
       else {
-        ctx.globalAlpha = 1 - flash.t / 1.1; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillStyle = { good: '#3dff9a', bad: '#ff4d6d', in: '#ffd24d' }[flash.cls];
+        ctx.globalAlpha = 1 - flash.t / 1.1; ctx.font = '300 28px -apple-system,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = { good: '#86d6ae', bad: '#e8737f', in: '#d8b46b' }[flash.cls];
         ctx.fillText(flash.txt, W / 2, 46 - flash.t * 14); ctx.globalAlpha = 1; ctx.textAlign = 'left';
       }
     }
@@ -100,8 +100,8 @@ export default function pulse(env) {
       canvas = h('canvas'); ctx = canvas.getContext('2d');
       wrap = h('div', { class: 'pl-chart' }, canvas);
       info = h('div', { class: 'pl-info' });
-      btnIn = h('button', { class: 'btn good', onpointerdown: e => { e.preventDefault(); enter(); } }, '▲ ВОЙТИ');
-      btnOut = h('button', { class: 'btn warn', onpointerdown: e => { e.preventDefault(); exit(false); } }, '■ ЗАФИКСИРОВАТЬ');
+      btnIn = h('button', { class: 'btn good', onpointerdown: e => { e.preventDefault(); enter(); } }, 'ВОЙТИ');
+      btnOut = h('button', { class: 'btn warn', onpointerdown: e => { e.preventDefault(); exit(false); } }, 'ЗАФИКСИРОВАТЬ');
       body.append(h('div', { class: 'pl-box' }, info, wrap, h('div', { class: 'pl-btns' }, btnIn, btnOut)));
       setButtons();
     },

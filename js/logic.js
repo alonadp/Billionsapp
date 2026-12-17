@@ -76,14 +76,14 @@ export function collect(s) {
   if (n < 1) return { ok: false, msg: 'Буфер пуст' };
   s.buffer -= n;
   s.balance += n;
-  return { ok: true, msg: `+${n} 🪙 на баланс`, amount: n };
+  return { ok: true, msg: `+${n} ◎ на баланс`, amount: n };
 }
 
 export function upgrade(s, id) {
   const lvl = s.levels[id];
   if (lvl >= I[id].maxLevel) return { ok: false, msg: 'Максимальный уровень' };
   const cost = upgradeCost(id, lvl);
-  if (s.balance < cost) return { ok: false, msg: `Не хватает ${cost - Math.floor(s.balance)} 🪙` };
+  if (s.balance < cost) return { ok: false, msg: `Не хватает ${cost - Math.floor(s.balance)} ◎` };
   s.balance -= cost;
   s.levels[id] = lvl + 1;
   advance(s, 0);
@@ -94,7 +94,7 @@ export function feed(s) {
   const K = I.kitchen, l = s.levels.kitchen;
   if (s.satiety >= 99.5) return { ok: false, msg: 'Персонаж уже сыт' };
   const cost = K.feedCost(l);
-  if (s.balance < cost) return { ok: false, msg: `Нужно ${cost} 🪙` };
+  if (s.balance < cost) return { ok: false, msg: `Нужно ${cost} ◎` };
   s.balance -= cost;
   s.satiety = Math.min(100, s.satiety + K.feedRestore(l));
   const d = derive(s);

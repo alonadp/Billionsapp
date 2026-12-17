@@ -63,7 +63,7 @@ export function openMinigame({ def, factory, rewardMult, onEnd, onClaim }) {
       h('h3', {}, 'Раунд завершён'),
       h('div', { class: 'res-score' }, `${Math.round(r.score)}`, h('small', {}, ' очков')),
       h('div', { class: 'res-rows' }, ...r.rows.map(([k, v]) => h('div', { class: 'row' }, h('span', {}, k), h('b', {}, String(v))))),
-      h('div', { class: 'res-reward' }, `Награда: +${fmt(coins)} 🪙`,
+      h('div', { class: 'res-reward' }, `Награда: +${fmt(coins)} ◎`,
         rewardMult > 1 ? h('small', {}, ` (бонус ПК ×${rewardMult.toFixed(1)})`) : null),
       h('button', { class: 'btn accent', onclick: () => { onClaim(coins); root.classList.remove('open'); root.replaceChildren(); } }, 'Забрать награду')));
   }

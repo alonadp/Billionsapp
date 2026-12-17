@@ -18,7 +18,7 @@ export default function packet(env) {
   function spawn() {
     const w = field.clientWidth, size = c.nodeSize, r = Math.random();
     const type = r < c.weights.packet ? 'packet' : r < c.weights.packet + c.weights.noise ? 'noise' : 'trap';
-    const label = { packet: '📦', noise: 'SPAM', trap: '☠' }[type];
+    const label = { packet: 'PKT', noise: 'SPAM', trap: '✕' }[type];
     const el = h('div', { class: 'pk-node ' + type }, label);
     const node = { el, type, x: rand(4, Math.max(5, w - size - 4)), y: -size, v: rand(c.speedMin, c.speedMax) * (1 + (t / dur) * 0.5), dead: false };
     el.style.left = node.x + 'px';

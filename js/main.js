@@ -31,8 +31,8 @@ function reportOffline({ dt, before }) {
   const gainedBuf = Math.floor(state.buffer - before.buffer);
   const gainedAtt = state.attempts - before.attempts;
   const parts = [];
-  if (gainedBuf > 0) parts.push(`+${gainedBuf} 🪙 в буфер`);
-  if (gainedAtt > 0) parts.push(`+${gainedAtt} ⚡`);
+  if (gainedBuf > 0) parts.push(`+${gainedBuf} ◎ в буфер`);
+  if (gainedAtt > 0) parts.push(`+${gainedAtt} поп.`);
   if (before.satiety > 0 && state.satiety <= 0) parts.push('персонаж проголодался');
   if (parts.length) toast(`Пока вас не было (${fmtTime(dt)}): ${parts.join(', ')}`, 'ok');
 }
@@ -43,10 +43,10 @@ function renderHud() {
   const d = L.derive(state), next = L.secToNextAttempt(state);
   el('v-balance').textContent = fmt(state.balance);
   el('v-attempts').textContent = `${state.attempts}/${d.maxAttempts}`;
+  el('pips').innerHTML = Array.from({ length: d.maxAttempts }, (_, i) => `<i class="${i < state.attempts ? 'on' : ''}"></i>`).join('');
   el('v-timer').textContent = next == null ? 'MAX' : fmtTime(next);
   el('v-sat').textContent = Math.round(state.satiety) + '%';
   el('b-sat').style.width = state.satiety + '%';
-  el('i-sat').textContent = state.satiety <= 0 ? '🥴' : state.satiety < 30 ? '😐' : '😋';
   el('chip-sat').classList.toggle('low', state.satiety < 30);
   el('warn').hidden = !L.isStarving(state) || inGame;
 }
@@ -61,12 +61,12 @@ const ctx = {
 function bubble(id) {
   const l = state.levels[id], it = CONFIG.items[id], maxed = l >= it.maxLevel;
   const canUp = !maxed && state.balance >= L.upgradeCost(id, l);
-  const l1 = `УР.${l}${canUp ? ' ▲' : ''}`;
+  const l1 = maxed ? `Ур. ${l} · MAX` : canUp ? `Ур. ${l} → ${l + 1}` : `Ур. ${l}`;
   let l2 = 'ТАП', hot = canUp;
   if (id === 'miner') { const n = Math.floor(state.buffer); l2 = n >= 1 ? `забрать +${n}` : 'буфер пуст'; hot = hot || n >= Math.max(1, L.derive(state).bufferCap * 0.8); }
-  if (id === 'bed') { const d = L.derive(state); l2 = `⚡ ${state.attempts}/${d.maxAttempts}`; }
+  if (id === 'bed') { const d = L.derive(state); l2 = `попытки ${state.attempts}/${d.maxAttempts}`; }
   if (id === 'kitchen') { l2 = `сытость ${Math.round(state.satiety)}%`; hot = hot || state.satiety < 30; }
-  if (id === 'pc') { l2 = state.attempts > 0 ? `играть · ⚡${state.attempts}` : 'нет попыток'; hot = hot || state.attempts > 0; }
+  if (id === 'pc') { l2 = state.attempts > 0 ? `играть · ${state.attempts}/${L.derive(state).maxAttempts}` : 'нет попыток'; hot = hot || state.attempts > 0; }
   return { l1, l2, hot };
 }
 
@@ -112,24 +112,24 @@ function startGame(gid) {
 }
 function claim(coins) {
   L.giveCoins(state, coins); state.pendingReward = 0; inGame = false;
-  persist(); renderHud(); toast(`+${fmt(coins)} 🪙 получено`, 'ok');
+  persist(); renderHud(); toast(`+${fmt(coins)} ◎ получено`, 'ok');
 }
 function offerPending() {
   if (state.pendingReward <= 0) return;
   const n = state.pendingReward;
-  openSheet({ title: 'Незабранная награда', icon: '🎁', build: body => {
+  openSheet({ title: 'Незабранная награда', icon: '', build: body => {
     body.append(h('p', { class: 'desc' }, 'Прошлый раунд завершился, но награда не была забрана.'),
-      h('button', { class: 'btn accent', onclick: () => { claim(n); closeSheet(); } }, `Забрать +${fmt(n)} 🪙`));
+      h('button', { class: 'btn accent', onclick: () => { claim(n); closeSheet(); } }, `Забрать +${fmt(n)} ◎`));
   } });
 }
 
 // ---- Меню ----
-el('btn-menu').addEventListener('click', () => openSheet({ title: 'Меню', icon: '⚙', build: body => {
+el('btn-menu').addEventListener('click', () => openSheet({ title: 'Меню', icon: '', build: body => {
   body.append(h('p', { class: 'desc' }, 'Прогресс сохраняется автоматически. Время идёт и пока вы не в игре.'),
-    h('button', { class: 'btn', onclick: () => { if (confirm('Стереть весь прогресс?')) { resetSave(); location.reload(); } } }, '🗑 Сбросить прогресс'));
+    h('button', { class: 'btn', onclick: () => { if (confirm('Стереть весь прогресс?')) { resetSave(); location.reload(); } } }, 'Сбросить прогресс'));
   if (DEBUG) {
     body.append(
-      h('button', { class: 'btn', onclick: () => { state.balance += 1000; ctx.changed(); } }, '+1000 🪙'),
+      h('button', { class: 'btn', onclick: () => { state.balance += 1000; ctx.changed(); } }, '+1000 ◎'),
       h('button', { class: 'btn', onclick: () => { state.attempts = L.derive(state).maxAttempts; ctx.changed(); } }, 'Полные попытки'),
       h('button', { class: 'btn', onclick: () => { state.lastTs -= 3600e3; tick(); } }, 'Перемотать +1 час'));
   }
