@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { loadState, saveState, resetSave, catchUp, defaultLayout } from './state.js';
 import * as L from './logic.js';
-import { Room } from './room.js';
+import { Room } from './room3d.js';
 import { GAMES } from './minigames/index.js';
 import { openMinigame } from './minigames/runner.js';
 import { openItemSheet } from './sheets.js';
@@ -96,14 +96,14 @@ el('btn-rotate').addEventListener('click', () => {
   else haptic('light');
 });
 el('btn-reset-layout').addEventListener('click', () => {
-  state.layout = defaultLayout(); room.selected = null; persist(); updateArrangeButtons(); toast('Расстановка сброшена');
+  state.layout = defaultLayout(); room.selected = null; room.syncItems(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
 });
 
 // ---- Мини-игры ----
 function startGame(gid) {
   if (!L.spendAttempt(state)) { toast('Нет попыток', 'bad'); return; }
   const def = CONFIG.minigames[gid];
-  closeSheet(); inGame = true; persist(); renderHud();
+  closeSheet(); inGame = true; room.setActive(false); persist(); renderHud();
   openMinigame({
     def, factory: GAMES[gid], rewardMult: L.derive(state).rewardMult,
     onEnd(coins) { state.pendingReward = coins; persist(); },
@@ -111,7 +111,7 @@ function startGame(gid) {
   });
 }
 function claim(coins) {
-  L.giveCoins(state, coins); state.pendingReward = 0; inGame = false;
+  L.giveCoins(state, coins); state.pendingReward = 0; inGame = false; room.setActive(true);
   persist(); renderHud(); toast(`+${fmt(coins)} ◎ получено`, 'ok');
 }
 function offerPending() {

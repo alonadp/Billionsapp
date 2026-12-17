@@ -67,9 +67,9 @@ export default function pulse(env) {
     for (let i = 1; i < 5; i++) { ctx.moveTo(0, (H / 5) * i); ctx.lineTo(W, (H / 5) * i); }
     ctx.stroke();
     if (pos) {
-      ctx.setLineDash([6, 5]); ctx.strokeStyle = '#d8b46b'; ctx.beginPath();
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = '#a77bff'; ctx.beginPath();
       ctx.moveTo(0, Y(pos.entry)); ctx.lineTo(W, Y(pos.entry)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#d8b46b'; ctx.font = '10px -apple-system,sans-serif'; ctx.fillText('вход', 6, Y(pos.entry) - 4);
+      ctx.fillStyle = '#a77bff'; ctx.font = '10px -apple-system,sans-serif'; ctx.fillText('вход', 6, Y(pos.entry) - 4);
     }
     const last = series[series.length - 1], prev = series[Math.max(0, series.length - 6)];
     const up = last.p >= prev.p, col = up ? '#86d6ae' : '#e8737f';
@@ -87,7 +87,7 @@ export default function pulse(env) {
       flash.t += 1 / 60; if (flash.t > 1.1) flash = null;
       else {
         ctx.globalAlpha = 1 - flash.t / 1.1; ctx.font = '300 28px -apple-system,sans-serif'; ctx.textAlign = 'center';
-        ctx.fillStyle = { good: '#86d6ae', bad: '#e8737f', in: '#d8b46b' }[flash.cls];
+        ctx.fillStyle = { good: '#86d6ae', bad: '#e8737f', in: '#a77bff' }[flash.cls];
         ctx.fillText(flash.txt, W / 2, 46 - flash.t * 14); ctx.globalAlpha = 1; ctx.textAlign = 'left';
       }
     }
