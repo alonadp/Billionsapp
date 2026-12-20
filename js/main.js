@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { loadState, saveState, resetSave, catchUp, defaultLayout } from './state.js';
 import * as L from './logic.js';
-import { Room } from './room3d.js';
+import { createRoom } from './roomfactory.js';
 import { GAMES } from './minigames/index.js';
 import { openMinigame } from './minigames/runner.js';
 import { openItemSheet } from './sheets.js';
@@ -70,12 +70,12 @@ function bubble(id) {
   return { l1, l2, hot };
 }
 
-const room = new Room($('#scene'), state, {
+const room = await createRoom($('#scene'), state, {
   onTap(id) { haptic('light'); openItemSheet(id, ctx); },
   bubble,
   onLayout() { persist(); updateArrangeButtons(); },
   onSelect() { updateArrangeButtons(); },
-  onBlocked() { toast('Сюда нельзя — место занято', 'bad'); haptic('error'); },
+  onBlocked() { toast('Сюда нельзя', 'bad'); haptic('error'); },
 });
 
 // ---- Режимы ----
@@ -96,7 +96,7 @@ el('btn-rotate').addEventListener('click', () => {
   else haptic('light');
 });
 el('btn-reset-layout').addEventListener('click', () => {
-  state.layout = defaultLayout(); room.selected = null; room.syncItems(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
+  state.layout = defaultLayout(); state.layers = {}; room.selected = null; room.syncItems(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
 });
 
 // ---- Мини-игры ----

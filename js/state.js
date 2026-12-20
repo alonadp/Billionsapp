@@ -19,6 +19,7 @@ export function createState() {
     attemptProgress: 0,
     levels: { ...S.levels },
     layout: defaultLayout(),
+    layers: {},                 // смещения/зеркало предметов в слоёной комнате {id:{dx,dy,flip}}
     pendingReward: 0,           // награда мини-игры, ещё не забранная
     lastTs: Date.now(),         // момент последнего пересчёта (для офлайн-прогресса)
   };
@@ -62,6 +63,9 @@ export function loadState() {
       }
     }
     if (!layoutValid(base.layout)) base.layout = defaultLayout();
+    if (s.layers && typeof s.layers === 'object') {
+      for (const [id, o] of Object.entries(s.layers)) if (CONFIG.items[id] && o && isFinite(o.dx) && isFinite(o.dy)) base.layers[id] = { dx: o.dx, dy: o.dy, flip: o.flip ? 1 : 0 };
+    }
   } catch (e) { console.warn('save load failed', e); }
   return base;
 }

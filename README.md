@@ -16,3 +16,8 @@
 ## Как добавить
 - **Предмет:** запись в `config.items` + модель в `sprites.js` + билдер окна в `sheets.js`.
 - **Мини-игра:** файл-фабрика `factory(env) → {mount, update, result}`, запись в `config.minigames` и `minigames/index.js`.
+
+## Слоёная комната из ИИ-картинок
+Альтернативный рендер: полнокадровые PNG-слои (`assets/layers/manifest.json`). Процесс и промпты — `art/PROMPTS.md`,
+инструменты — `tools/chroma_key.py` (зелёный фон → прозрачность) и `tools/composite.py` (проверка стыковки слоёв).
+Поставьте `"enabled": true` в манифесте — игра переключится с 3D на слои. Проверка без включения: `?layers=путь/к/manifest.json`.

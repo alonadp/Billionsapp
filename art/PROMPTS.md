@@ -1,0 +1,48 @@
+# Генерация комнаты по слоям
+
+Генератор картинок я отсюда запустить не могу — промпты ниже вы прогоняете в своём (Nano Banana / GPT-Image / Flux Kontext / Midjourney Edit),
+а готовые файлы кладёте в `assets/layers/`. Игра сама подхватит их через `assets/layers/manifest.json`.
+
+## Главное правило: слои режем ИЗ ОДНОЙ главной картинки
+Генераторы не умеют стабильно рисовать отдельные предметы «в тот же ракурс и масштаб». Поэтому:
+1. Генерируем **одну главную картинку** (`art/reference.jpg` — уже есть, это ваша; можно взять другую).
+2. Каждый слой получаем **редактированием этой же картинки** (режим «edit / reference image»): «оставь только X, остальное залей зелёным».
+3. Все слои — **тот же размер, тот же кадр 9:16**, без обрезки. Тогда позиционировать ничего не надо — слои совпадают пиксель в пиксель.
+4. Зелёный фон превращаем в прозрачность скриптом: `python3 tools/chroma_key.py вход.png assets/layers/pc.png`.
+5. Проверяем стыковку: `python3 tools/composite.py` → `art/preview.png`.
+
+Плашки («LVL 1 / TAP TO CODE», «+10 COIN/hr») **не генерируем** — ИИ портит буквы. Они рисуются кодом поверх сцены.
+
+## Главная картинка (если нужна новая)
+Ваш промпт целиком, но **без плашек HUD** (удалите фразы про tooltip pills и надписи):
+> Mobile game concept, isometric 3D cutaway diorama of a small cozy-grungy bedroom, centered on a solid dark slate-blue background (#14222E), vertical 9:16.
+> Stylized semi-realistic 3D render, soft ambient occlusion, warm indoor light vs cool neon city glow through a small night window. Wooden desk with dual-monitor
+> gaming PC (subtle RGB), messy cables, ramen cups, energy drinks, ergonomic chair, unmade bed, radiator, backpack, whiteboard with crypto flowcharts, posters on
+> peeling beige walls, sleeping cat on a cardboard box, mini fridge with microwave, Wi-Fi router on a crate, two DIY GPU mining rigs in milk crates with cyan cables.
+> No text overlays, no UI, no watermark. Fixed camera, no perspective distortion.
+
+## Общий хвост для каждого слоя (вставлять в конец)
+> Use the attached image as the exact source. Keep the SAME canvas size, 9:16 framing, camera angle, scale, perspective and lighting.
+> Do NOT move, resize, redraw, restyle or re-light anything that you keep. Output a full-frame image. Fill every removed area with flat pure chroma green #00FF00
+> (no gradients, no shadows on the green, no green spill on edges). No text, no UI, no watermark.
+
+## Слои (z-порядок снизу вверх)
+| Файл | Что остаётся | Промпт (до общего хвоста) |
+|---|---|---|
+| `shell.png` | пустая комната | Remove ALL furniture, props, cables, the cat and the window glow overlay. Keep only the room shell: floor, both walls, window, posters, whiteboard, radiator, baseboards, and the dark background. Inpaint the wall/floor areas that were hidden behind objects so the empty room looks natural. (Фон #14222E оставить, НЕ зелёный.) |
+| `pc.png` | стол с ПК | Keep ONLY the wooden desk on crates with the dual-monitor PC, keyboard, mouse, ramen cups, cans, sticky notes, cables on the desk and the office chair. Everything else pure green. |
+| `bed.png` | кровать | Keep ONLY the bed with blanket and pillow, the backpack beside it and the books under it. Everything else pure green. |
+| `kitchen.png` | кухня | Keep ONLY the mini fridge, microwave, kettle, ramen cups on top, trash bin and the cardboard box with the sleeping cat. Everything else pure green. |
+| `miner.png` | майнинг | Keep ONLY the two DIY GPU mining rigs in milk crates with glowing cyan cables, the power strip, the cardboard box with the Wi-Fi router. Everything else pure green. |
+| `glow_window.png` | неон из окна | Keep ONLY the glowing neon city view inside the window panes (pure window glass area), everything else pure BLACK #000000 (this layer is drawn with additive blending). |
+| `glow_screens.png` | свет мониторов/RGB | Keep ONLY the emissive light: monitor screens, RGB fans, router LEDs, cyan cable glow. Everything else pure BLACK #000000. |
+
+## Уровни предметов (по желанию)
+Для каждого предмета можно сделать варианты по уровню (`pc_l4.png`, `pc_l8.png` …) — игра берёт самый высокий вариант ≤ текущего уровня.
+Промпт: «Edit the attached layer image: same object, same position, same footprint, same camera and lighting, same green background — but upgraded to tier N:
+<что добавить: more GPUs and RGB / third monitor / bigger fridge / luxury bedding>. Do not change anything else.»
+
+## Подгонка под игру
+- Размер любой: слои растягиваются на весь кадр, главное — **одинаковое соотношение сторон у всех файлов**.
+- Точки плашек и «пол» для расстановки — в `assets/layers/manifest.json` (доли от кадра 0..1).
+- Когда файлы лежат на месте, поставьте `"enabled": true` в манифесте. Пока `false` — работает 3D-комната.
