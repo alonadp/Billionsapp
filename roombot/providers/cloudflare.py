@@ -10,29 +10,14 @@ import binascii
 import io
 
 import httpx
-import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter1d
 
 from .base import ProviderError, TransientProviderError
+from .square import crop_square, restore, square_prompt
 
 URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
 REF = 504    # строго меньше 512
 OUT = 1024
-
-
-def crop_box(size: tuple[int, int]) -> tuple[int, int, int, int]:
-    w, h = size
-    top = (h - w) // 2
-    return 0, top, w, top + w
-
-
-def _extend(sq: np.ndarray, top: int, bottom: int) -> np.ndarray:
-    """Достраивает квадрат до 9:16 его же краевым фоном. Вклейка в исходник дала бы шов (фон у модели другого оттенка),
-    который проверка приняла бы за сдвиг комнаты. Пайплайн всё равно заменит фон эталонным."""
-    def row(rows):
-        return gaussian_filter1d(rows.astype(np.float32).mean(axis=0), 12, axis=0, mode="nearest").round().astype(np.uint8)
-    return np.concatenate([np.repeat(row(sq[:8])[None], top, 0), sq, np.repeat(row(sq[-8:])[None], bottom, 0)])
 
 
 class CloudflareProvider:
@@ -49,29 +34,20 @@ class CloudflareProvider:
 
     async def edit(self, image_png: bytes, prompt: str, seed: int | None = None, quality: str = "draft") -> bytes:
         # seed не передаём: вариативность даёт токен в промпте
-        src = Image.open(io.BytesIO(image_png)).convert("RGB")
-        box = crop_box(src.size)
-        buf = io.BytesIO()
-        src.crop(box).resize((REF, REF), Image.LANCZOS).save(buf, "PNG")
+        square, size = crop_square(image_png, REF)
         model = self._model_final if quality == "final" else self._model
         try:
             r = await self._client.post(
                 URL.format(account=self._account, model=model), headers={"Authorization": f"Bearer {self._token}"},
-                data={"prompt": prompt.replace("9:16 canvas", "square canvas"), "width": str(OUT), "height": str(OUT)},
-                files={"input_image_0": ("room.png", buf.getvalue(), "image/png")})
+                data={"prompt": square_prompt(prompt), "width": str(OUT), "height": str(OUT)},
+                files={"input_image_0": ("room.png", square, "image/png")})
         except httpx.TimeoutException as e:
             raise TransientProviderError("таймаут Cloudflare") from e
         except httpx.HTTPError as e:
             raise TransientProviderError(f"сетевая ошибка Cloudflare: {type(e).__name__}") from e
         if r.status_code != 200:
             raise self._error(r)
-        img = self._image(r)
-        side = box[2] - box[0]
-        if abs(img.width - img.height) > 0.02 * img.height:
-            raise ProviderError(f"Cloudflare вернул кадр {img.width}x{img.height} вместо квадрата")
-        full = _extend(np.asarray(img.resize((side, side), Image.LANCZOS)), box[1], src.height - box[3])
-        out = io.BytesIO(); Image.fromarray(full).save(out, "PNG")
-        return out.getvalue()
+        return restore(self._image(r), size)
 
     @staticmethod
     def _error(r: httpx.Response) -> ProviderError:

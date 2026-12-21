@@ -12,6 +12,7 @@ from roombot.config import Settings
 from roombot.pipeline import RoomPipeline
 from roombot.providers import cloudflare as C
 from roombot.providers import make_provider
+from roombot.providers.square import crop_box
 from roombot.providers.base import ProviderError, TransientProviderError
 from roombot.storage import Store
 from roombot.styles import PRESETS
@@ -27,7 +28,7 @@ def reply(img):
 
 
 def test_room_fits_into_sent_square(base_mask):
-    _, top, _, bottom = C.crop_box(imaging.CANVAS)
+    _, top, _, bottom = crop_box(imaging.CANVAS)
     ys = np.where(base_mask.any(axis=1))[0]
     assert top + 14 < ys.min() and ys.max() < bottom - 14     # с запасом на проверку краёв снаружи
 
