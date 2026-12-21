@@ -43,8 +43,8 @@ class Settings:
     openai_quality: str = "high"                  # качество ФИНАЛА
     openai_quality_draft: str = "low"             # качество черновика (самое дешёвое)
     fal_key: str = field(default="", repr=False)
-    fal_model: str = "fal-ai/flux-2/klein/4b/edit"      # черновик
-    fal_model_final: str = "fal-ai/flux-2-pro/edit"     # финал
+    fal_model: str = "blackforestlabs/flux-3/klein/edit-image"      # черновик
+    fal_model_final: str = "blackforestlabs/flux-3/edit-image"     # финал
     cf_account_id: str = field(default="", repr=False)
     cf_api_token: str = field(default="", repr=False)
     cf_model: str = "@cf/black-forest-labs/flux-2-klein-4b"
@@ -59,9 +59,9 @@ class Settings:
     concurrency: int = 2                          # одновременных обращений к API
     request_timeout: float = 150.0
     # пороги проверки геометрии (калибруются на реальных результатах — см. README)
-    max_outside: float = 0.002                    # доля «рёбер» вне эталонного контура комнаты
-    min_corr: float = 0.88                        # корреляция внутренней структуры (стиль и финал)
-    min_corr_edit: float = 0.55                   # то же для правок «добавить мебель/декор/вид» (структура меняется легитимно)
+    max_outside: float = 0.02                     # доля «рёбер» вне комнаты (отсветы неона на фоне допустимы)
+    min_corr: float = 0.5                         # общее сходство: отсекает «другую комнату»; сдвиг меряется отдельно
+    min_corr_edit: float = 0.4                    # то же для правок «мебель/декор/вид из окна»
     final_cost: int = 3                           # во сколько вызовов квоты оценивается финальный (дорогой) запрос
     keep_rejected: bool = False                   # сохранять забракованные кадры для отладки
 
