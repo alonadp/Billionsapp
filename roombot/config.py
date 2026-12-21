@@ -37,9 +37,11 @@ class Settings:
     provider: str = "gemini"                      # gemini | openai
     gemini_api_key: str = field(default="", repr=False)
     gemini_model: str = "gemini-2.5-flash-image"  # ПРОВЕРЬТЕ актуальное имя модели в документации провайдера
+    gemini_model_final: str = ""                  # модель для финала; пусто = та же, что для черновиков
     openai_api_key: str = field(default="", repr=False)
     openai_model: str = "gpt-image-1"
-    openai_quality: str = "high"
+    openai_quality: str = "high"                  # качество ФИНАЛА
+    openai_quality_draft: str = "low"             # качество черновика (самое дешёвое)
     base_image: Path = Path("roombot/base/room_base.png")
     data_dir: Path = Path("roombot_data")
     publish_path: Path | None = None              # если задан — /approve копирует сюда (напр. assets/layers/shell.png)
@@ -51,7 +53,9 @@ class Settings:
     request_timeout: float = 150.0
     # пороги проверки геометрии (калибруются на реальных результатах — см. README)
     max_outside: float = 0.002                    # доля «рёбер» вне эталонного контура комнаты
-    min_corr: float = 0.88                        # корреляция внутренней структуры
+    min_corr: float = 0.88                        # корреляция внутренней структуры (стиль и финал)
+    min_corr_edit: float = 0.55                   # то же для правок «добавить мебель/декор/вид» (структура меняется легитимно)
+    final_cost: int = 3                           # во сколько вызовов квоты оценивается финальный (дорогой) запрос
     keep_rejected: bool = False                   # сохранять забракованные кадры для отладки
 
     @classmethod
@@ -66,16 +70,16 @@ class Settings:
             raise SystemExit("ALLOWED_USER_IDS пуст: бот тратит деньги на API, открытый доступ запрещён")
         s = cls(
             bot_token=token, allowed_user_ids=ids, provider=g("PROVIDER", "gemini").lower(),
-            gemini_api_key=g("GEMINI_API_KEY", ""), gemini_model=g("GEMINI_MODEL", cls.gemini_model),
+            gemini_api_key=g("GEMINI_API_KEY", ""), gemini_model=g("GEMINI_MODEL", cls.gemini_model), gemini_model_final=g("GEMINI_MODEL_FINAL", ""),
             openai_api_key=g("OPENAI_API_KEY", ""), openai_model=g("OPENAI_MODEL", cls.openai_model),
-            openai_quality=g("OPENAI_QUALITY", cls.openai_quality),
+            openai_quality=g("OPENAI_QUALITY", cls.openai_quality), openai_quality_draft=g("OPENAI_QUALITY_DRAFT", cls.openai_quality_draft),
             base_image=Path(g("BASE_IMAGE", str(cls.base_image))), data_dir=Path(g("DATA_DIR", str(cls.data_dir))),
             publish_path=Path(g("PUBLISH_PATH")) if g("PUBLISH_PATH") else None,
             max_attempts=int(g("MAX_ATTEMPTS", cls.max_attempts)), daily_limit_per_user=int(g("DAILY_LIMIT_PER_USER", cls.daily_limit_per_user)),
             daily_limit_global=int(g("DAILY_LIMIT_GLOBAL", cls.daily_limit_global)), max_batch=int(g("MAX_BATCH", cls.max_batch)),
             concurrency=int(g("CONCURRENCY", cls.concurrency)), request_timeout=float(g("REQUEST_TIMEOUT", cls.request_timeout)),
             max_outside=float(g("MAX_OUTSIDE", cls.max_outside)),
-            min_corr=float(g("MIN_CORR", cls.min_corr)), keep_rejected=g("KEEP_REJECTED", "0") == "1",
+            min_corr=float(g("MIN_CORR", cls.min_corr)), min_corr_edit=float(g("MIN_CORR_EDIT", cls.min_corr_edit)), final_cost=int(g("FINAL_COST", cls.final_cost)), keep_rejected=g("KEEP_REJECTED", "0") == "1",
         )
         key = {"gemini": s.gemini_api_key, "openai": s.openai_api_key}.get(s.provider)
         if key is None:

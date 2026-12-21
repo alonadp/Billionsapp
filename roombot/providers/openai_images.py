@@ -37,19 +37,19 @@ def unletterbox(data: bytes, inner_w: int) -> bytes:
 class OpenAIProvider:
     name = "openai"
 
-    def __init__(self, api_key: str, model: str, quality: str = "high", timeout: float = 150.0, client: httpx.AsyncClient | None = None):
-        self._key, self._model, self._quality = api_key, model, quality
+    def __init__(self, api_key: str, model: str, quality: str = "high", timeout: float = 150.0, client: httpx.AsyncClient | None = None, quality_draft: str = "low"):
+        self._key, self._model, self._quality, self._quality_draft = api_key, model, quality, quality_draft
         self._client = client or httpx.AsyncClient(timeout=timeout)
 
     async def aclose(self) -> None:
         await self._client.aclose()
 
-    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
+    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None, quality: str = "draft") -> bytes:
         boxed, inner_w = letterbox(image_png)
         try:
             r = await self._client.post(
                 URL, headers={"Authorization": f"Bearer {self._key}"},
-                data={"model": self._model, "prompt": prompt, "size": f"{WORK[0]}x{WORK[1]}", "quality": self._quality, "n": "1"},
+                data={"model": self._model, "prompt": prompt, "size": f"{WORK[0]}x{WORK[1]}", "quality": self._quality if quality == "final" else self._quality_draft, "n": "1"},
                 files={"image": ("room.png", boxed, "image/png")})
         except httpx.TimeoutException as e:
             raise TransientProviderError("таймаут OpenAI") from e

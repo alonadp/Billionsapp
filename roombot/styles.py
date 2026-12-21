@@ -66,3 +66,26 @@ def resolve(name: str | None, seed: int | None = None) -> Style:
 
 def build_prompt(style: Style, nonce: int = 0) -> str:
     return "\n\n".join([LOCK, CHANGE.format(style=style.prompt), FOOT, f"Variation token: {nonce}"])
+
+
+# --- правки поверх готовой комнаты: вид из окна, декор, мебель по одной штуке, доводка в финал ---
+LOCK_EDIT = """\
+The attached image is an isometric game room (9:16 canvas) and the EXACT reference.
+Keep PIXEL-IDENTICAL everything not named below: camera angle, canvas size and framing, room silhouette and outline,
+wall thickness, floor diamond, base slab, the flat background outside the room, and ALL existing objects, their
+positions, sizes and colors. Do not zoom, crop, rotate or re-frame. No text, logos, UI, people or watermark."""
+
+EDIT_KINDS = {
+    "window": ("Вид из окна", "Change ONLY what is visible through the window glass (keep the frame, its position and size): {t}."),
+    "decor": ("Декор", "Add small decorations only (do not move or change anything existing; keep the floor mostly free): {t}."),
+    "furniture": ("Мебель", "Add EXACTLY ONE piece of furniture, standing on the floor fully inside the room, in correct isometric "
+                  "perspective and scale, not blocking the window, soft contact shadow, same render style as the room: {t}."),
+    "refine": ("Финал", "Produce the final high-quality version of this exact image: sharper detail, cleaner textures, consistent lighting and soft "
+               "shadows. Change NOTHING in composition, shapes, colors or positions of anything. {t}"),
+}
+
+
+def build_edit_prompt(kind: str, text: str, nonce: int = 0) -> str:
+    if kind not in EDIT_KINDS:
+        raise KeyError(kind)
+    return "\n\n".join([LOCK_EDIT, EDIT_KINDS[kind][1].format(t=text.strip()), FOOT, f"Variation token: {nonce}"])

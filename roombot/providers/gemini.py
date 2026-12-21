@@ -12,14 +12,14 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 class GeminiProvider:
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, timeout: float = 150.0, client: httpx.AsyncClient | None = None):
-        self._key, self._model = api_key, model
+    def __init__(self, api_key: str, model: str, timeout: float = 150.0, client: httpx.AsyncClient | None = None, model_final: str | None = None):
+        self._key, self._model, self._model_final = api_key, model, model_final or model
         self._client = client or httpx.AsyncClient(timeout=timeout)
 
     async def aclose(self) -> None:
         await self._client.aclose()
 
-    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
+    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None, quality: str = "draft") -> bytes:
         body = {
             "contents": [{"parts": [
                 {"text": prompt},
@@ -31,7 +31,7 @@ class GeminiProvider:
         if seed is not None:
             body["generationConfig"]["seed"] = seed  # лучшая попытка: не все модели учитывают
         try:
-            r = await self._client.post(URL.format(model=self._model), json=body, headers={"x-goog-api-key": self._key})
+            r = await self._client.post(URL.format(model=self._model_final if quality == "final" else self._model), json=body, headers={"x-goog-api-key": self._key})
         except httpx.TimeoutException as e:
             raise TransientProviderError("таймаут Gemini") from e
         except httpx.HTTPError as e:

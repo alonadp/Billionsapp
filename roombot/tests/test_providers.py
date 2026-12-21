@@ -75,3 +75,21 @@ def test_openai_request_and_parse():
     res = asyncio.run(O.OpenAIProvider("K", "gpt-image-1", client=client(h)).edit(SRC, "p"))
     assert seen["auth"] == "Bearer K" and seen["ct"].startswith("multipart/form-data")
     assert b"1024x1536" in seen["body"] and Image.open(io.BytesIO(res)).size[1] == 1536
+
+
+def test_quality_tiers():
+    models, quals = [], []
+
+    def hg(req):
+        models.append(str(req.url)); return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"inlineData": {"data": base64.b64encode(OUT).decode()}}]}}]})
+    g = G.GeminiProvider("k", "cheap", client=client(hg), model_final="pro")
+    asyncio.run(g.edit(SRC, "p")); asyncio.run(g.edit(SRC, "p", quality="final"))
+    assert "cheap:" in models[0] and "pro:" in models[1]
+
+    def ho(req):
+        quals.append(b'low' in req.content and b'high' not in req.content)
+        boxed, _ = O.letterbox(OUT)
+        return httpx.Response(200, json={"data": [{"b64_json": base64.b64encode(boxed).decode()}]})
+    o = O.OpenAIProvider("K", "m", quality="high", quality_draft="low", client=client(ho))
+    asyncio.run(o.edit(SRC, "p")); asyncio.run(o.edit(SRC, "p", quality="final"))
+    assert quals == [True, False]

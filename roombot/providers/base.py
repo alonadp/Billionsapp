@@ -14,7 +14,7 @@ class TransientProviderError(ProviderError):
 class ImageProvider(Protocol):
     name: str
 
-    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
-        """Принимает эталон (PNG, кадр 9:16) и промпт, возвращает PNG/JPEG-байты результата."""
+    async def edit(self, image_png: bytes, prompt: str, seed: int | None = None, quality: str = "draft") -> bytes:
+        """quality: draft (дёшево) | final. Принимает исходник (PNG, кадр 9:16) и промпт, возвращает PNG/JPEG-байты результата."""
 
     async def aclose(self) -> None: ...

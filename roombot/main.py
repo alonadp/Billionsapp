@@ -13,14 +13,18 @@ from .config import Settings
 from .pipeline import GeometryRejected, RoomPipeline, preview_jpeg
 from .providers import ProviderError, make_provider
 from .storage import Quota, QuotaExceeded, Store, valid_id
-from .styles import BY_ID, PRESETS, resolve
+from .styles import BY_ID, EDIT_KINDS, PRESETS, resolve
 
 log = logging.getLogger("roombot")
 
 HELP = (
-    "Генератор вариантов комнаты (геометрия зафиксирована, меняется только дизайн).\n\n"
-    "/room [стиль|random] — один вариант\n/batch N [стиль|random] — серия (до {mb})\n/styles — список стилей\n"
-    "/gallery — последние варианты\n/get ID — файл PNG\n/approve ID — утвердить вариант\n/publish ID — положить в игру (если настроено)"
+    "Генератор комнаты. Геометрия зафиксирована. Всё сначала делается ЧЕРНОВИКОМ (дёшево), финал — после твоего одобрения.\n\n"
+    "Основа — пустая комната или вариант, который ты выбрала (/use ID, вернуться: /base).\n"
+    "/room [стиль|random] — новый дизайн стен/пола/света на пустой комнате\n"
+    "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — ОДНА вещь мебели\n"
+    "/final ID — довести черновик до высокого качества (дороже)\n"
+    "/batch N [стиль] — серия черновиков (до {mb})\n/styles — стили\n/gallery — последние варианты\n"
+    "/get ID — файл PNG\n/approve ID — утвердить\n/publish ID — положить в игру (если настроено)"
 )
 
 
@@ -32,30 +36,34 @@ class App:
         self.pipe = RoomPipeline(make_provider(s), s, self.store)
         self.sem = asyncio.Semaphore(s.concurrency)
         self.busy: set[int] = set()   # один активный запрос на пользователя
+        self.source: dict[int, str] = {}   # текущая основа пользователя (id варианта); нет записи = пустая комната
 
 
-def kb(vid: str, style_id: str) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(inline_keyboard=[[
-        InlineKeyboardButton(text="✅ Утвердить", callback_data=f"ok:{vid}"),
-        InlineKeyboardButton(text="🔁 Ещё в этом стиле", callback_data=f"more:{style_id}"),
-    ]])
+def kb(vid: str, style_id: str | None, final: bool) -> InlineKeyboardMarkup:
+    row1 = [InlineKeyboardButton(text="✅ Утвердить", callback_data=f"ok:{vid}")]
+    if not final:
+        row1.append(InlineKeyboardButton(text="✨ В финал", callback_data=f"fin:{vid}"))
+    row2 = [InlineKeyboardButton(text="➡️ Взять как основу", callback_data=f"use:{vid}")]
+    if style_id:
+        row2.append(InlineKeyboardButton(text="🔁 Ещё в этом стиле", callback_data=f"more:{style_id}"))
+    return InlineKeyboardMarkup(inline_keyboard=[row1, row2])
 
 
-async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> bool:
+async def run_job(app: App, msg: Message, uid: int, job) -> bool:
+    """job(charge, quality) -> Result. Единая обработка ошибок и квоты для всех видов генерации."""
     try:
-        style = resolve(style_name)
-    except KeyError:
-        await msg.answer("Нет такого стиля. Список: /styles"); return False
-    try:
-        async with app.sem:
-            res = await app.pipe.generate(style, charge=lambda: app.quota.consume(uid))   # квота списывается за каждый платный вызов
-        cap = f"{style.title} · id {res.id}\nпопыток: {res.attempts} · {res.verdict.short()}"
-        await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=cap, reply_markup=kb(res.id, res.style.id if res.style.id in BY_ID else "random"))
+        res = await job()
+        meta = app.store.meta(res.id)
+        final = meta.get("quality") == "final"
+        cap = (f"{'ФИНАЛ' if final else 'Черновик'} · {res.style.title} · id {res.id}\nпопыток: {res.attempts} · {res.verdict.short()}"
+               f"\nоснова: {meta.get('source') or 'пустая комната'}")
+        sid = (res.style.id if res.style.id in BY_ID else "random") if meta.get("kind") == "style" else None
+        await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=cap, reply_markup=kb(res.id, sid, final))
         return True
     except QuotaExceeded as e:
         await msg.answer("Суточный лимит вызовов исчерпан." if e.scope == "user" else "Общий суточный лимит бота исчерпан.")
     except GeometryRejected as e:
-        await msg.answer(f"Генератор не удержал геометрию за {e.attempts} поп. Попробуйте ещё раз или другой стиль.\n({e.last})")
+        await msg.answer(f"Генератор не удержал геометрию за {e.attempts} поп. Попробуйте ещё раз или другое описание.\n({e.last})")
     except ProviderError as e:
         log.warning("ошибка провайдера: %s", e)
         await msg.answer(f"Ошибка генератора: {e}")
@@ -63,6 +71,42 @@ async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> b
         log.exception("сбой генерации")
         await msg.answer("Внутренняя ошибка, подробности в логе сервера.")
     return False
+
+
+async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> bool:
+    try:
+        style = resolve(style_name)
+    except KeyError:
+        await msg.answer("Нет такого стиля. Список: /styles"); return False
+
+    async def job():
+        async with app.sem:
+            return await app.pipe.generate(style, charge=lambda: app.quota.consume(uid))   # квота — за каждый платный вызов
+    return await run_job(app, msg, uid, job)
+
+
+async def run_edit(app: App, msg: Message, uid: int, kind: str, text: str) -> bool:
+    if not text.strip():
+        await msg.answer(f"Опиши, что нужно. Пример: /{kind} {EXAMPLES[kind]}"); return False
+
+    async def job():
+        async with app.sem:
+            return await app.pipe.edit(kind, text, app.source.get(uid), charge=lambda: app.quota.consume(uid))
+    return await run_job(app, msg, uid, job)
+
+
+async def run_final(app: App, msg: Message, uid: int, vid: str) -> bool:
+    if not valid_id(vid) or not app.store.path(vid):
+        await msg.answer("Вариант не найден. Формат: /final ID"); return False
+
+    async def job():
+        async with app.sem:
+            return await app.pipe.finalize(vid, charge=lambda: app.quota.consume(uid, app.s.final_cost))
+    return await run_job(app, msg, uid, job)
+
+
+EXAMPLES = {"window": "ночной неоновый город под дождём", "decor": "гирлянда над окном и пара постеров",
+            "furniture": "игровое кресло с неоновой подсветкой"}
 
 
 def build_router(app: App) -> Router:
@@ -89,6 +133,49 @@ def build_router(app: App) -> Router:
             await run_one(app, m, uid, (command.args or "").strip() or None)
         finally:
             app.busy.discard(uid)
+
+    async def exclusive(uid: int, m_or_c, coro):
+        if uid in app.busy:
+            await m_or_c.answer("Предыдущий запрос ещё выполняется."); return
+        app.busy.add(uid)
+        try:
+            await coro()
+        finally:
+            app.busy.discard(uid)
+
+    for _kind in ("window", "decor", "furniture"):
+        def _mk(kind=_kind):
+            @r.message(Command(kind))
+            async def _h(m: Message, command: CommandObject):
+                uid = m.from_user.id
+
+                async def go():
+                    await m.answer("Рисую черновик…")
+                    await run_edit(app, m, uid, kind, command.args or "")
+                await exclusive(uid, m, go)
+        _mk()
+
+    @r.message(Command("final"))
+    async def _final(m: Message, command: CommandObject):
+        uid = m.from_user.id
+
+        async def go():
+            await m.answer("Делаю финал (дороже и дольше)…")
+            await run_final(app, m, uid, (command.args or "").strip())
+        await exclusive(uid, m, go)
+
+    @r.message(Command("use"))
+    async def _use(m: Message, command: CommandObject):
+        vid = (command.args or "").strip()
+        if not valid_id(vid) or not app.store.path(vid):
+            await m.answer("Формат: /use ID (вариант должен существовать)."); return
+        app.source[m.from_user.id] = vid
+        await m.answer(f"Основа: {vid}. Следующие /window /decor /furniture правят этот вариант. Вернуться к пустой комнате: /base")
+
+    @r.message(Command("base"))
+    async def _base(m: Message):
+        app.source.pop(m.from_user.id, None)
+        await m.answer("Основа: пустая комната.")
 
     @r.message(Command("batch"))
     async def _batch(m: Message, command: CommandObject):
@@ -156,6 +243,25 @@ def build_router(app: App) -> Router:
         if c.message is None:
             return
         await approve(c.data[3:], c.message.answer)
+
+    @r.callback_query(F.data.startswith("use:"))
+    async def _use_cb(c: CallbackQuery):
+        vid = c.data[4:]
+        if not valid_id(vid) or not app.store.path(vid):
+            await c.answer("Не найден"); return
+        app.source[c.from_user.id] = vid
+        await c.answer(f"Основа: {vid}", show_alert=False)
+        if c.message:
+            await c.message.answer(f"Основа: {vid}. Теперь /window, /decor, /furniture правят этот вариант. /base — сбросить.")
+
+    @r.callback_query(F.data.startswith("fin:"))
+    async def _fin_cb(c: CallbackQuery):
+        uid = c.from_user.id
+        await c.answer("Делаю финал…")
+        if c.message:
+            async def go():
+                await run_final(app, c.message, uid, c.data[4:])
+            await exclusive(uid, c.message, go)
 
     @r.callback_query(F.data.startswith("more:"))
     async def _more(c: CallbackQuery):

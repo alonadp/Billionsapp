@@ -17,10 +17,10 @@ class Fake:
     name = "fake"
 
     def __init__(self, outputs):
-        self.outputs, self.calls, self.prompts = list(outputs), 0, []
+        self.outputs, self.calls, self.prompts, self.qualities = list(outputs), 0, [], []
 
-    async def edit(self, image_png, prompt, seed=None):
-        self.calls += 1; self.prompts.append(prompt)
+    async def edit(self, image_png, prompt, seed=None, quality="draft"):
+        self.calls += 1; self.prompts.append(prompt); self.qualities.append(quality)
         o = self.outputs[min(self.calls - 1, len(self.outputs) - 1)]
         if isinstance(o, Exception):
             raise o
@@ -122,3 +122,64 @@ def test_prompt_always_locks_geometry():
     for s in PRESETS:
         pr = build_prompt(s)
         assert "PIXEL-IDENTICAL" in pr and "EMPTY" in pr and s.prompt in pr
+
+
+def add_object(img, x=400, y=1100, w=180, h=170):
+    """Имитация «поставили одну вещь»: тёмный блок с текстурой внутри комнаты."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(img).copy()
+    rng = np.random.default_rng(1)
+    a[y:y + h, x:x + w] = (40 + rng.integers(0, 60, (h, w, 1))).astype(np.uint8)
+    return Image.fromarray(a)
+
+
+def test_draft_by_default_and_final_uses_final_quality(tmp_path, base):
+    fake = Fake([png(restyle(base))])
+    p, _ = mk(tmp_path, fake)
+    draft = run(p.generate(PRESETS[0]))
+    assert fake.qualities == ["draft"] and p.store.meta(draft.id)["quality"] == "draft"
+    fin = run(p.finalize(draft.id))
+    assert fake.qualities == ["draft", "final"]
+    m = p.store.meta(fin.id)
+    assert m["quality"] == "final" and m["kind"] == "refine" and m["source"] == draft.id
+    assert "final high-quality" in fake.prompts[1]
+    with pytest.raises(ProviderError, match="финальн"):
+        run(p.finalize(fin.id))
+
+
+def test_furniture_edit_allowed_but_silhouette_still_enforced(tmp_path, base):
+    ok = png(add_object(restyle(base)))
+    p, _ = mk(tmp_path, Fake([ok]))
+    res = run(p.edit("furniture", "gaming chair"))
+    assert p.store.meta(res.id)["kind"] == "furniture"
+    # а сдвиг всей комнаты по-прежнему бракуется
+    p2, s = mk(tmp_path / "b", Fake([png(shifted(add_object(restyle(base)), 20, 0))]))
+    with pytest.raises(GeometryRejected):
+        run(p2.edit("furniture", "gaming chair"))
+
+
+def test_edit_chains_from_source_and_sends_it_to_provider(tmp_path, base):
+    sent = []
+
+    class F2(Fake):
+        async def edit(self, image_png, prompt, seed=None, quality="draft"):
+            sent.append(image_png); return await super().edit(image_png, prompt, seed, quality)
+
+    p, _ = mk(tmp_path, F2([png(restyle(base)), png(add_object(restyle(base)))]))
+    first = run(p.generate(PRESETS[0]))
+    run(p.edit("furniture", "desk", source_id=first.id))
+    assert sent[1] != sent[0] and sent[1] == imaging.to_png(imaging.load_rgb(str(first.path)))
+    assert p.store.meta(p.store.recent(1)[0]["id"])["source"] == first.id
+
+
+def test_edit_validation_and_bad_source(tmp_path, base):
+    p, _ = mk(tmp_path, Fake([png(restyle(base))]))
+    with pytest.raises(ProviderError):
+        run(p.edit("decor", "   "))
+    with pytest.raises(ProviderError):
+        run(p.edit("decor", "x", source_id="../../etc"))
+    with pytest.raises(ProviderError):
+        run(p.edit("decor", "x", source_id="0" * 12))
+    with pytest.raises(KeyError):
+        run(p.edit("style", "x"))
