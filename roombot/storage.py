@@ -63,6 +63,18 @@ class Store:
                 break
         return out
 
+    def is_approved(self, vid: str) -> bool:
+        return (self.approved / f"room_{vid}.png").is_file()
+
+    def best_for_style(self, style_id: str) -> str | None:
+        """Какой вариант представляет интерьер в коллекции: утверждённый важнее, потом финал, потом свежий."""
+        found = [m for m in self.recent(10 ** 6) if m.get("style") == style_id and m.get("kind", "style") in ("style", "refine")
+                 and valid_id(str(m.get("id"))) and self.path(m["id"])]
+        return max(found, key=lambda m: (self.is_approved(m["id"]), m.get("quality") == "final", m.get("ts", 0)))["id"] if found else None
+
+    def approved_windows(self) -> list[dict]:
+        return [m for m in self.recent(10 ** 6) if m.get("kind") == "window" and valid_id(str(m.get("id"))) and self.is_approved(m["id"])]
+
     def approve(self, vid: str) -> Path:
         """Безопасно: копия в approved/. Боевые файлы игры не трогает."""
         src = self.path(vid)

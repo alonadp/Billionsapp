@@ -13,7 +13,7 @@ from .config import Settings
 from .pipeline import GeometryRejected, RoomPipeline, preview_jpeg
 from .providers import ProviderError, make_provider
 from .storage import Quota, QuotaExceeded, Store, valid_id
-from .styles import BY_ID, EDIT_KINDS, PRESETS, resolve
+from .styles import BY_ID, COLLECTION, PRESETS, resolve
 
 log = logging.getLogger("roombot")
 
@@ -21,6 +21,8 @@ HELP = (
     "Генератор комнаты. Геометрия зафиксирована. Всё сначала делается ЧЕРНОВИКОМ (дёшево), финал — после твоего одобрения.\n\n"
     "Основа — пустая комната или вариант, который ты выбрала (/use ID, вернуться: /base).\n"
     "/room [стиль|random] — новый дизайн стен/пола/света на пустой комнате\n"
+    "/set — сделать недостающие интерьеры коллекции\n/sheet — вся коллекция одной картинкой\n"
+    "/export — ZIP для игры: интерьеры и слои утверждённых видов из окна\n\n"
     "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — ОДНА вещь мебели\n"
     "/final ID — довести черновик до высокого качества (дороже)\n"
     "/batch N [стиль] — серия черновиков (до {mb})\n/styles — стили\n/gallery — последние варианты\n"
@@ -39,14 +41,17 @@ class App:
         self.source: dict[int, str] = {}   # текущая основа пользователя (id варианта); нет записи = пустая комната
 
 
-def kb(vid: str, style_id: str | None, final: bool) -> InlineKeyboardMarkup:
+def kb(vid: str, style_id: str | None, final: bool, window: bool = False) -> InlineKeyboardMarkup:
     row1 = [InlineKeyboardButton(text="✅ Утвердить", callback_data=f"ok:{vid}")]
     if not final:
         row1.append(InlineKeyboardButton(text="✨ В финал", callback_data=f"fin:{vid}"))
     row2 = [InlineKeyboardButton(text="➡️ Взять как основу", callback_data=f"use:{vid}")]
     if style_id:
         row2.append(InlineKeyboardButton(text="🔁 Ещё в этом стиле", callback_data=f"more:{style_id}"))
-    return InlineKeyboardMarkup(inline_keyboard=[row1, row2])
+    rows = [row1, row2]
+    if window:
+        rows.append([InlineKeyboardButton(text="🖼 Примерить во все интерьеры", callback_data=f"view:{vid}")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 async def run_job(app: App, msg: Message, uid: int, job) -> bool:
@@ -58,7 +63,7 @@ async def run_job(app: App, msg: Message, uid: int, job) -> bool:
         cap = (f"{'ФИНАЛ' if final else 'Черновик'} · {res.style.title} · id {res.id}\nпопыток: {res.attempts} · {res.verdict.short()}"
                f"\nоснова: {meta.get('source') or 'пустая комната'}")
         sid = (res.style.id if res.style.id in BY_ID else "random") if meta.get("kind") == "style" else None
-        await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=cap, reply_markup=kb(res.id, sid, final))
+        await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=cap, reply_markup=kb(res.id, sid, final, meta.get("kind") == "window"))
         return True
     except QuotaExceeded as e:
         await msg.answer("Суточный лимит вызовов исчерпан." if e.scope == "user" else "Общий суточный лимит бота исчерпан.")
@@ -83,6 +88,43 @@ async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> b
         async with app.sem:
             return await app.pipe.generate(style, charge=lambda: app.quota.consume(uid))   # квота — за каждый платный вызов
     return await run_job(app, msg, uid, job)
+
+
+async def send_sheet(app: App, msg: Message, view_id: str | None = None) -> None:
+    try:
+        jpg = await asyncio.get_running_loop().run_in_executor(None, app.pipe.sheet, view_id)
+        await msg.answer_photo(BufferedInputFile(jpg, "collection.jpg"),
+                               caption=f"Вид {view_id} во всех интерьерах. Нравится — /approve {view_id}" if view_id else "Коллекция интерьеров: 1. Базовый, " + ", ".join(f"{n}. {s.title}" for n, s in enumerate(COLLECTION, 2)))
+    except ProviderError as e:
+        await msg.answer(str(e))
+    except Exception:
+        log.exception("sheet"); await msg.answer("Не удалось собрать картинку, подробности в логе сервера.")
+
+
+async def run_set(app: App, msg: Message, uid: int) -> None:
+    todo = [s for s in COLLECTION if not app.store.best_for_style(s.id)]
+    if not todo:
+        await msg.answer("Все интерьеры уже есть. Переделать один: /room ID_стиля (список: /styles).")
+    else:
+        await msg.answer(f"Делаю {len(todo)}: " + ", ".join(s.title for s in todo) + ". Готовые пропускаю.")
+        failed = []
+        for s in todo:
+            try:
+                async with app.sem:
+                    res = await app.pipe.generate(s, charge=lambda: app.quota.consume(uid))
+                await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=f"{s.title} · id {res.id}\n{res.verdict.short()}",
+                                       reply_markup=kb(res.id, s.id, False))
+            except GeometryRejected as e:
+                failed.append(s); log.info("%s: %s", s.id, e)          # один неудачный интерьер не останавливает остальные
+            except QuotaExceeded:
+                await msg.answer("Суточный лимит вызовов исчерпан. Продолжить завтра: /set"); break
+            except ProviderError as e:
+                await msg.answer(f"Остановилась: {e}\nПотом продолжить: /set"); break
+            except Exception:
+                log.exception("set"); await msg.answer("Внутренняя ошибка, подробности в логе. Продолжить: /set"); break
+        if failed:
+            await msg.answer("Не прошли проверку формы: " + ", ".join(s.title for s in failed) + ". Повторить только их: /set")
+    await send_sheet(app, msg)
 
 
 async def run_edit(app: App, msg: Message, uid: int, kind: str, text: str) -> bool:
@@ -120,7 +162,7 @@ def build_router(app: App) -> Router:
 
     @r.message(Command("styles"))
     async def _styles(m: Message):
-        await m.answer("\n".join(f"`{s.id}` — {s.title}" for s in PRESETS) + "\n`random` — случайный микс", parse_mode="Markdown")
+        await m.answer("Коллекция:\n" + "\n".join(f"`{s.id}` — {s.title}" for s in COLLECTION) + "\n\nЕщё:\n" + "\n".join(f"`{s.id}` — {s.title}" for s in PRESETS) + "\n`random` — случайный микс", parse_mode="Markdown")
 
     @r.message(Command("room"))
     async def _room(m: Message, command: CommandObject):
@@ -154,6 +196,26 @@ def build_router(app: App) -> Router:
                     await run_edit(app, m, uid, kind, command.args or "")
                 await exclusive(uid, m, go)
         _mk()
+
+    @r.message(Command("set"))
+    async def _set(m: Message):
+        await exclusive(m.from_user.id, m, lambda: run_set(app, m, m.from_user.id))
+
+    @r.message(Command("sheet"))
+    async def _sheet(m: Message):
+        await send_sheet(app, m)
+
+    @r.message(Command("export"))
+    async def _export(m: Message):
+        await m.answer("Собираю архив…")
+        try:
+            data, rooms, views = await asyncio.get_running_loop().run_in_executor(None, app.pipe.export)
+            if len(data) > 49 * 1024 * 1024:
+                await m.answer(f"Архив {len(data) // 2 ** 20} МБ, Telegram принимает до 50. Заберите файлы с сервера."); return
+            await m.answer_document(BufferedInputFile(data, "billions_layers.zip"), caption=f"Интерьеров: {rooms}, видов из окна: {views}"
+                                    + ("" if views else " (виды попадают сюда после «✅ Утвердить»)"))
+        except Exception:
+            log.exception("export"); await m.answer("Не удалось собрать архив, подробности в логе сервера.")
 
     @r.message(Command("final"))
     async def _final(m: Message, command: CommandObject):
@@ -253,6 +315,12 @@ def build_router(app: App) -> Router:
         await c.answer(f"Основа: {vid}", show_alert=False)
         if c.message:
             await c.message.answer(f"Основа: {vid}. Теперь /window, /decor, /furniture правят этот вариант. /base — сбросить.")
+
+    @r.callback_query(F.data.startswith("view:"))
+    async def _view_cb(c: CallbackQuery):
+        await c.answer("Примеряю…")
+        if c.message:
+            await send_sheet(app, c.message, c.data[5:])
 
     @r.callback_query(F.data.startswith("fin:"))
     async def _fin_cb(c: CallbackQuery):

@@ -8,8 +8,10 @@ from pathlib import Path
 from roombot import imaging
 from roombot.config import Settings
 from roombot.providers.square import restore
-from .conftest import restyle, scaled, shifted
+from roombot.geometry import Zones
+from .conftest import BASE, restyle, scaled, shifted
 
+WIN = Zones.load(BASE).window_box
 KW = dict(max_outside=Settings.max_outside, min_corr=Settings.min_corr)
 
 
@@ -59,15 +61,6 @@ def test_background_tint_is_ignored(base, base_mask):
     assert imaging.validate(base, base_mask, Image.fromarray(a.astype(np.uint8)), **KW).ok
 
 
-def test_composite_keeps_background_exact(base, base_mask):
-    gen = restyle(base)
-    out = np.asarray(imaging.composite(base, gen, base_mask)).astype(int)
-    far = ~ndi.binary_dilation(base_mask, iterations=8)
-    assert np.abs(out[far] - np.asarray(base).astype(int)[far]).max() == 0      # вне комнаты — пиксель в пиксель эталон
-    inside = ndi.binary_erosion(base_mask, iterations=14)
-    assert np.abs(out[inside] - np.asarray(gen).astype(int)[inside]).max() == 0  # внутри — результат генератора
-
-
 def test_fit_to_canvas():
     assert imaging.fit_to_canvas(Image.new("RGB", (540, 960))).size == imaging.CANVAS
     with pytest.raises(ValueError):
@@ -82,7 +75,7 @@ def real():
 
 def test_real_generation_accepted(base, base_mask, real):
     # регрессия: пороги, подобранные на синтетике, браковали эту хорошую картинку
-    v = imaging.validate(base, base_mask, real, **KW)
+    v = imaging.validate(base, base_mask, real, window=WIN, **KW)
     assert v.ok, v.reason
     assert v.drift <= 2
 
@@ -97,4 +90,4 @@ def move_window(img, dx):
     ("shift8", lambda i: shifted(i, 8, 0)), ("shift8y", lambda i: shifted(i, 0, 8)), ("scale1.02", lambda i: scaled(i, 1.02)),
     ("scale0.97", lambda i: scaled(i, 0.97)), ("mirror", lambda i: i.transpose(Image.FLIP_LEFT_RIGHT)), ("window", lambda i: move_window(i, 20))])
 def test_real_generation_with_drift_rejected(base, base_mask, real, name, f):
-    assert not imaging.validate(base, base_mask, f(real), **KW).ok, name
+    assert not imaging.validate(base, base_mask, f(real), window=WIN, **KW).ok, name

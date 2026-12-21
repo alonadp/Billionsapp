@@ -11,11 +11,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import imaging
+from . import collection, geometry, imaging
 from .config import Settings
 from .providers.base import ImageProvider, ProviderError, TransientProviderError
 from .storage import Store
-from .styles import EDIT_KINDS, Style, build_edit_prompt, build_prompt
+from .styles import BASE_STYLE, COLLECTION, EDIT_KINDS, Style, build_edit_prompt, build_prompt
 
 log = logging.getLogger("roombot.pipeline")
 
@@ -43,6 +43,7 @@ class RoomPipeline:
         if self.base.size != imaging.CANVAS:
             raise SystemExit(f"эталон должен быть {imaging.CANVAS[0]}x{imaging.CANVAS[1]}, а не {self.base.size}")
         self.base_png = imaging.to_png(self.base)
+        self.zones = geometry.Zones.load(Path(settings.base_image))
         cache = settings.data_dir / "base_mask.npy"
         import numpy as np
         if cache.is_file() and cache.stat().st_mtime >= Path(settings.base_image).stat().st_mtime:
@@ -96,14 +97,15 @@ class RoomPipeline:
                 # формат кадра — настройка/возможности модели, а не случайность: платные повторы не помогут
                 raise ProviderError(f"модель вернула кадр {img.size[0]}x{img.size[1]}, а нужен 9:16 ({e})") from e
             verdict = await loop.run_in_executor(None, lambda: imaging.validate(
-                ref, self.mask, gen, max_outside=self.cfg.max_outside, min_corr=min_corr))
+                ref, self.mask, gen, max_outside=self.cfg.max_outside, min_corr=min_corr,
+                window=self.zones.window_box if meta["kind"] in ("style", "refine", "window") else None))
             log.info("попытка %d: %s ok=%s", attempt, verdict.short(), verdict.ok)
             if not verdict.ok:
                 last_reason = verdict.reason
                 if self.cfg.keep_rejected:
                     self.store.save_rejected(imaging.to_png(gen), f"{style.id}: {verdict.short()} | {verdict.reason}")
                 continue
-            final = await loop.run_in_executor(None, lambda: imaging.composite(self.base, gen, self.mask))
+            final = await loop.run_in_executor(None, lambda: geometry.blend(ref, gen, self.zones.for_kind(meta["kind"])))
             png = imaging.to_png(final)
             vid = Store.new_id()
             self.store.save(vid, png, {"style": style.id, "title": style.title, "prompt": style.prompt, "quality": quality,
@@ -142,6 +144,29 @@ class RoomPipeline:
         return await self._run(ref=ref, ref_png=ref_png, make_prompt=lambda n: build_edit_prompt("refine", "", n),
                                quality="final", min_corr=self.cfg.min_corr, meta={"kind": "refine", "source": vid},
                                style=style, seed=seed, charge=charge)
+
+
+    def rooms(self) -> list[tuple[str, str, Image.Image | None]]:
+        """Коллекция по порядку: (id стиля, название, картинка или None, если ещё не сделан)."""
+        out = [(BASE_STYLE.id, BASE_STYLE.title, self.base)]
+        for s in COLLECTION:
+            vid = self.store.best_for_style(s.id)
+            out.append((s.id, s.title, imaging.load_rgb(str(self.store.path(vid))) if vid else None))
+        return out
+
+    def sheet(self, view_id: str | None = None) -> bytes:
+        """Обзор коллекции; view_id — показать все интерьеры с этим видом из окна (бесплатно, без генерации)."""
+        rooms = self.rooms()
+        if view_id:
+            view, _ = self._source(view_id)
+            rooms = [(i, t, im and geometry.blend(im, view, self.zones.glass)) for i, t, im in rooms]
+        return collection.contact_sheet(rooms)
+
+    def export(self) -> tuple[bytes, int, int]:
+        """ZIP для игры: rooms/*.png — интерьеры, windows/*.png — прозрачные слои видов. Возвращает (zip, интерьеров, видов)."""
+        rooms = [(i, im) for i, _, im in self.rooms() if im is not None]
+        views = [(m["id"], geometry.glass_layer(imaging.load_rgb(str(self.store.path(m["id"]))), self.zones.glass)) for m in self.store.approved_windows()]
+        return collection.pack(rooms, views), len(rooms), len(views)
 
 
 def preview_jpeg(png: bytes, quality: int = 88) -> bytes:

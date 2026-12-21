@@ -2,7 +2,7 @@
 
 Идея: генератор может перерисовать стиль (цвета, материалы, свет), но НЕ геометрию.
 Поэтому каждый результат проверяется по эталону (маска силуэта + грубая карта границ),
-а при склейке всё за пределами силуэта берётся из эталона — фон и размер всегда одинаковые.
+а склейка по зонам (geometry.py) берёт из него только то, что разрешено менять.
 """
 from __future__ import annotations
 
@@ -102,24 +102,43 @@ def _edges_half(img: Image.Image) -> np.ndarray:
     return np.minimum(np.hypot(ndi.sobel(g, 0), ndi.sobel(g, 1)), 1.0)
 
 
-def drift_map(a: Image.Image, b: Image.Image, mask: np.ndarray, n: int = 3, reach: int = 16) -> list[int]:
-    """На сколько px сместился каждый из n x n участков комнаты (ищем лучшее наложение карт границ, до 32 px).
-    Новые текстуры меняют силу совпадения, но не его ПОЛОЖЕНИЕ, поэтому перекрас не считается сдвигом."""
+def _match(ea: np.ndarray, eb: np.ndarray, box, reach: int) -> np.ndarray:
+    """Совпадение участка box (x0, y0, x1, y1) при сдвигах до ±reach; eb расширена на reach с каждой стороны."""
+    x0, y0, x1, y1 = box
+    t, s = ea[y0:y1, x0:x1], eb[y0:y1 + 2 * reach, x0:x1 + 2 * reach]
+    tz, one = t - t.mean(), np.ones_like(t)
+    var = fftconvolve(s * s, one, "valid") - fftconvolve(s, one, "valid") ** 2 / t.size
+    return fftconvolve(s, tz[::-1, ::-1], "valid") / np.sqrt(np.maximum(var, 1e-2) * max((tz ** 2).sum(), 1e-6))
+
+
+def _shift(ncc: np.ndarray) -> int:
+    r = ncc.shape[0] // 2
+    dy, dx = np.unravel_index(ncc.argmax(), ncc.shape)
+    return int(max(abs(dx - r), abs(dy - r)) * 2)
+
+
+def window_shift(a: Image.Image, b: Image.Image, box: tuple[int, int, int, int], reach: int = 24) -> int:
+    """Сдвиг окна в px (до 48). Окно при склейке берётся из эталона: уехавшее у модели осталось бы рядом вторым."""
+    return _shift(_match(_edges_half(a), np.pad(_edges_half(b), reach, mode="edge"), [v // 2 for v in box], reach))
+
+
+def drift_map(a: Image.Image, b: Image.Image, mask: np.ndarray, reach: int = 16) -> tuple[list[int], int]:
+    """Насколько сместилась комната. Делим её на 3x3 участка и для каждого строим карту «совпадение при сдвиге на (dx, dy)».
+    Один участок ненадёжен (новый рисунок стен сбивает), поэтому карты складываются по сторонам комнаты.
+    Возвращает ([сдвиг всей комнаты, левой, правой, верхней, нижней стороны] в px, число точно уехавших участков)."""
     ea, eb = _edges_half(a), np.pad(_edges_half(b), reach, mode="edge")
     ys, xs = np.where(mask[::2, ::2])
-    gx = np.linspace(max(xs.min() - 4, 0), min(xs.max() + 5, ea.shape[1]), n + 1).astype(int)
-    gy = np.linspace(max(ys.min() - 4, 0), min(ys.max() + 5, ea.shape[0]), n + 1).astype(int)
-    out = []
-    for j in range(n):
-        for i in range(n):
-            t = ea[gy[j]:gy[j + 1], gx[i]:gx[i + 1]]; h, w = t.shape
-            s = eb[gy[j]:gy[j] + h + 2 * reach, gx[i]:gx[i] + w + 2 * reach]
-            tz, one = t - t.mean(), np.ones_like(t)
-            var = fftconvolve(s * s, one, "valid") - fftconvolve(s, one, "valid") ** 2 / t.size
-            ncc = fftconvolve(s, tz[::-1, ::-1], "valid") / np.sqrt(np.maximum(var, 1e-2))
-            dy, dx = np.unravel_index(ncc.argmax(), ncc.shape)
-            out.append(int(max(abs(dx - reach), abs(dy - reach)) * 2))
-    return out
+    gx = np.linspace(max(xs.min() - 4, 0), min(xs.max() + 5, ea.shape[1]), 4).astype(int)
+    gy = np.linspace(max(ys.min() - 4, 0), min(ys.max() + 5, ea.shape[0]), 4).astype(int)
+    maps, moved = np.empty((3, 3, 2 * reach + 1, 2 * reach + 1)), 0
+
+    for j in range(3):
+        for i in range(3):
+            ncc = maps[j, i] = _match(ea, eb, (gx[i], gy[j], gx[i + 1], gy[j + 1]), reach)
+            # уехал, только если на исходном месте совпадение заметно хуже; иначе участок просто сменил рисунок
+            moved += _shift(ncc) > MAX_LOCAL and ncc[reach - 2:reach + 3, reach - 2:reach + 3].max() < SURE * ncc.max()
+    groups = [maps.mean((0, 1)), maps[:, 0].mean(0), maps[:, 2].mean(0), maps[0].mean(0), maps[2].mean(0)]
+    return [_shift(g) for g in groups], int(moved)
 
 
 @dataclass
@@ -127,7 +146,7 @@ class Verdict:
     ok: bool
     outside: float
     corr: float
-    drift: float = 0.0        # типичный сдвиг, px
+    drift: float = 0.0        # сдвиг всей комнаты, px
     moved: int = 0            # участков из 9, уехавших дальше допуска
     reason: str = ""
 
@@ -135,28 +154,22 @@ class Verdict:
         return f"сдвиг={self.drift:.0f}px участков={self.moved}/9 corr={self.corr:.2f} outside={self.outside:.4f}"
 
 
-MAX_DRIFT = 4      # px, медиана по участкам
-MAX_LOCAL = 6      # px, один участок
-MAX_MOVED = 2      # гладкая стена без деталей может «уехать» ложно, поэтому пару участков прощаем
+SURE = 0.85        # на исходном месте совпадение хуже этой доли лучшего -> участок действительно уехал
+MAX_DRIFT = 4      # px, вся комната
+MAX_LOCAL = 6      # px, одна сторона или участок
+MAX_MOVED = 2      # участков из 9
 
 
-def validate(base: Image.Image, base_mask: np.ndarray, gen: Image.Image, *, max_outside: float, min_corr: float) -> Verdict:
+def validate(base: Image.Image, base_mask: np.ndarray, gen: Image.Image, *, max_outside: float, min_corr: float,
+             window: tuple[int, int, int, int] | None = None) -> Verdict:
     outside, corr = outside_edge_fraction(gen, base_mask), structure_corr(base, gen, base_mask)
-    cells = drift_map(base, gen, base_mask)
-    drift, moved = float(np.median(cells)), sum(c > MAX_LOCAL for c in cells)
+    sides, moved = drift_map(base, gen, base_mask)
+    drift = float(sides[0])
     reasons = []
     if drift > MAX_DRIFT: reasons.append(f"комната сдвинулась на {drift:.0f} px")
+    if sum(d > MAX_LOCAL for d in sides[1:]) > 1: reasons.append(f"комната изменила размер (сдвиг сторон {sides[1:]} px)")
+    if window and (w := window_shift(base, gen, window)) > MAX_LOCAL: reasons.append(f"окно сместилось на {w} px")
     if moved > MAX_MOVED: reasons.append(f"часть комнаты уехала ({moved} из 9 участков)")
     if outside > max_outside: reasons.append(f"лишнее вокруг комнаты ({outside:.4f} > {max_outside})")
     if corr < min_corr: reasons.append(f"это другая комната ({corr:.2f} < {min_corr})")
     return Verdict(not reasons, outside, corr, drift, moved, "; ".join(reasons))
-
-
-def composite(base: Image.Image, gen: Image.Image, base_mask: np.ndarray, feather: float = 1.5, inset: int = 6) -> Image.Image:
-    """Внутри силуэта — результат генератора, снаружи — эталонный фон. Мягкий край.
-    Маска на несколько px шире комнаты, поэтому поджимаем её (inset), иначе по контуру видна кайма чужого фона."""
-    m = ndi.binary_erosion(base_mask, iterations=inset).astype(np.float32)
-    m = ndi.gaussian_filter(m, feather, truncate=3.0)
-    m = np.where(m < 0.004, 0.0, np.where(m > 0.996, 1.0, m))[..., None]   # хвосты гаусса не должны трогать фон
-    out = np.asarray(gen, np.float32) * m + np.asarray(base, np.float32) * (1 - m)
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
