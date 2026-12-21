@@ -16,13 +16,17 @@ class GeminiProvider:
         self._key, self._model = api_key, model
         self._client = client or httpx.AsyncClient(timeout=timeout)
 
+    async def aclose(self) -> None:
+        await self._client.aclose()
+
     async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
         body = {
             "contents": [{"parts": [
                 {"text": prompt},
                 {"inline_data": {"mime_type": "image/png", "data": base64.b64encode(image_png).decode()}},
             ]}],
-            "generationConfig": {"responseModalities": ["IMAGE"], "temperature": 0.7},
+            "generationConfig": {"responseModalities": ["IMAGE"], "temperature": 0.7,
+                                 "imageConfig": {"aspectRatio": "9:16"}},   # сверьте имя поля с актуальной документацией
         }
         if seed is not None:
             body["generationConfig"]["seed"] = seed  # лучшая попытка: не все модели учитывают

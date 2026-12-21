@@ -15,7 +15,10 @@ def _load_dotenv(path: str = ".env") -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        v = v.strip()
+        if v[:1] not in "\"'" and " #" in v:
+            v = v.split(" #", 1)[0].strip()        # инлайн-комментарий
+        os.environ.setdefault(k.strip(), v.strip('"').strip("'"))
 
 
 def _ids(raw: str) -> frozenset[int]:
@@ -29,7 +32,7 @@ def _ids(raw: str) -> frozenset[int]:
 
 @dataclass(frozen=True)
 class Settings:
-    bot_token: str
+    bot_token: str = field(repr=False)
     allowed_user_ids: frozenset[int]
     provider: str = "gemini"                      # gemini | openai
     gemini_api_key: str = field(default="", repr=False)
@@ -41,15 +44,14 @@ class Settings:
     data_dir: Path = Path("roombot_data")
     publish_path: Path | None = None              # если задан — /approve копирует сюда (напр. assets/layers/shell.png)
     max_attempts: int = 3                         # попыток на один вариант (каждая = платный вызов API)
-    daily_limit_per_user: int = 20                # вариантов в сутки на пользователя
-    daily_limit_global: int = 100                 # предохранитель по общему расходу
+    daily_limit_per_user: int = 40                # ПЛАТНЫХ вызовов API в сутки на пользователя (каждая попытка и повтор считаются)
+    daily_limit_global: int = 200                 # предохранитель по общему расходу
     max_batch: int = 6
     concurrency: int = 2                          # одновременных обращений к API
     request_timeout: float = 150.0
     # пороги проверки геометрии (калибруются на реальных результатах — см. README)
-    min_iou: float = 0.98
-    max_drift_px: float = 4.0
-    min_corr: float = 0.88
+    max_outside: float = 0.002                    # доля «рёбер» вне эталонного контура комнаты
+    min_corr: float = 0.88                        # корреляция внутренней структуры
     keep_rejected: bool = False                   # сохранять забракованные кадры для отладки
 
     @classmethod
@@ -72,7 +74,7 @@ class Settings:
             max_attempts=int(g("MAX_ATTEMPTS", cls.max_attempts)), daily_limit_per_user=int(g("DAILY_LIMIT_PER_USER", cls.daily_limit_per_user)),
             daily_limit_global=int(g("DAILY_LIMIT_GLOBAL", cls.daily_limit_global)), max_batch=int(g("MAX_BATCH", cls.max_batch)),
             concurrency=int(g("CONCURRENCY", cls.concurrency)), request_timeout=float(g("REQUEST_TIMEOUT", cls.request_timeout)),
-            min_iou=float(g("MIN_IOU", cls.min_iou)), max_drift_px=float(g("MAX_DRIFT_PX", cls.max_drift_px)),
+            max_outside=float(g("MAX_OUTSIDE", cls.max_outside)),
             min_corr=float(g("MIN_CORR", cls.min_corr)), keep_rejected=g("KEEP_REJECTED", "0") == "1",
         )
         key = {"gemini": s.gemini_api_key, "openai": s.openai_api_key}.get(s.provider)

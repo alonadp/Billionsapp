@@ -20,7 +20,7 @@ log = logging.getLogger("roombot")
 HELP = (
     "Генератор вариантов комнаты (геометрия зафиксирована, меняется только дизайн).\n\n"
     "/room [стиль|random] — один вариант\n/batch N [стиль|random] — серия (до {mb})\n/styles — список стилей\n"
-    "/gallery — последние варианты\n/get ID — файл PNG\n/approve ID — утвердить вариант"
+    "/gallery — последние варианты\n/get ID — файл PNG\n/approve ID — утвердить вариант\n/publish ID — положить в игру (если настроено)"
 )
 
 
@@ -47,17 +47,13 @@ async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> b
     except KeyError:
         await msg.answer("Нет такого стиля. Список: /styles"); return False
     try:
-        app.quota.consume(uid)
-    except QuotaExceeded as e:
-        await msg.answer("Суточный лимит исчерпан." if e.scope == "user" else "Общий суточный лимит бота исчерпан."); return False
-    ok = False
-    try:
         async with app.sem:
-            res = await app.pipe.generate(style)
-        ok = True
+            res = await app.pipe.generate(style, charge=lambda: app.quota.consume(uid))   # квота списывается за каждый платный вызов
         cap = f"{style.title} · id {res.id}\nпопыток: {res.attempts} · {res.verdict.short()}"
         await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "room.jpg"), caption=cap, reply_markup=kb(res.id, res.style.id if res.style.id in BY_ID else "random"))
         return True
+    except QuotaExceeded as e:
+        await msg.answer("Суточный лимит вызовов исчерпан." if e.scope == "user" else "Общий суточный лимит бота исчерпан.")
     except GeometryRejected as e:
         await msg.answer(f"Генератор не удержал геометрию за {e.attempts} поп. Попробуйте ещё раз или другой стиль.\n({e.last})")
     except ProviderError as e:
@@ -66,9 +62,6 @@ async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> b
     except Exception:
         log.exception("сбой генерации")
         await msg.answer("Внутренняя ошибка, подробности в логе сервера.")
-    finally:
-        if not ok:
-            app.quota.refund(uid)      # неудачный вариант не списываем с лимита пользователя
     return False
 
 
@@ -134,18 +127,35 @@ def build_router(app: App) -> Router:
     async def approve(vid: str, reply):
         if not valid_id(vid) or not app.store.path(vid):
             await reply("Вариант не найден."); return
-        dst = app.store.approve(vid, app.s.publish_path)
-        await reply(f"Утверждено: {dst.name}" + (f"\nОпубликовано в {app.s.publish_path}" if app.s.publish_path else ""))
+        try:
+            dst = app.store.approve(vid)
+        except OSError:
+            log.exception("approve"); await reply("Не удалось сохранить (ошибка диска), см. лог."); return
+        await reply(f"Утверждено: {dst.name}" + ("\nВ игру: /publish " + vid if app.s.publish_path else ""))
 
     @r.message(Command("approve"))
     async def _approve(m: Message, command: CommandObject):
         await approve((command.args or "").strip(), m.answer)
 
+    @r.message(Command("publish"))
+    async def _publish(m: Message, command: CommandObject):
+        vid = (command.args or "").strip()
+        if not app.s.publish_path:
+            await m.answer("PUBLISH_PATH не настроен."); return
+        if not valid_id(vid) or not app.store.path(vid):
+            await m.answer("Формат: /publish ID (вариант должен существовать)."); return
+        try:
+            backup = app.store.publish(vid, app.s.publish_path)
+        except OSError:
+            log.exception("publish"); await m.answer("Не удалось опубликовать (права/диск), см. лог."); return
+        await m.answer(f"Опубликовано: {app.s.publish_path.name}" + (f"\nПрежний файл сохранён: {backup.name}" if backup else ""))
+
     @r.callback_query(F.data.startswith("ok:"))
     async def _ok(c: CallbackQuery):
+        await c.answer("Утверждаю…")
         if c.message is None:
-            await c.answer("Сообщение устарело"); return
-        await approve(c.data[3:], c.message.answer); await c.answer("Утверждено")
+            return
+        await approve(c.data[3:], c.message.answer)
 
     @r.callback_query(F.data.startswith("more:"))
     async def _more(c: CallbackQuery):
@@ -173,7 +183,11 @@ async def amain() -> None:
     dp = Dispatcher()
     dp.include_router(build_router(app))
     log.info("бот запущен, провайдер=%s, пользователей в allowlist: %d", s.provider, len(s.allowed_user_ids))
-    await dp.start_polling(bot)
+    try:
+        await dp.start_polling(bot)
+    finally:
+        await app.pipe.provider.aclose()
+        await bot.session.close()
 
 
 if __name__ == "__main__":

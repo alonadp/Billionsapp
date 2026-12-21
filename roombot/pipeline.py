@@ -4,6 +4,8 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import random
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -48,9 +50,11 @@ class RoomPipeline:
         else:
             self.mask = imaging.room_mask(self.base); settings.data_dir.mkdir(parents=True, exist_ok=True); np.save(cache, self.mask)
 
-    async def _call(self, prompt: str, seed: int | None) -> bytes:
-        """Вызов провайдера с повтором только временных ошибок (экспоненциальная пауза)."""
+    async def _call(self, prompt: str, seed: int | None, charge: Callable[[], None] | None) -> bytes:
+        """Вызов провайдера с повтором только временных ошибок. КАЖДЫЙ платный вызов проходит через charge() (квота)."""
         for i in range(3):
+            if charge:
+                charge()                      # может бросить QuotaExceeded — до обращения к API
             try:
                 return await self.provider.edit(self.base_png, prompt, seed)
             except TransientProviderError as e:
@@ -60,23 +64,29 @@ class RoomPipeline:
                 await asyncio.sleep(self.retry_delay * (2 ** i))
         raise AssertionError("unreachable")
 
-    async def generate(self, style: Style, seed: int | None = None) -> Result:
+    async def generate(self, style: Style, seed: int | None = None, charge: Callable[[], None] | None = None) -> Result:
         loop = asyncio.get_running_loop()
-        last_reason, best = "нет попыток", None
+        seed = random.getrandbits(31) if seed is None else seed      # у каждого запроса свой токен вариации — иначе дубликаты
+        last_reason = "нет попыток"
         for attempt in range(1, self.cfg.max_attempts + 1):
-            prompt = build_prompt(style, nonce=(seed or 0) * 10 + attempt)
-            raw = await self._call(prompt, None if seed is None else seed + attempt)
+            prompt = build_prompt(style, nonce=seed * 10 + attempt)
+            raw = await self._call(prompt, seed + attempt, charge)
             try:
-                gen = imaging.fit_to_canvas(imaging.load_rgb(raw))
-            except Exception as e:  # битый файл / не тот формат кадра
-                last_reason = f"некорректный кадр: {e}"; log.info("попытка %d: %s", attempt, last_reason); continue
-            verdict, _ = await loop.run_in_executor(None, lambda: imaging.validate(
-                self.base, self.mask, gen, min_iou=self.cfg.min_iou, max_drift=self.cfg.max_drift_px, min_corr=self.cfg.min_corr))
+                img = imaging.load_rgb(raw)
+            except Exception as e:  # битый файл
+                last_reason = f"провайдер вернул не изображение: {type(e).__name__}"; log.info("попытка %d: %s", attempt, last_reason); continue
+            try:
+                gen = imaging.fit_to_canvas(img)
+            except ValueError as e:
+                # формат кадра — настройка/возможности модели, а не случайность: платные повторы не помогут
+                raise ProviderError(f"модель вернула кадр {img.size[0]}x{img.size[1]}, а нужен 9:16 ({e})") from e
+            verdict = await loop.run_in_executor(None, lambda: imaging.validate(
+                self.base, self.mask, gen, max_outside=self.cfg.max_outside, min_corr=self.cfg.min_corr))
             log.info("попытка %d: %s ok=%s", attempt, verdict.short(), verdict.ok)
             if not verdict.ok:
                 last_reason = verdict.reason
                 if self.cfg.keep_rejected:
-                    self.store.save_rejected(imaging.to_png(gen), verdict.short())
+                    self.store.save_rejected(imaging.to_png(gen), f"{style.id}: {verdict.short()} | {verdict.reason}")
                 continue
             final = await loop.run_in_executor(None, lambda: imaging.composite(self.base, gen, self.mask))
             png = imaging.to_png(final)

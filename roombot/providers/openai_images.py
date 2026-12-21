@@ -41,6 +41,9 @@ class OpenAIProvider:
         self._key, self._model, self._quality = api_key, model, quality
         self._client = client or httpx.AsyncClient(timeout=timeout)
 
+    async def aclose(self) -> None:
+        await self._client.aclose()
+
     async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
         boxed, inner_w = letterbox(image_png)
         try:

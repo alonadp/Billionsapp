@@ -15,7 +15,9 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=/var/lib/roombot /var/www/billions/assets/layers
+ReadWritePaths=/var/lib/roombot
+# «-» — не падать, если каталога нет (публикация в игру опциональна)
+ReadWritePaths=-/var/www/billions/assets/layers
 
 [Install]
 WantedBy=multi-user.target

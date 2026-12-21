@@ -58,11 +58,45 @@ def test_all_attempts_bad_rejected(tmp_path, base):
     assert not list(p.store.variants.glob("*.png"))  # забракованное не сохраняется как вариант
 
 
-def test_wrong_aspect_counts_as_failed_attempt(tmp_path, base):
+def test_wrong_aspect_aborts_without_more_paid_calls(tmp_path, base):
+    # регрессия ревью: модель вернула 1:1 — это не случайность, повторные платные попытки бессмысленны
     from PIL import Image
-    sq = png(Image.new("RGB", (1024, 1024)))
-    p, _ = mk(tmp_path, Fake([sq, png(restyle(base))]))
-    assert run(p.generate(PRESETS[0])).attempts == 2
+    fake = Fake([png(Image.new("RGB", (1024, 1024))), png(restyle(base))])
+    p, _ = mk(tmp_path, fake)
+    with pytest.raises(ProviderError, match="9:16"):
+        run(p.generate(PRESETS[0]))
+    assert fake.calls == 1
+
+
+def test_every_paid_call_is_charged_including_failures_and_retries(tmp_path, base):
+    # регрессия ревью: брак и повторы не должны обходить квоту
+    charges = []
+    bad = png(shifted(restyle(base), 20, 0))
+    fake = Fake([TransientProviderError("503"), bad, bad, bad])
+    p, s = mk(tmp_path, fake)
+    with pytest.raises(GeometryRejected):
+        run(p.generate(PRESETS[1], charge=lambda: charges.append(1)))
+    assert len(charges) == fake.calls == s.max_attempts + 1
+
+
+def test_quota_exceeded_stops_before_api_call(tmp_path, base):
+    from roombot.storage import QuotaExceeded
+    fake = Fake([png(restyle(base))])
+    p, _ = mk(tmp_path, fake)
+
+    def deny():
+        raise QuotaExceeded("user")
+    with pytest.raises(QuotaExceeded):
+        run(p.generate(PRESETS[0], charge=deny))
+    assert fake.calls == 0
+
+
+def test_prompts_differ_between_requests_without_seed(tmp_path, base):
+    # регрессия ревью: без seed все запросы стиля были бы одинаковыми
+    fake = Fake([png(restyle(base))])
+    p, _ = mk(tmp_path, fake)
+    run(p.generate(PRESETS[0])); run(p.generate(PRESETS[0]))
+    assert fake.prompts[0] != fake.prompts[1]
 
 
 def test_garbage_bytes_do_not_crash(tmp_path, base):

@@ -16,3 +16,5 @@ class ImageProvider(Protocol):
 
     async def edit(self, image_png: bytes, prompt: str, seed: int | None = None) -> bytes:
         """Принимает эталон (PNG, кадр 9:16) и промпт, возвращает PNG/JPEG-байты результата."""
+
+    async def aclose(self) -> None: ...
