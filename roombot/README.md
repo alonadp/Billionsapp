@@ -44,3 +44,9 @@ journalctl -u billions-roombot -f
 4. Понравилось — `/final ID`: тот же кадр доводится в высоком качестве, композиция проверяется строго против самого черновика (`MIN_CORR`). Затем `/approve` и `/publish`.
 
 Для правок «добавить предмет» проверка структуры мягче (`MIN_CORR_EDIT`), но контур комнаты проверяется так же строго (`MAX_OUTSIDE`). Финал списывает `FINAL_COST` вызовов квоты. Качество: OpenAI — `OPENAI_QUALITY_DRAFT` / `OPENAI_QUALITY`; Gemini — `GEMINI_MODEL` / `GEMINI_MODEL_FINAL`.
+
+
+## Бесплатно: Cloudflare Workers AI
+`PROVIDER=cloudflare`, `CF_ACCOUNT_ID`, `CF_API_TOKEN` (dash.cloudflare.com → Workers AI → Use REST API). Бесплатно 10 000 нейронов в сутки.
+Черновик — FLUX.2 klein 4B (`CF_MODEL`), финал — klein 9B (`CF_MODEL_FINAL`), он расходует примерно в 14 раз больше. Референс у модели не больше 512×512,
+поэтому отправляется только центральный квадрат с комнатой, а результат достраивается фоном до 9:16. Комната в эталоне должна помещаться в этот квадрат.

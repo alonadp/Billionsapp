@@ -34,7 +34,7 @@ def _ids(raw: str) -> frozenset[int]:
 class Settings:
     bot_token: str = field(repr=False)
     allowed_user_ids: frozenset[int]
-    provider: str = "gemini"                      # gemini | openai
+    provider: str = "gemini"                      # gemini | openai | cloudflare
     gemini_api_key: str = field(default="", repr=False)
     gemini_model: str = "gemini-2.5-flash-image"  # ПРОВЕРЬТЕ актуальное имя модели в документации провайдера
     gemini_model_final: str = ""                  # модель для финала; пусто = та же, что для черновиков
@@ -42,6 +42,10 @@ class Settings:
     openai_model: str = "gpt-image-1"
     openai_quality: str = "high"                  # качество ФИНАЛА
     openai_quality_draft: str = "low"             # качество черновика (самое дешёвое)
+    cf_account_id: str = field(default="", repr=False)
+    cf_api_token: str = field(default="", repr=False)
+    cf_model: str = "@cf/black-forest-labs/flux-2-klein-4b"
+    cf_model_final: str = "@cf/black-forest-labs/flux-2-klein-9b"   # сильнее, но съедает заметно больше дневного лимита
     base_image: Path = Path("roombot/base/room_base.png")
     data_dir: Path = Path("roombot_data")
     publish_path: Path | None = None              # если задан — /approve копирует сюда (напр. assets/layers/shell.png)
@@ -73,6 +77,8 @@ class Settings:
             gemini_api_key=g("GEMINI_API_KEY", ""), gemini_model=g("GEMINI_MODEL", cls.gemini_model), gemini_model_final=g("GEMINI_MODEL_FINAL", ""),
             openai_api_key=g("OPENAI_API_KEY", ""), openai_model=g("OPENAI_MODEL", cls.openai_model),
             openai_quality=g("OPENAI_QUALITY", cls.openai_quality), openai_quality_draft=g("OPENAI_QUALITY_DRAFT", cls.openai_quality_draft),
+            cf_account_id=g("CF_ACCOUNT_ID", "").strip(), cf_api_token=g("CF_API_TOKEN", "").strip(),
+            cf_model=g("CF_MODEL", cls.cf_model), cf_model_final=g("CF_MODEL_FINAL", cls.cf_model_final),
             base_image=Path(g("BASE_IMAGE", str(cls.base_image))), data_dir=Path(g("DATA_DIR", str(cls.data_dir))),
             publish_path=Path(g("PUBLISH_PATH")) if g("PUBLISH_PATH") else None,
             max_attempts=int(g("MAX_ATTEMPTS", cls.max_attempts)), daily_limit_per_user=int(g("DAILY_LIMIT_PER_USER", cls.daily_limit_per_user)),
@@ -81,9 +87,9 @@ class Settings:
             max_outside=float(g("MAX_OUTSIDE", cls.max_outside)),
             min_corr=float(g("MIN_CORR", cls.min_corr)), min_corr_edit=float(g("MIN_CORR_EDIT", cls.min_corr_edit)), final_cost=int(g("FINAL_COST", cls.final_cost)), keep_rejected=g("KEEP_REJECTED", "0") == "1",
         )
-        key = {"gemini": s.gemini_api_key, "openai": s.openai_api_key}.get(s.provider)
+        key = {"gemini": s.gemini_api_key, "openai": s.openai_api_key, "cloudflare": s.cf_api_token and s.cf_account_id}.get(s.provider)
         if key is None:
-            raise SystemExit(f"неизвестный PROVIDER={s.provider!r} (gemini | openai)")
+            raise SystemExit(f"неизвестный PROVIDER={s.provider!r} (gemini | openai | cloudflare)")
         if not key:
-            raise SystemExit(f"ключ API для провайдера {s.provider} не задан")
+            raise SystemExit(f"ключ API для провайдера {s.provider} не задан" + (" (нужны CF_API_TOKEN и CF_ACCOUNT_ID)" if s.provider == "cloudflare" else ""))
         return s
