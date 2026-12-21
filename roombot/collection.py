@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import json
 import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
@@ -36,10 +37,27 @@ def contact_sheet(rooms, cols: int = 3) -> bytes:
     return buf.getvalue()
 
 
-def pack(rooms, views) -> bytes:
+def items_sheet(rows) -> bytes:
+    """Каталог мебели; rows — (подпись, RGBA)."""
+    n, cols, cell = len(rows), 4, 300
+    sheet = Image.new("RGB", (cols * (cell + PAD) + PAD, -(-n // cols) * (cell + LABEL + PAD) + PAD), BG)
+    d, font = ImageDraw.Draw(sheet), _font(20)
+    for i, (title, img) in enumerate(rows):
+        x, y = PAD + i % cols * (cell + PAD), PAD + i // cols * (cell + LABEL + PAD)
+        d.rounded_rectangle((x, y, x + cell, y + cell), 16, fill=(28, 40, 76))
+        im = img.copy(); im.thumbnail((cell - 30, cell - 30), Image.LANCZOS)
+        sheet.paste(im, (x + (cell - im.width) // 2, y + (cell - im.height) // 2), im)
+        d.text((x + cell / 2, y + cell + LABEL / 2), title, font=font, fill=INK, anchor="mm")
+    buf = io.BytesIO(); sheet.save(buf, "JPEG", quality=90)
+    return buf.getvalue()
+
+
+def pack(rooms, views, things=(), catalog=()) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:      # PNG уже сжаты
-        for folder, items in (("rooms", rooms), ("windows", views)):
+        for folder, items in (("rooms", rooms), ("windows", views), ("items", things)):
             for name, img in items:
                 b = io.BytesIO(); img.save(b, "PNG"); z.writestr(f"{folder}/{name}.png", b.getvalue())
+        if catalog:
+            z.writestr("items/catalog.json", json.dumps(list(catalog), ensure_ascii=False, indent=1))
     return buf.getvalue()

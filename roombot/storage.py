@@ -44,6 +44,12 @@ class Store:
         (self.variants / f"{vid}.json").write_text(json.dumps({**meta, "id": vid, "ts": time.time()}, ensure_ascii=False, indent=1), "utf-8")
         return p
 
+    def save_meta(self, vid: str, meta: dict) -> None:
+        if not valid_id(vid):
+            raise ValueError("некорректный id")
+        p = self.variants / f"{vid}.json"; tmp = p.with_suffix(".jtmp")
+        tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=1), "utf-8"); tmp.replace(p)
+
     def path(self, vid: str) -> Path | None:
         p = self._png(vid)
         return p if p.is_file() else None

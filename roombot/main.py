@@ -9,7 +9,9 @@ from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import BufferedInputFile, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from . import collection
 from .config import Settings
+from .items import ItemRejected
 from .pipeline import GeometryRejected, RoomPipeline, preview_jpeg
 from .providers import ProviderError, make_provider
 from .storage import Quota, QuotaExceeded, Store, valid_id
@@ -23,7 +25,8 @@ HELP = (
     "/room [стиль|random] — новый дизайн стен/пола/света на пустой комнате\n"
     "/set — сделать недостающие интерьеры коллекции\n/sheet — вся коллекция одной картинкой\n"
     "/export — ZIP для игры: интерьеры и слои утверждённых видов из окна\n\n"
-    "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — ОДНА вещь мебели\n"
+    "/item описание — мебель ОТДЕЛЬНЫМ слоем (прозрачный PNG)\n/items — утверждённая мебель\n\n"
+    "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — вещь прямо в комнате (только посмотреть)\n"
     "/final ID — довести черновик до высокого качества (дороже)\n"
     "/batch N [стиль] — серия черновиков (до {mb})\n/styles — стили\n/gallery — последние варианты\n"
     "/get ID — файл PNG\n/approve ID — утвердить\n/publish ID — положить в игру (если настроено)"
@@ -88,6 +91,35 @@ async def run_one(app: App, msg: Message, uid: int, style_name: str | None) -> b
         async with app.sem:
             return await app.pipe.generate(style, charge=lambda: app.quota.consume(uid))   # квота — за каждый платный вызов
     return await run_job(app, msg, uid, job)
+
+
+def item_kb(iid: str, final: bool) -> InlineKeyboardMarkup:
+    b = lambda text, act: InlineKeyboardButton(text=text, callback_data=f"it:{act}:{iid}")
+    row = [b("✅ Утвердить", "ok")] + ([] if final else [b("✨ В финал", "fin")])
+    return InlineKeyboardMarkup(inline_keyboard=[row, [b("➖ Меньше", "less"), b("➕ Больше", "more")], [b("📄 PNG", "png"), b("🔁 Ещё такую", "again")]])
+
+
+async def show_item(app: App, msg: Message, uid: int, iid: str) -> None:
+    it = app.pipe.load_item(iid)
+    jpg = await asyncio.get_running_loop().run_in_executor(None, app.pipe.preview_item, iid, app.source.get(uid))
+    await msg.answer_photo(BufferedInputFile(jpg, "item.jpg"), reply_markup=item_kb(iid, it.final),
+                           caption=f"{'ФИНАЛ' if it.final else 'Черновик'} · {it.text[:200]}\nid {iid} · ширина {it.width}px\nПримерка в комнате, сама вещь отдельным слоем")
+
+
+async def run_item(app: App, msg: Message, uid: int, make) -> None:
+    """make(charge) -> Item"""
+    try:
+        async with app.sem:
+            it = await make()
+        await show_item(app, msg, uid, it.id)
+    except QuotaExceeded:
+        await msg.answer("Суточный лимит вызовов исчерпан.")
+    except ItemRejected as e:
+        await msg.answer(f"Не получилось: {e}. Попробуй ещё раз или опиши вещь проще.")
+    except ProviderError as e:
+        await msg.answer(f"Ошибка генератора: {e}")
+    except Exception:
+        log.exception("item"); await msg.answer("Внутренняя ошибка, подробности в логе сервера.")
 
 
 async def send_sheet(app: App, msg: Message, view_id: str | None = None) -> None:
@@ -197,6 +229,51 @@ def build_router(app: App) -> Router:
                 await exclusive(uid, m, go)
         _mk()
 
+    @r.message(Command("item"))
+    async def _item(m: Message, command: CommandObject):
+        uid, text = m.from_user.id, (command.args or "").strip()
+        if not text:
+            await m.answer("Опиши одну вещь. Пример: /item деревянный журнальный столик на чёрных ножках"); return
+
+        async def go():
+            await m.answer("Рисую вещь…")
+            await run_item(app, m, uid, lambda: app.pipe.make_item(text, charge=lambda: app.quota.consume(uid)))
+        await exclusive(uid, m, go)
+
+    @r.message(Command("items"))
+    async def _items(m: Message):
+        rows = app.pipe.approved_items()[-24:]
+        if not rows:
+            await m.answer("Утверждённой мебели пока нет. Создать: /item описание"); return
+        jpg = await asyncio.get_running_loop().run_in_executor(
+            None, lambda: collection.items_sheet([(f"{n}. {x['text'][:20]}", app.pipe.load_item(x["id"]).image) for n, x in enumerate(rows, 1)]))
+        await m.answer_photo(BufferedInputFile(jpg, "items.jpg"), caption="\n".join(f"{n}. {x['text'][:28]}" for n, x in enumerate(rows, 1)))
+
+    @r.callback_query(F.data.startswith("it:"))
+    async def _item_cb(c: CallbackQuery):
+        _, act, iid = (c.data.split(":") + ["", ""])[:3]
+        uid, msg = c.from_user.id, c.message
+        if msg is None or not valid_id(iid) or not app.pipe.items.path(iid):
+            await c.answer("Вещь не найдена"); return
+        await c.answer()
+        if act in ("fin", "again"):
+            async def go():
+                await msg.answer("Делаю финал…" if act == "fin" else "Рисую ещё…")
+                if act == "fin":
+                    await run_item(app, msg, uid, lambda: app.pipe.finalize_item(iid, charge=lambda: app.quota.consume(uid, app.s.final_cost)))
+                else:
+                    await run_item(app, msg, uid, lambda: app.pipe.make_item(app.pipe.load_item(iid).text, charge=lambda: app.quota.consume(uid)))
+            await exclusive(uid, msg, go); return
+        try:
+            if act == "ok":
+                app.pipe.items.approve(iid); await msg.answer(f"Мебель утверждена: {iid}. Вся: /items, архив для игры: /export")
+            elif act == "png":
+                await msg.answer_document(BufferedInputFile(app.pipe.items.path(iid).read_bytes(), f"item_{iid}.png"))
+            elif act in ("less", "more"):
+                app.pipe.resize_item(iid, 1 / 1.15 if act == "less" else 1.15); await show_item(app, msg, uid, iid)
+        except Exception:
+            log.exception("item %s", act); await msg.answer("Не получилось, подробности в логе сервера.")
+
     @r.message(Command("set"))
     async def _set(m: Message):
         await exclusive(m.from_user.id, m, lambda: run_set(app, m, m.from_user.id))
@@ -209,11 +286,11 @@ def build_router(app: App) -> Router:
     async def _export(m: Message):
         await m.answer("Собираю архив…")
         try:
-            data, rooms, views = await asyncio.get_running_loop().run_in_executor(None, app.pipe.export)
+            data, rooms, views, things = await asyncio.get_running_loop().run_in_executor(None, app.pipe.export)
             if len(data) > 49 * 1024 * 1024:
                 await m.answer(f"Архив {len(data) // 2 ** 20} МБ, Telegram принимает до 50. Заберите файлы с сервера."); return
-            await m.answer_document(BufferedInputFile(data, "billions_layers.zip"), caption=f"Интерьеров: {rooms}, видов из окна: {views}"
-                                    + ("" if views else " (виды попадают сюда после «✅ Утвердить»)"))
+            await m.answer_document(BufferedInputFile(data, "billions_layers.zip"), caption=f"Интерьеров: {rooms}, видов из окна: {views}, мебели: {things}"
+                                    + ("" if views and things else " (виды и мебель попадают сюда после «✅ Утвердить»)"))
         except Exception:
             log.exception("export"); await m.answer("Не удалось собрать архив, подробности в логе сервера.")
 

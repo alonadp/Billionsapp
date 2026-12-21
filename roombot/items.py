@@ -1,0 +1,152 @@
+"""Мебель отдельными слоями: одна вещь под углом комнаты на прозрачном фоне.
+
+Вещь рисуется на однотонном «ключевом» фоне, который потом вырезается. На фон нанесена разметка пола того же цвета, но темнее:
+модель видит по ней наклон комнаты, а при вырезании разметка исчезает вместе с фоном."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage as ndi
+
+from .imaging import CANVAS
+
+SLOPE = 264 / 434                       # наклон линий пола эталонной комнаты
+FLOOR_CENTER = (540, 1178)
+SIDE = CANVAS[0]
+TOP = (CANVAS[1] - SIDE) // 2
+MIN_W, MAX_W = 60, 700
+
+# (что искать в описании, ширина в комнате px, категория). Порядок важен: «журнальный столик» раньше «стол».
+SIZES = (
+    (r"диван|софа|sofa|couch", 430, "sofa"), (r"кроват|матрас|bed\b", 450, "bed"), (r"столик|тумб|coffee table|nightstand", 230, "small_table"),
+    (r"стол|desk|table", 340, "table"), (r"кресл|armchair", 240, "armchair"), (r"стул|табурет|пуф|chair|stool", 170, "chair"),
+    (r"шкаф|стеллаж|полк|wardrobe|shelf", 270, "storage"), (r"кухн|холодильник|kitchen|fridge", 330, "kitchen"),
+    (r"ферм|майнер|сервер|miner|server", 270, "miner"), (r"ламп|торшер|светильник|lamp", 120, "lamp"),
+    (r"растен|цвет(ок|ы)|кактус|пальм|фикус|plant", 150, "plant"), (r"ков[её]?р|rug|carpet", 460, "rug"))
+_GREEN = r"зел[её]н|салатов|растен|цвет(ок|ы)|кактус|пальм|фикус|трав|лист|green|plant|leaf|cactus|lime"
+_PINK = r"розов|пурпур|фиолет|сирен|маджент|неон|pink|purple|magenta|violet|neon"
+
+PROMPT = """\
+The attached image is a flat {key} chroma-key canvas with faint floor guide lines of an isometric room.
+Draw EXACTLY ONE object: {t}.
+Isometric 3/4 view from above, standing on the guide diamond, its edges parallel to the guide lines, centered, whole object visible,
+filling about two thirds of the canvas, with empty margins on every side. Stylized semi-realistic 3D game asset, clean silhouette,
+soft light from the upper left, high detail. Everything around and behind the object stays a perfectly flat solid {key} background.
+No room, no walls, no floor, no other objects, no shadow on the background, no glow spilling onto the background,
+no {word} color on the object itself, no text, no logo, no people, no watermark."""
+
+REFINE = """\
+The attached image is one game object on a flat {key} chroma-key background. Produce its final high-quality version: sharper detail,
+cleaner materials, consistent light. Keep the SAME object, shape, colors, size, position and angle.
+The background stays a perfectly flat solid {key} color, no shadow, no text."""
+
+
+class ItemRejected(Exception):
+    pass
+
+
+def size_for(text: str) -> tuple[int, str]:
+    t = text.lower()
+    return next(((w, cat) for rx, w, cat in SIZES if re.search(rx, t)), (260, "other"))
+
+
+def key_for(text: str) -> str:
+    """Фон не должен совпадать с цветом вещи: зелёному нужен пурпурный фон, остальному — зелёный."""
+    t = text.lower()
+    return "magenta" if re.search(_GREEN, t) and not re.search(_PINK, t) else "green"
+
+
+COLORS = {"green": ((0, 255, 0), (0, 215, 0), "pure green (#00FF00)"), "magenta": ((255, 0, 255), (215, 0, 215), "pure magenta (#FF00FF)")}
+
+
+def prompt(text: str, key: str, nonce: int) -> str:
+    return PROMPT.format(key=COLORS[key][2], word=key, t=text) + f"\n\nVariation token: {nonce}"
+
+
+def refine_prompt(key: str, nonce: int) -> str:
+    return REFINE.format(key=COLORS[key][2]) + f"\n\nVariation token: {nonce}"
+
+
+def guide(key: str) -> Image.Image:
+    bg, line, _ = COLORS[key]
+    img = Image.new("RGB", CANVAS, bg); d = ImageDraw.Draw(img)
+    cx, cy, half = CANVAS[0] // 2, TOP + 700, 420
+
+    def pt(u, v):                       # u, v — координаты по полу вдоль двух стен, -1..1
+        return cx + (u - v) * half / 2, cy + (u + v) * half / 2 * SLOPE
+    for i in (-1, -.5, 0, .5, 1):
+        d.line([pt(i, -1), pt(i, 1)], fill=line, width=4)
+        d.line([pt(-1, i), pt(1, i)], fill=line, width=4)
+    return img
+
+
+def on_key(item: Image.Image, key: str) -> Image.Image:
+    """Готовая вещь обратно на ключевой фон (для финала)."""
+    k = min(SIDE * 0.7 / item.width, SIDE * 0.7 / item.height)
+    im = item.resize((round(item.width * k), round(item.height * k)), Image.LANCZOS)
+    out = Image.new("RGB", CANVAS, COLORS[key][0])
+    out.paste(im, ((CANVAS[0] - im.width) // 2, (CANVAS[1] - im.height) // 2), im)
+    return out
+
+
+def cut_out(gen: Image.Image, key: str) -> Image.Image:
+    """Ключевой фон -> прозрачность, обрезка по вещи. ItemRejected, если фон не вышел или вещь не одна/не целиком."""
+    a = np.asarray(gen.convert("RGB").crop((0, TOP, SIDE, TOP + SIDE)), np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    k = (g - np.maximum(r, b)) if key == "green" else (np.minimum(r, b) - g)
+    edge = np.concatenate([k[:12].ravel(), k[-12:].ravel(), k[:, :12].ravel(), k[:, -12:].ravel()])
+    if (edge > 110).mean() < 0.97:
+        raise ItemRejected("фон не получился однотонным или вещь вышла за край")
+    alpha = 1 - np.clip((k - 45) / 75, 0, 1)
+    lab, n = ndi.label(alpha > 0.5)
+    if not n:
+        raise ItemRejected("вещь не нарисована")
+    sizes = np.bincount(lab.ravel())[1:]
+    if sizes.max() < 0.01 * k.size:
+        raise ItemRejected("вещь слишком маленькая")
+    if sizes.max() < 0.8 * sizes.sum():
+        raise ItemRejected("нарисовано несколько вещей")
+    keep = ndi.binary_dilation(np.isin(lab, np.where(sizes >= 0.002 * sizes.max())[0] + 1), iterations=3)      # мелкий мусор убираем
+    alpha *= keep
+    # убрать отсвет фона на краях вещи
+    near = ndi.binary_dilation(alpha < 0.98, iterations=4)
+    if key == "green":
+        a[..., 1] = np.where(near, np.minimum(g, np.maximum(r, b)), g)
+    else:
+        spill = np.where(near, np.clip(k, 0, None), 0); a[..., 0] = r - spill; a[..., 2] = b - spill
+    a[alpha <= 0] = 0
+    out = Image.fromarray(np.dstack([np.clip(a, 0, 255), alpha * 255 + 0.5]).astype(np.uint8), "RGBA")
+    ys, xs = np.where(alpha > 0.03)
+    return out.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+
+
+def same_shape(a: Image.Image, b: Image.Image) -> bool:
+    if abs(a.width / a.height - b.width / b.height) > 0.08 * a.width / a.height:
+        return False
+    x, y = (np.asarray(i.getchannel("A").resize((256, 256))) > 127 for i in (a, b))
+    return (x & y).sum() / max((x | y).sum(), 1) > 0.88
+
+
+def place(room: Image.Image, item: Image.Image, width: int, at=FLOOR_CENTER) -> Image.Image:
+    """Примерка: вещь стоит центром основания в точке at, под ней мягкая тень."""
+    im = item.resize((width, max(1, round(item.height * width / item.width))), Image.LANCZOS)
+    depth = width * SLOPE / 2                                  # видимая глубина основания
+    x, y = round(at[0] - width / 2), round(at[1] + depth / 2 - im.height)
+    sh = Image.new("L", room.size, 0)
+    ImageDraw.Draw(sh).polygon([(at[0], at[1] - depth * .75), (at[0] + width * .5, at[1]), (at[0], at[1] + depth * .75), (at[0] - width * .5, at[1])], fill=120)
+    out = room.convert("RGB"); out.paste((8, 8, 18), (0, 0), sh.filter(ImageFilter.GaussianBlur(max(4, width / 25))))
+    out.paste(im, (x, y), im)
+    return out
+
+
+@dataclass
+class Item:
+    id: str
+    text: str
+    width: int
+    image: Image.Image
+    final: bool
+    attempts: int

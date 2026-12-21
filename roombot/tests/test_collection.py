@@ -60,10 +60,10 @@ def test_sheet_and_export(pipe):
     assert empty.size == shown.size
     with pytest.raises(ProviderError):
         pipe.sheet("0" * 12)
-    data, rooms, views = pipe.export()
-    assert (rooms, views) == (2, 0)                                      # неутверждённый вид в игру не попадает
+    data, rooms, views, things = pipe.export()
+    assert (rooms, views, things) == (2, 0, 0)                                      # неутверждённый вид в игру не попадает
     pipe.store.approve(view.id)
-    data, rooms, views = pipe.export()
+    data, *_ = pipe.export()
     names = zipfile.ZipFile(io.BytesIO(data)).namelist()
     assert set(names) == {"rooms/base.png", "rooms/modern.png", f"windows/{view.id}.png"}
     assert Image.open(io.BytesIO(zipfile.ZipFile(io.BytesIO(data)).read(names[-1]))).mode == "RGBA"
