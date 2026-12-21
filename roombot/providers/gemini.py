@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import re
 
 import httpx
 
@@ -36,6 +37,9 @@ class GeminiProvider:
             raise TransientProviderError("таймаут Gemini") from e
         except httpx.HTTPError as e:
             raise TransientProviderError(f"сетевая ошибка Gemini: {type(e).__name__}") from e
+        if r.status_code == 429 and re.search(r"limit:\s*0\b", r.text):
+            # квота модели равна нулю (обычно не включён биллинг) — повторы не помогут
+            raise ProviderError("Gemini HTTP 429: у проекта нулевой лимит на эту модель. Включите оплату (Billing) в Google AI Studio")
         if r.status_code in (429, 500, 502, 503, 504):
             raise TransientProviderError(f"Gemini HTTP {r.status_code}")
         if r.status_code != 200:

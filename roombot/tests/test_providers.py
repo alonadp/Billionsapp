@@ -93,3 +93,11 @@ def test_quality_tiers():
     o = O.OpenAIProvider("K", "m", quality="high", quality_draft="low", client=client(ho))
     asyncio.run(o.edit(SRC, "p")); asyncio.run(o.edit(SRC, "p", quality="final"))
     assert quals == [True, False]
+
+
+@pytest.mark.parametrize("text,permanent", [("Quota exceeded, limit: 0, model: x", True), ("Quota exceeded, limit: 10, model: x", False)])
+def test_gemini_zero_quota_is_not_retried(text, permanent):
+    p = G.GeminiProvider("k", "m", client=client(lambda r: httpx.Response(429, json={"error": {"message": text}})))
+    with pytest.raises(ProviderError) as e:
+        asyncio.run(p.edit(SRC, "x"))
+    assert isinstance(e.value, TransientProviderError) is not permanent
