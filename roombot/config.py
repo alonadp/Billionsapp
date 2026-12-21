@@ -1,0 +1,83 @@
+"""Настройки из переменных окружения (или файла .env рядом с запуском)."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+def _load_dotenv(path: str = ".env") -> None:
+    p = Path(path)
+    if not p.is_file():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def _ids(raw: str) -> frozenset[int]:
+    out = set()
+    for part in raw.replace(";", ",").split(","):
+        part = part.strip()
+        if part:
+            out.add(int(part))  # ValueError при мусоре — лучше упасть на старте
+    return frozenset(out)
+
+
+@dataclass(frozen=True)
+class Settings:
+    bot_token: str
+    allowed_user_ids: frozenset[int]
+    provider: str = "gemini"                      # gemini | openai
+    gemini_api_key: str = field(default="", repr=False)
+    gemini_model: str = "gemini-2.5-flash-image"  # ПРОВЕРЬТЕ актуальное имя модели в документации провайдера
+    openai_api_key: str = field(default="", repr=False)
+    openai_model: str = "gpt-image-1"
+    openai_quality: str = "high"
+    base_image: Path = Path("roombot/base/room_base.png")
+    data_dir: Path = Path("roombot_data")
+    publish_path: Path | None = None              # если задан — /approve копирует сюда (напр. assets/layers/shell.png)
+    max_attempts: int = 3                         # попыток на один вариант (каждая = платный вызов API)
+    daily_limit_per_user: int = 20                # вариантов в сутки на пользователя
+    daily_limit_global: int = 100                 # предохранитель по общему расходу
+    max_batch: int = 6
+    concurrency: int = 2                          # одновременных обращений к API
+    request_timeout: float = 150.0
+    # пороги проверки геометрии (калибруются на реальных результатах — см. README)
+    min_iou: float = 0.98
+    max_drift_px: float = 4.0
+    min_corr: float = 0.88
+    keep_rejected: bool = False                   # сохранять забракованные кадры для отладки
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        _load_dotenv()
+        g = os.environ.get
+        token = g("BOT_TOKEN", "")
+        ids = _ids(g("ALLOWED_USER_IDS", ""))
+        if not token:
+            raise SystemExit("BOT_TOKEN не задан")
+        if not ids:
+            raise SystemExit("ALLOWED_USER_IDS пуст: бот тратит деньги на API, открытый доступ запрещён")
+        s = cls(
+            bot_token=token, allowed_user_ids=ids, provider=g("PROVIDER", "gemini").lower(),
+            gemini_api_key=g("GEMINI_API_KEY", ""), gemini_model=g("GEMINI_MODEL", cls.gemini_model),
+            openai_api_key=g("OPENAI_API_KEY", ""), openai_model=g("OPENAI_MODEL", cls.openai_model),
+            openai_quality=g("OPENAI_QUALITY", cls.openai_quality),
+            base_image=Path(g("BASE_IMAGE", str(cls.base_image))), data_dir=Path(g("DATA_DIR", str(cls.data_dir))),
+            publish_path=Path(g("PUBLISH_PATH")) if g("PUBLISH_PATH") else None,
+            max_attempts=int(g("MAX_ATTEMPTS", cls.max_attempts)), daily_limit_per_user=int(g("DAILY_LIMIT_PER_USER", cls.daily_limit_per_user)),
+            daily_limit_global=int(g("DAILY_LIMIT_GLOBAL", cls.daily_limit_global)), max_batch=int(g("MAX_BATCH", cls.max_batch)),
+            concurrency=int(g("CONCURRENCY", cls.concurrency)), request_timeout=float(g("REQUEST_TIMEOUT", cls.request_timeout)),
+            min_iou=float(g("MIN_IOU", cls.min_iou)), max_drift_px=float(g("MAX_DRIFT_PX", cls.max_drift_px)),
+            min_corr=float(g("MIN_CORR", cls.min_corr)), keep_rejected=g("KEEP_REJECTED", "0") == "1",
+        )
+        key = {"gemini": s.gemini_api_key, "openai": s.openai_api_key}.get(s.provider)
+        if key is None:
+            raise SystemExit(f"неизвестный PROVIDER={s.provider!r} (gemini | openai)")
+        if not key:
+            raise SystemExit(f"ключ API для провайдера {s.provider} не задан")
+        return s

@@ -1,0 +1,21 @@
+[Unit]
+Description=Billions room generator bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=roombot
+WorkingDirectory=/opt/billions
+EnvironmentFile=/etc/roombot.env
+ExecStart=/opt/billions/.venv/bin/python -m roombot.main
+Restart=always
+RestartSec=5
+# усиление изоляции
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/roombot /var/www/billions/assets/layers
+
+[Install]
+WantedBy=multi-user.target
