@@ -19,6 +19,7 @@ class Entry:
     base: str = ""          # из какой обычной вещи делается вариант
     flat: bool = False      # плоский декор: рисуется прямо, наклон стены накладывается расчётом
     text: str = ""          # единственная разрешённая надпись
+    cat: str = ""           # семейство, если его не видно из slug
 
 
 def _family(slug, width, *variants, key="green", own_shape=False):
@@ -31,8 +32,8 @@ def _family(slug, width, *variants, key="green", own_shape=False):
 
 FLOOR = [
     *_family("bed", 338, ("Деревянная кровать", "a simple single wooden bed with a beige blanket and two white pillows"),
-             ("Фиолетовая кровать", "a single wooden bed with a deep purple velvet blanket and lilac pillows"),
-             ("Неоновая кровать", "a futuristic black single bed with a dark quilted blanket and glowing cyan light strips along the frame")),
+             ("Неоновая кровать", "a futuristic matte black single bed with a dark violet quilted blanket, black pillows and glowing violet and cyan light strips along the frame"),
+             ("Золотая кровать", "a luxurious black bed with a tufted black velvet headboard in a polished golden frame, black satin blanket with golden trim, black and gold pillows")),
     *_family("desk", 296, ("Стол с ПК", "a simple brown wooden computer desk with four legs, on it one old light grey plastic CRT monitor, a grey keyboard, a mouse and a small dark grey PC tower"),
              ("Неоновый стол с ПК", "a black gaming desk with two modern flat monitors showing glowing violet code, a black backlit keyboard, a mouse and a black PC tower with violet fans, violet and cyan light strips along the desk edges"),
              ("Золотой стол с ПК", "a luxurious dark glass desk with golden legs, three curved monitors with abstract charts and a premium PC with golden lights")),
@@ -48,13 +49,13 @@ FLOOR = [
              ("Неоновый столик", "a small low coffee table with a fully opaque milky frosted violet glowing top, polished silver chrome legs, empty top, nothing transparent"),
              ("Мраморный столик", "a small low black marble coffee table with golden veins and golden legs, empty top")),
     *_family("shelf", 218, ("Стеллаж из ящиков", "an open shelf rack made of wooden crates with a few small boxes"),
-             ("Лофт-стеллаж", "an open shelf rack of black metal and dark wood with a few books and gadgets"),
+             ("Неоновый стеллаж", "an open shelf rack of matte black metal with solid black shelves, glowing violet and cyan light strips along every shelf edge, a few black boxes and gadgets with violet lights, no wood"),
              ("Золотой стеллаж", "a futuristic open shelf rack with fully opaque glossy white shelves, golden supports, warm light strips under each shelf, a few golden trophies, nothing transparent")),
-    *_family("stand", 101, ("Коробка", "one closed cardboard moving box with a wide strip of brown packing tape across the top and down the front"), ("Деревянная тумба", "a small wooden nightstand with two drawers"),
+    *_family("stand", 101, ("Коробка", "one closed cardboard moving box with a wide strip of brown packing tape across the top and down the front"), ("Неоновая тумба", "a matte black futuristic nightstand with two drawers and thin glowing violet light strips along the drawer edges"),
              ("Сейф с золотом", "a heavy dark steel safe, its closed thick door with a golden wheel handle and golden hinges on the lower right face, a few gold bars lying on top")),
-    *_family("rug", 377, ("Плетёный ковёр", "a flat round woven beige rug lying on the floor"), ("Геометрический ковёр", "a flat round rug with a violet and navy geometric pattern lying on the floor"),
-             ("Неоновый ковёр", "a flat round black rug with a glowing cyan and violet circuit board pattern lying on the floor")),
-    *_family("lamp", 63, ("Торшер", "a very tall floor-standing lamp as high as a person: a long thin black metal pole, a round base and a small beige fabric shade on top, switched on"), ("Лава-лампа", "a tall floor-standing violet lava lamp with floating blobs"),
+    *_family("rug", 377, ("Плетёный ковёр", "a flat round woven beige rug lying on the floor"), ("Неоновый ковёр", "a flat round black rug with a glowing cyan and violet circuit board pattern lying on the floor"),
+             ("Золотой ковёр", "a flat round black velvet rug with an elegant golden art deco ornament and a golden border lying on the floor")),
+    *_family("lamp", 63, ("Торшер", "a very tall floor-standing lamp as high as a person: a long thin black metal pole, a round base and a small beige fabric shade on top, switched on"), ("Лава-лампа", "a tall floor-standing lava lamp: violet liquid with glowing hot pink blobs, matte black metal stand"),
              ("Лампа-луна", "a glowing realistic moon sphere lamp levitating above a thin golden floor stand")),
     *_family("plant", 110, ("Фикус", "a leafy ficus plant in a terracotta pot"), ("Монстера", "a large monstera plant with big deeply split leaves with holes, in a white ceramic pot"),
              ("Светящийся бонсай", "a magical bonsai tree with a thick twisted brown trunk and cloud-shaped crowns of tiny softly glowing turquoise leaves, in a wide low black pot with golden trim"), key="magenta", own_shape=True),
@@ -62,6 +63,10 @@ FLOOR = [
              ("Золотая колонка", "a tall polished golden floor-standing speaker")),
     *_family("arcade", 152, ("Старый автомат", "a retro wooden arcade cabinet with a glowing blue screen"), ("Неоновый автомат", "a black arcade cabinet with violet and cyan neon edges and a glowing screen"),
              ("Золотой автомат", "a golden arcade cabinet with ornate trim and a glowing screen")),
+    Entry("bed_purple", "Фиолетовая кровать", "floor", RARE, "a single wooden bed with a deep purple velvet blanket and lilac pillows", 338, cat="bed"),
+    Entry("shelf_loft", "Лофт-стеллаж", "floor", RARE, "an open shelf rack of black metal and dark wood with a few books and gadgets", 218, cat="shelf"),
+    Entry("stand_wood", "Деревянная тумба", "floor", COMMON, "a small wooden nightstand with two drawers", 112, cat="stand"),
+    Entry("rug_geo", "Геометрический ковёр", "floor", RARE, "a flat round rug with a violet and navy geometric pattern lying on the floor", 377, cat="rug"),
 ]
 
 
@@ -92,6 +97,11 @@ WALL = [
     _w("garland", "Гирлянда", COMMON, 300, "exactly one single hanging string of ten big warm glowing light bulbs on a thick dark cord, drooping in one gentle curve"),
     _w("ivy", "Плющ", COMMON, 170, "one dense hanging bunch of ivy vines with green leaves", key="magenta"),
     _w("poster", "Постер From $0 to Billions", COMMON, 120, "an old beige paper poster with bold black block lettering", text="FROM $0 TO BILLIONS"),
+    _w("chart_poster", "Постер с графиком", COMMON, 105, "an old beige paper poster with a hand-drawn orange rising chart line and an arrow going up"),
+    _w("hustle_poster", "Постер Hustle", COMMON, 95, "a dark worn black paper poster with beige block lettering", text="HUSTLE"),
+    _w("neon_chart", "Неоновый график", RARE, 150, "a cyan and violet neon tube sign of a rising chart line with an arrow, mounted on a solid black rectangular backing board"),
+    _w("gold_bull", "Золотой бык", LEGENDARY, 130, "a square framed picture: a golden bull head relief on black marble in an ornate golden frame"),
+    _w("gold_clock", "Золотые часы", LEGENDARY, 110, "a round luxury wall clock with a black marble face, golden hands and a wide golden rim, no digits"),
     _w("whiteboard", "Доска со схемами", COMMON, 180, "a whiteboard with a thin metal frame, covered with hand-drawn arrows, boxes and chart sketches without any letters"),
     _w("wall_shelf", "Полка", COMMON, 200, "one wooden wall shelf with a few books and a small jar on it", flat=False),
 ]
@@ -127,4 +137,11 @@ PACKS = {
     "table": ("Вещи на стол", TABLE),
     "wall": ("Декор на стену", WALL),
     "windows": ("Виды из окна", WINDOWS),
+}
+
+# цельные стили комнаты: стены и пол, вид из окна, мебель и декор одного характера. rarity выбирает вариант семейства
+SETS = {
+    "coder": {"title": "Кодер", "room": None, "window": "neon_city", "rarity": COMMON, "wall": ("poster", "chart_poster", "hustle_poster", "whiteboard")},
+    "neon": {"title": "Неон", "room": "cyberpunk", "window": "neon_city", "rarity": RARE, "wall": ("neon_cat", "neon_chart", "hex_panels")},
+    "gold": {"title": "Золото", "room": "premium", "window": "city_sunset", "rarity": LEGENDARY, "wall": ("gold_bull", "gold_clock")},
 }

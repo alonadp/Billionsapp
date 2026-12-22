@@ -1,0 +1,374 @@
+{
+ "coder": {
+  "title": "Кодер",
+  "room": "room_coder.webp",
+  "window": "neon_city",
+  "light": [
+   0.97,
+   0.93,
+   0.9
+  ],
+  "wall": [
+   {
+    "id": "hustle_poster",
+    "side": "left",
+    "along": 0.52,
+    "height": 2.45,
+    "scale": 0.9
+   },
+   {
+    "id": "chart_poster",
+    "side": "left",
+    "along": 1.62,
+    "height": 2.3,
+    "scale": 1
+   },
+   {
+    "id": "poster",
+    "side": "left",
+    "along": 2.85,
+    "height": 2.35,
+    "scale": 1
+   },
+   {
+    "id": "whiteboard",
+    "side": "right",
+    "along": 3.12,
+    "height": 1.95,
+    "scale": 0.9
+   }
+  ],
+  "floor": [
+   {
+    "id": "desk_common",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 0.5,
+    "flip": false
+   },
+   {
+    "id": "chair_common",
+    "anchor": "center",
+    "u": 1.45,
+    "v": 1.35,
+    "flip": false
+   },
+   {
+    "id": "bed_common",
+    "anchor": "back",
+    "u": 2.85,
+    "v": 0.1,
+    "flip": true
+   },
+   {
+    "id": "shelf_common",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 2.3,
+    "flip": true
+   },
+   {
+    "id": "stand_common",
+    "anchor": "back",
+    "u": 3.2,
+    "v": 2.3,
+    "flip": false
+   },
+   {
+    "id": "backpack",
+    "anchor": "center",
+    "u": 2.25,
+    "v": 0.4,
+    "flip": false
+   },
+   {
+    "id": "miner_common",
+    "anchor": "back",
+    "u": 2.2,
+    "v": 3.0,
+    "flip": false
+   },
+   {
+    "id": "miner_common",
+    "anchor": "back",
+    "u": 3.05,
+    "v": 3.1,
+    "flip": false
+   },
+   {
+    "id": "plant_common",
+    "anchor": "center",
+    "u": 0.35,
+    "v": 0.25,
+    "flip": false
+   }
+  ],
+  "top": [
+   {
+    "on": "desk_common",
+    "id": "mug",
+    "du": 0.12,
+    "dv": 0.58,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "shelf_common",
+    "id": "kettle",
+    "du": -0.06,
+    "dv": -0.5,
+    "z": 0,
+    "scale": 1
+   },
+   {
+    "on": "shelf_common",
+    "id": "noodles",
+    "du": -0.06,
+    "dv": -0.08,
+    "z": 0,
+    "scale": 1
+   },
+   {
+    "on": "shelf_common",
+    "id": "books",
+    "du": -0.08,
+    "dv": 0.38,
+    "z": 0,
+    "scale": 0.8
+   },
+   {
+    "on": "stand_common",
+    "id": "router",
+    "du": 0,
+    "dv": 0,
+    "z": 0,
+    "scale": 1.1
+   }
+  ]
+ },
+ "neon": {
+  "title": "Неон",
+  "room": "room_neon.webp",
+  "window": "neon_city",
+  "light": [
+   0.86,
+   0.78,
+   1.04
+  ],
+  "wall": [
+   {
+    "id": "neon_chart",
+    "side": "left",
+    "along": 1.35,
+    "height": 2.15,
+    "scale": 0.95
+   },
+   {
+    "id": "hex_panels",
+    "side": "left",
+    "along": 2.75,
+    "height": 2.25,
+    "scale": 0.8
+   },
+   {
+    "id": "neon_cat",
+    "side": "right",
+    "along": 3.1,
+    "height": 2.0,
+    "scale": 1
+   }
+  ],
+  "floor": [
+   {
+    "id": "rug_rare",
+    "anchor": "center",
+    "u": 2.0,
+    "v": 2.35,
+    "flip": false
+   },
+   {
+    "id": "desk_rare",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 0.5,
+    "flip": false
+   },
+   {
+    "id": "chair_rare",
+    "anchor": "center",
+    "u": 1.45,
+    "v": 1.35,
+    "flip": false
+   },
+   {
+    "id": "bed_rare",
+    "anchor": "back",
+    "u": 2.85,
+    "v": 0.1,
+    "flip": true
+   },
+   {
+    "id": "shelf_rare",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 2.3,
+    "flip": true
+   },
+   {
+    "id": "stand_rare",
+    "anchor": "back",
+    "u": 3.2,
+    "v": 2.3,
+    "flip": false
+   },
+   {
+    "id": "speaker_rare",
+    "anchor": "back",
+    "u": 2.05,
+    "v": 0.1,
+    "flip": false
+   },
+   {
+    "id": "miner_rare",
+    "anchor": "back",
+    "u": 2.95,
+    "v": 3.15,
+    "flip": false
+   },
+   {
+    "id": "lamp_rare",
+    "anchor": "center",
+    "u": 0.35,
+    "v": 0.25,
+    "flip": false
+   }
+  ],
+  "top": [
+   {
+    "on": "desk_rare",
+    "id": "mug",
+    "du": 0.12,
+    "dv": 0.58,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "stand_rare",
+    "id": "router",
+    "du": 0,
+    "dv": 0,
+    "z": 0,
+    "scale": 1.1
+   }
+  ]
+ },
+ "gold": {
+  "title": "Золото",
+  "room": "room_gold.webp",
+  "window": "city_sunset",
+  "light": [
+   1.0,
+   0.94,
+   0.86
+  ],
+  "wall": [
+   {
+    "id": "gold_bull",
+    "side": "left",
+    "along": 1.4,
+    "height": 2.35,
+    "scale": 1
+   },
+   {
+    "id": "gold_clock",
+    "side": "right",
+    "along": 3.1,
+    "height": 2.05,
+    "scale": 1
+   }
+  ],
+  "floor": [
+   {
+    "id": "rug_legendary",
+    "anchor": "center",
+    "u": 2.0,
+    "v": 2.35,
+    "flip": false
+   },
+   {
+    "id": "desk_legendary",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 0.5,
+    "flip": false
+   },
+   {
+    "id": "chair_legendary",
+    "anchor": "center",
+    "u": 1.45,
+    "v": 1.35,
+    "flip": false
+   },
+   {
+    "id": "bed_legendary",
+    "anchor": "back",
+    "u": 2.85,
+    "v": 0.1,
+    "flip": true
+   },
+   {
+    "id": "shelf_legendary",
+    "anchor": "back",
+    "u": 0.08,
+    "v": 2.3,
+    "flip": true
+   },
+   {
+    "id": "stand_legendary",
+    "anchor": "back",
+    "u": 3.2,
+    "v": 2.3,
+    "flip": false
+   },
+   {
+    "id": "speaker_legendary",
+    "anchor": "back",
+    "u": 2.05,
+    "v": 0.1,
+    "flip": false
+   },
+   {
+    "id": "miner_legendary",
+    "anchor": "back",
+    "u": 2.95,
+    "v": 3.15,
+    "flip": false
+   },
+   {
+    "id": "lamp_legendary",
+    "anchor": "center",
+    "u": 0.35,
+    "v": 0.25,
+    "flip": false
+   }
+  ],
+  "top": [
+   {
+    "on": "desk_legendary",
+    "id": "mug",
+    "du": 0.12,
+    "dv": 0.58,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "shelf_legendary",
+    "id": "plant_legendary",
+    "du": -0.12,
+    "dv": -0.1,
+    "z": 0,
+    "scale": 0.7
+   }
+  ]
+ }
+}

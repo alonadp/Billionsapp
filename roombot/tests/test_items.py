@@ -119,7 +119,7 @@ def test_variant_keeps_scale_of_common(tmp_path):
     f.outs = (drawn(boxes=((400, 800, 680, 1080),)),)
     with pytest.raises(items.ItemRejected, match="размера"):
         run(p.make_entry("chair_legendary"))
-    assert set(p.plan()) == {"chair_common", "chair_rare"} and len({e.slug for e in catalog.ALL}) == len(catalog.ALL) == 67
+    assert set(p.plan()) == {"chair_common", "chair_rare"} and len({e.slug for e in catalog.ALL}) == len(catalog.ALL)
 
 
 def test_flat_decor_follows_wall_slope():

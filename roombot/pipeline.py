@@ -162,7 +162,7 @@ class RoomPipeline:
         tags = {"slug": e.slug, "name": e.name, "slot": e.slot, "rarity": e.rarity}
         if e.slot == "window":
             return await self.edit("window", e.prompt, charge=charge, extra=tags)
-        meta = {**tags, "text": e.name, "key": e.key, "width": e.width, "category": e.slug.removesuffix("_" + e.rarity), "flat": e.flat, "quality": "draft"}
+        meta = {**tags, "text": e.name, "key": e.key, "width": e.width, "category": e.cat or e.slug.removesuffix("_" + e.rarity), "flat": e.flat, "quality": "draft"}
         cat = meta["category"]
         cat = e.slug if e.slug in ground.BLOCKS else cat
         if e.slot == "floor" and cat in ground.BLOCKS:      # точная болванка: угол, размер и опора заданы расчётом

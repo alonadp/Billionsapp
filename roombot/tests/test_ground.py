@@ -35,3 +35,11 @@ def test_shadow_lies_at_foot_and_is_not_clipped(cat):
     im = _box().crop(_box().getbbox()); ft = G.feet(im, cat); sh, pad = G.shadow(im.size, ft); a = np.asarray(sh)
     assert max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max()) <= 6   # нет обрезанного края
     assert a[int(ft["foot"][1] * im.height) + pad, int(ft["foot"][0] * im.width) + pad] > 100
+
+
+def test_style_sets_are_complete():
+    from roombot import catalog as C
+    from roombot.styles import BY_ID
+    for s in C.SETS.values():
+        assert s["room"] is None or s["room"] in BY_ID
+        assert C.BY_SLUG[s["window"]].slot == "window" and all(C.BY_SLUG[w].slot == "wall" for w in s["wall"])

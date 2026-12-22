@@ -42,53 +42,13 @@
  {
   "n": 2,
   "id": "bed_rare",
-  "name": "Фиолетовая кровать",
+  "name": "Неоновая кровать",
   "slot": "floor",
   "rarity": "rare",
   "key": "green",
   "flat": false,
   "room_width": 329,
   "image": "bed_rare.webp",
-  "ground": {
-   "shape": "box",
-   "foot": [
-    0.4994,
-    0.6777
-   ],
-   "corners": [
-    [
-     0.3543,
-     0.3569
-    ],
-    [
-     0.9974,
-     0.7707
-    ],
-    [
-     0.6444,
-     0.9986
-    ],
-    [
-     0.0013,
-     0.5848
-    ]
-   ]
-  },
-  "shadow": {
-   "image": "bed_rare_shadow.webp",
-   "pad": 0.1245
-  }
- },
- {
-  "n": 3,
-  "id": "bed_legendary",
-  "name": "Неоновая кровать",
-  "slot": "floor",
-  "rarity": "legendary",
-  "key": "green",
-  "flat": false,
-  "room_width": 329,
-  "image": "bed_legendary.webp",
   "ground": {
    "shape": "box",
    "foot": [
@@ -115,8 +75,48 @@
    ]
   },
   "shadow": {
-   "image": "bed_legendary_shadow.webp",
+   "image": "bed_rare_shadow.webp",
    "pad": 0.1245
+  }
+ },
+ {
+  "n": 3,
+  "id": "bed_legendary",
+  "name": "Золотая кровать",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "room_width": 329,
+  "image": "bed_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6808
+   ],
+   "corners": [
+    [
+     0.3548,
+     0.363
+    ],
+    [
+     0.9974,
+     0.7733
+    ],
+    [
+     0.644,
+     0.9987
+    ],
+    [
+     0.0013,
+     0.5884
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "bed_legendary_shadow.webp",
+   "pad": 0.1247
   }
  },
  {
@@ -711,41 +711,41 @@
  {
   "n": 20,
   "id": "shelf_rare",
-  "name": "Лофт-стеллаж",
+  "name": "Неоновый стеллаж",
   "slot": "floor",
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 219,
+  "room_width": 220,
   "image": "shelf_rare.webp",
   "ground": {
    "shape": "box",
    "foot": [
-    0.5,
-    0.735
+    0.4916,
+    0.7405
    ],
    "corners": [
     [
-     0.2653,
-     0.4714
+     0.2451,
+     0.4824
     ],
     [
-     0.9642,
-     0.8689
+     0.968,
+     0.874
     ],
     [
-     0.7347,
+     0.7382,
      0.9986
     ],
     [
-     0.0358,
-     0.6011
+     0.0152,
+     0.607
     ]
    ]
   },
   "shadow": {
    "image": "shelf_rare_shadow.webp",
-   "pad": 0.1267
+   "pad": 0.1263
   }
  },
  {
@@ -831,41 +831,41 @@
  {
   "n": 23,
   "id": "stand_rare",
-  "name": "Деревянная тумба",
+  "name": "Неоновая тумба",
   "slot": "floor",
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 109,
+  "room_width": 112,
   "image": "stand_rare.webp",
   "ground": {
    "shape": "box",
    "foot": [
-    0.4812,
-    0.7418
+    0.5,
+    0.7419
    ],
    "corners": [
     [
-     0.4796,
-     0.4863
+     0.5275,
+     0.4851
     ],
     [
-     0.9608,
-     0.7425
+     0.9985,
+     0.7276
     ],
     [
-     0.4828,
-     0.9973
+     0.4725,
+     0.9987
     ],
     [
-     0.0016,
-     0.7411
+     0.0015,
+     0.7562
     ]
    ]
   },
   "shadow": {
    "image": "stand_rare_shadow.webp",
-   "pad": 0.127
+   "pad": 0.1254
   }
  },
  {
@@ -933,12 +933,12 @@
  {
   "n": 26,
   "id": "rug_rare",
-  "name": "Геометрический ковёр",
+  "name": "Неоновый ковёр",
   "slot": "floor",
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 376,
+  "room_width": 377,
   "image": "rug_rare.webp",
   "ground": {
    "shape": "flat",
@@ -949,18 +949,18 @@
   },
   "shadow": {
    "image": "rug_rare_shadow.webp",
-   "pad": 0.1247
+   "pad": 0.1257
   }
  },
  {
   "n": 27,
   "id": "rug_legendary",
-  "name": "Неоновый ковёр",
+  "name": "Золотой ковёр",
   "slot": "floor",
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "room_width": 377,
+  "room_width": 378,
   "image": "rug_legendary.webp",
   "ground": {
    "shape": "flat",
@@ -971,7 +971,7 @@
   },
   "shadow": {
    "image": "rug_legendary_shadow.webp",
-   "pad": 0.1257
+   "pad": 0.1252
   }
  },
  {
@@ -1005,19 +1005,19 @@
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 63,
+  "room_width": 61,
   "image": "lamp_rare.webp",
   "ground": {
    "shape": "round",
    "foot": [
-    0.4971,
-    0.9304
+    0.497,
+    0.9335
    ],
-   "base": 0.9943
+   "base": 0.994
   },
   "shadow": {
    "image": "lamp_rare_shadow.webp",
-   "pad": 0.592
+   "pad": 0.5893
   }
  },
  {
@@ -1659,5 +1659,202 @@
   "flat": false,
   "room_width": null,
   "image": "future_city.webp"
+ },
+ {
+  "n": 68,
+  "id": "bed_purple",
+  "name": "Фиолетовая кровать",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "room_width": 329,
+  "image": "bed_purple.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6777
+   ],
+   "corners": [
+    [
+     0.3543,
+     0.3569
+    ],
+    [
+     0.9974,
+     0.7707
+    ],
+    [
+     0.6444,
+     0.9986
+    ],
+    [
+     0.0013,
+     0.5848
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "bed_purple_shadow.webp",
+   "pad": 0.1245
+  }
+ },
+ {
+  "n": 69,
+  "id": "shelf_loft",
+  "name": "Лофт-стеллаж",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "room_width": 219,
+  "image": "shelf_loft.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.735
+   ],
+   "corners": [
+    [
+     0.2653,
+     0.4714
+    ],
+    [
+     0.9642,
+     0.8689
+    ],
+    [
+     0.7347,
+     0.9986
+    ],
+    [
+     0.0358,
+     0.6011
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "shelf_loft_shadow.webp",
+   "pad": 0.1267
+  }
+ },
+ {
+  "n": 70,
+  "id": "stand_wood",
+  "name": "Деревянная тумба",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "room_width": 109,
+  "image": "stand_wood.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4812,
+    0.7418
+   ],
+   "corners": [
+    [
+     0.4796,
+     0.4863
+    ],
+    [
+     0.9608,
+     0.7425
+    ],
+    [
+     0.4828,
+     0.9973
+    ],
+    [
+     0.0016,
+     0.7411
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "stand_wood_shadow.webp",
+   "pad": 0.127
+  }
+ },
+ {
+  "n": 71,
+  "id": "rug_geo",
+  "name": "Геометрический ковёр",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "room_width": 376,
+  "image": "rug_geo.webp",
+  "ground": {
+   "shape": "flat",
+   "foot": [
+    0.5,
+    0.5
+   ]
+  },
+  "shadow": {
+   "image": "rug_geo_shadow.webp",
+   "pad": 0.1247
+  }
+ },
+ {
+  "n": 72,
+  "id": "chart_poster",
+  "name": "Постер с графиком",
+  "slot": "wall",
+  "rarity": "common",
+  "key": "green",
+  "flat": true,
+  "room_width": 105,
+  "image": "chart_poster.webp"
+ },
+ {
+  "n": 73,
+  "id": "hustle_poster",
+  "name": "Постер Hustle",
+  "slot": "wall",
+  "rarity": "common",
+  "key": "green",
+  "flat": true,
+  "room_width": 95,
+  "image": "hustle_poster.webp"
+ },
+ {
+  "n": 74,
+  "id": "neon_chart",
+  "name": "Неоновый график",
+  "slot": "wall",
+  "rarity": "rare",
+  "key": "green",
+  "flat": true,
+  "room_width": 150,
+  "image": "neon_chart.webp"
+ },
+ {
+  "n": 75,
+  "id": "gold_bull",
+  "name": "Золотой бык",
+  "slot": "wall",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": true,
+  "room_width": 130,
+  "image": "gold_bull.webp"
+ },
+ {
+  "n": 76,
+  "id": "gold_clock",
+  "name": "Золотые часы",
+  "slot": "wall",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": true,
+  "room_width": 110,
+  "image": "gold_clock.webp"
  }
 ]
