@@ -9,7 +9,7 @@ WEAR={'coder':"The object is old, cheap and really used: scratches, chipped corn
  'neon':"The object is used every day: light scratches, fingerprints, dust, small stickers, worn edges, wrinkled fabric, uneven soft neon glow.",
  'gold':"The object is luxurious but lived-in: aged gold with patina in the grooves, small scuffs, wrinkled fabric, uneven painted highlights instead of mirror shine."}
 CLEAN="It is clean and healthy: no dirt, no stains, no scratches. Soft uneven painted strokes."
-EXTRA={'bed_rare':"The bed is used: the dark blanket is wrinkled with deep folds and unevenly pulled, pillows dented. Neon edge light stays bright.",
+EXTRA={'power_strip':"Only light wear, sockets stay empty: no plugs.",'strip_neon':"Only light wear, sockets stay empty: no plugs.",'bed_rare':"The bed is used: the dark blanket is wrinkled with deep folds and unevenly pulled, pillows dented. Neon edge light stays bright.",
  'bed_legendary':"The bed is used: the black silk blanket is wrinkled with deep folds and unevenly pulled, golden pillows dented.",
  'desk_rare':"Screens are switched on and bright with violet code lines, PC fans glow. Neon edge light stays bright.", 'desk_legendary':"Screens are switched on and bright with colorful charts, the PC glows warm gold.",
  'miner_rare':"The fans glow bright violet and cyan.", 'miner_legendary':"The golden frame is bright and readable, fans glow warm orange.",

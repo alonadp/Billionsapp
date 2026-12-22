@@ -48,3 +48,18 @@ def test_no_thing_sticks_out_of_the_room(room):
         m = Image.new("L", out.size); m.paste(im.getchannel("A"), (round(x - ft[0] * w), round(y - ft[1] * im.height)))
         assert (np.asarray(ImageChops.multiply(m, out)) > 128).sum() == 0, f["key"]
     assert all(t["on"] in spots for t in st["top"])
+
+
+def test_two_same_things_both_cover_cable():
+    img = Image.new("RGB", (1080, 1080), (90, 90, 90)); line = K.route([(1, 2, 0), (2, 2, 0), (3, 2, 0)]); things = []
+    spots = [G.project(1.5, 2), G.project(2.5, 2)]
+    for x, y in spots:
+        m = Image.new("L", (1080, 1080)); ImageDraw.Draw(m).rectangle((x - 12, y - 432, x + 12, y - 408), fill=255); things.append(("can", (3.5, 3.5, 1), m))
+    out = K.draw(img, line, (250, 0, 0), things, plugs=(False, False))
+    assert all(out.getpixel((round(x), round(y - 420)))[0] < 200 for x, y in spots)
+
+
+@pytest.mark.parametrize("room", list(DATA["rooms"]))
+def test_only_cables_of_glowing_rigs_glow(room):
+    for c in DATA["rooms"][room]["cables"]:
+        assert not c["glow"] or c["to"] in ("rig_red", "miner_rare")
