@@ -9,7 +9,7 @@ from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import BufferedInputFile, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
-from . import collection
+from . import catalog, collection
 from .config import Settings
 from .items import ItemRejected
 from .pipeline import GeometryRejected, RoomPipeline, preview_jpeg
@@ -25,7 +25,8 @@ HELP = (
     "/room [стиль|random] — новый дизайн стен/пола/света на пустой комнате\n"
     "/set — сделать недостающие интерьеры коллекции\n/sheet — вся коллекция одной картинкой\n"
     "/export — ZIP для игры: интерьеры и слои утверждённых видов из окна\n\n"
-    "/item описание — мебель ОТДЕЛЬНЫМ слоем (прозрачный PNG)\n/items — утверждённая мебель\n\n"
+    "/plan — весь план коллекции и что готово\n/pack партия — нарисовать недостающее: base, rare, legendary, table, wall, windows\n"
+    "/item описание — своя мебель ОТДЕЛЬНЫМ слоем (прозрачный PNG)\n/items — вся утверждённая мебель\n\n"
     "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — вещь прямо в комнате (только посмотреть)\n"
     "/final ID — довести черновик до высокого качества (дороже)\n"
     "/batch N [стиль] — серия черновиков (до {mb})\n/styles — стили\n/gallery — последние варианты\n"
@@ -103,7 +104,7 @@ async def show_item(app: App, msg: Message, uid: int, iid: str) -> None:
     it = app.pipe.load_item(iid)
     jpg = await asyncio.get_running_loop().run_in_executor(None, app.pipe.preview_item, iid, app.source.get(uid))
     await msg.answer_photo(BufferedInputFile(jpg, "item.jpg"), reply_markup=item_kb(iid, it.final),
-                           caption=f"{'ФИНАЛ' if it.final else 'Черновик'} · {it.text[:200]}\nid {iid} · ширина {it.width}px\nПримерка в комнате, сама вещь отдельным слоем")
+                           caption=f"{'ФИНАЛ' if it.final else 'Черновик'} · {it.text[:200]}" + (f" ({catalog.RARITY_RU[it.meta['rarity']]})" if it.meta.get("rarity") else "") + f"\nid {iid} · ширина {it.width}px\nПримерка в комнате, сама вещь отдельным слоем")
 
 
 async def run_item(app: App, msg: Message, uid: int, make) -> None:
@@ -120,6 +121,50 @@ async def run_item(app: App, msg: Message, uid: int, make) -> None:
         await msg.answer(f"Ошибка генератора: {e}")
     except Exception:
         log.exception("item"); await msg.answer("Внутренняя ошибка, подробности в логе сервера.")
+
+
+def plan_text(app: App) -> str:
+    done = app.pipe.plan(); out = ["✅ утверждено · 🟡 черновик · ▫️ нет"]
+    for key, (title, entries) in catalog.PACKS.items():
+        ok = sum(1 for e in entries if done.get(e.slug, {}).get("approved"))
+        marks = ", ".join(("✅" if done[e.slug]["approved"] else "🟡") + e.name if e.slug in done else "▫️" + e.name for e in entries)
+        out.append(f"\n{title} ({ok}/{len(entries)}) — /pack {key}\n{marks}")
+    return "\n".join(out)
+
+
+async def run_pack(app: App, msg: Message, uid: int, key: str) -> None:
+    title, entries = catalog.PACKS[key]
+    done = app.pipe.plan(); todo = [e for e in entries if e.slug not in done]
+    if not todo:
+        await msg.answer(f"{title}: всё нарисовано. Переделать вещь: кнопка «🔁 Ещё такую». План: /plan"); return
+    waiting = [e for e in todo if e.base and e.base not in done]
+    todo = [e for e in todo if e not in waiting]
+    if waiting:
+        await msg.answer("Сначала нужны обычные версии (/pack base): " + ", ".join(catalog.BY_SLUG[e.base].name for e in waiting))
+    if not todo:
+        return
+    await msg.answer(f"{title}: рисую {len(todo)}. Можно закрыть Telegram, я пришлю всё сюда.")
+    failed = []
+    for e in todo:
+        try:
+            async with app.sem:
+                res = await app.pipe.make_entry(e.slug, charge=lambda: app.quota.consume(uid))
+            if e.slot == "window":
+                await msg.answer_photo(BufferedInputFile(preview_jpeg(res.png), "window.jpg"), caption=f"{e.name} ({catalog.RARITY_RU[e.rarity]}) · id {res.id}",
+                                       reply_markup=kb(res.id, None, False, True))
+            else:
+                await show_item(app, msg, uid, res.id)
+        except (GeometryRejected, ItemRejected) as err:
+            failed.append(e); log.info("%s: %s", e.slug, err)            # одна неудача не останавливает партию
+        except QuotaExceeded:
+            await msg.answer(f"Суточный лимит вызовов исчерпан. Продолжить завтра: /pack {key}"); break
+        except ProviderError as err:
+            await msg.answer(f"Остановилась: {err}\nПродолжить: /pack {key}"); break
+        except Exception:
+            log.exception("pack"); await msg.answer(f"Внутренняя ошибка, подробности в логе. Продолжить: /pack {key}"); break
+    if failed:
+        await msg.answer("Не получились: " + ", ".join(e.name for e in failed) + f". Повторить только их: /pack {key}")
+    await msg.answer("Готово. Утверди удачные, весь план: /plan")
 
 
 async def send_sheet(app: App, msg: Message, view_id: str | None = None) -> None:
@@ -240,14 +285,27 @@ def build_router(app: App) -> Router:
             await run_item(app, m, uid, lambda: app.pipe.make_item(text, charge=lambda: app.quota.consume(uid)))
         await exclusive(uid, m, go)
 
+    @r.message(Command("plan"))
+    async def _plan(m: Message):
+        await m.answer(plan_text(app))
+
+    @r.message(Command("pack"))
+    async def _pack(m: Message, command: CommandObject):
+        key = (command.args or "").strip().lower()
+        if key not in catalog.PACKS:
+            await m.answer("Какую партию рисовать?\n" + "\n".join(f"/pack {k} — {t} ({len(es)})" for k, (t, es) in catalog.PACKS.items())); return
+        await exclusive(m.from_user.id, m, lambda: run_pack(app, m, m.from_user.id, key))
+
     @r.message(Command("items"))
     async def _items(m: Message):
-        rows = app.pipe.approved_items()[-24:]
+        rows = list(enumerate(app.pipe.approved_items(), 1))
         if not rows:
-            await m.answer("Утверждённой мебели пока нет. Создать: /item описание"); return
-        jpg = await asyncio.get_running_loop().run_in_executor(
-            None, lambda: collection.items_sheet([(f"{n}. {x['text'][:20]}", app.pipe.load_item(x["id"]).image) for n, x in enumerate(rows, 1)]))
-        await m.answer_photo(BufferedInputFile(jpg, "items.jpg"), caption="\n".join(f"{n}. {x['text'][:28]}" for n, x in enumerate(rows, 1)))
+            await m.answer("Утверждённой мебели пока нет. Создать: /pack base или /item описание"); return
+        for i in range(0, len(rows), 24):
+            part = rows[i:i + 24]
+            jpg = await asyncio.get_running_loop().run_in_executor(
+                None, lambda: collection.items_sheet([(f"{n}. {x['text'][:20]}", app.pipe.load_item(x["id"]).image) for n, x in part]))
+            await m.answer_photo(BufferedInputFile(jpg, "items.jpg"), caption="\n".join(f"{n}. {x['text'][:28]}" for n, x in part))
 
     @r.callback_query(F.data.startswith("it:"))
     async def _item_cb(c: CallbackQuery):
@@ -262,7 +320,9 @@ def build_router(app: App) -> Router:
                 if act == "fin":
                     await run_item(app, msg, uid, lambda: app.pipe.finalize_item(iid, charge=lambda: app.quota.consume(uid, app.s.final_cost)))
                 else:
-                    await run_item(app, msg, uid, lambda: app.pipe.make_item(app.pipe.load_item(iid).text, charge=lambda: app.quota.consume(uid)))
+                    old, charge = app.pipe.load_item(iid), lambda: app.quota.consume(uid)
+                    slug = old.meta.get("slug")
+                    await run_item(app, msg, uid, lambda: app.pipe.make_entry(slug, charge) if slug in catalog.BY_SLUG else app.pipe.make_item(old.text, charge))
             await exclusive(uid, msg, go); return
         try:
             if act == "ok":

@@ -78,6 +78,17 @@ class Store:
                  and valid_id(str(m.get("id"))) and self.path(m["id"])]
         return max(found, key=lambda m: (self.is_approved(m["id"]), m.get("quality") == "final", m.get("ts", 0)))["id"] if found else None
 
+    def best_by_slug(self) -> dict[str, dict]:
+        """Лучший вариант каждой позиции каталога: утверждённый, потом финал, потом свежий."""
+        out: dict[str, tuple] = {}
+        for m in self.recent(10 ** 6):
+            slug, vid = m.get("slug"), str(m.get("id"))
+            if slug and valid_id(vid) and self.path(vid):
+                rank = (self.is_approved(vid), m.get("quality") == "final", m.get("ts", 0))
+                if slug not in out or rank > out[slug][0]:
+                    out[slug] = (rank, m)
+        return {k: v[1] for k, v in out.items()}
+
     def approved_windows(self) -> list[dict]:
         return [m for m in self.recent(10 ** 6) if m.get("kind") == "window" and valid_id(str(m.get("id"))) and self.is_approved(m["id"])]
 

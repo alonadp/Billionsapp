@@ -17,7 +17,8 @@ SLOPE = 264 / 434                       # наклон линий пола эт�
 FLOOR_CENTER = (540, 1178)
 SIDE = CANVAS[0]
 TOP = (CANVAS[1] - SIDE) // 2
-MIN_W, MAX_W = 60, 700
+WALL_CENTER = {"left": (322, 830), "right": (870, 830)}
+MIN_W, MAX_W = 20, 700
 
 # (что искать в описании, ширина в комнате px, категория). Порядок важен: «журнальный столик» раньше «стол».
 SIZES = (
@@ -36,12 +37,28 @@ Isometric 3/4 view from above, standing on the guide diamond, its edges parallel
 filling about two thirds of the canvas, with empty margins on every side. Stylized semi-realistic 3D game asset, clean silhouette,
 soft light from the upper left, high detail. Everything around and behind the object stays a perfectly flat solid {key} background.
 No room, no walls, no floor, no other objects, no shadow on the background, no glow spilling onto the background,
-no {word} color on the object itself, no text, no logo, no people, no watermark."""
+no {word} color on the object itself, {txt}, no logo, no people, no watermark."""
+
+WALL_PROMPT = PROMPT.replace("standing on the guide diamond, its edges parallel to the guide lines", "mounted on the left wall marked by the guide lines, its edges parallel to them")
+
+FLAT_PROMPT = """\
+The attached image is a flat {key} chroma-key canvas. Draw EXACTLY ONE object on it: {t}.
+Strictly straight-on front view, flat like a sticker, no perspective, no tilt, centered, whole object visible, filling about two thirds
+of the canvas with empty margins on every side. Stylized semi-realistic 3D game asset, clean silhouette, high detail.
+Everything around the object and in its gaps stays a perfectly flat solid {key} background: no wall, no shadow, no glow spilling onto it.
+No {word} color on the object itself, {txt}, no logo, no people, no watermark."""
+
+VARIANT = """\
+The attached image is one game object on a flat {key} chroma-key background. Redesign it into: {t}.
+It replaces the original in the game, so keep EXACTLY the same position on the canvas, scale, footprint, isometric angle and facing direction.
+Stylized semi-realistic 3D game asset, clean silhouette, high detail. EXACTLY ONE object.
+The background stays a perfectly flat solid {key} color, no floor, no shadow, no glow spilling onto it, no {word} color on the object itself,
+{txt}, no logo, no people, no watermark."""
 
 REFINE = """\
 The attached image is one game object on a flat {key} chroma-key background. Produce its final high-quality version: sharper detail,
 cleaner materials, consistent light. Keep the SAME object, shape, colors, size, position and angle.
-The background stays a perfectly flat solid {key} color, no shadow, no text."""
+Keep any lettering exactly as it is, add none. The background stays a perfectly flat solid {key} color, no shadow."""
 
 
 class ItemRejected(Exception):
@@ -62,8 +79,9 @@ def key_for(text: str) -> str:
 COLORS = {"green": ((0, 255, 0), (0, 215, 0), "pure green (#00FF00)"), "magenta": ((255, 0, 255), (215, 0, 215), "pure magenta (#FF00FF)")}
 
 
-def prompt(text: str, key: str, nonce: int) -> str:
-    return PROMPT.format(key=COLORS[key][2], word=key, t=text) + f"\n\nVariation token: {nonce}"
+def prompt(text: str, key: str, nonce: int, template: str = PROMPT, lettering: str = "") -> str:
+    txt = f'the only lettering on it is "{lettering}", spelled exactly' if lettering else "no text"
+    return template.format(key=COLORS[key][2], word=key, t=text, txt=txt) + f"\n\nVariation token: {nonce}"
 
 
 def refine_prompt(key: str, nonce: int) -> str:
@@ -83,9 +101,26 @@ def guide(key: str) -> Image.Image:
     return img
 
 
+def wall_guide(key: str) -> Image.Image:
+    """То же для левой стены: вертикали и линии с её наклоном."""
+    bg, line, _ = COLORS[key]
+    img = Image.new("RGB", CANVAS, bg); d = ImageDraw.Draw(img)
+    x0, x1, h = 200, 880, 500
+    base = CANVAS[1] // 2 + h // 2 + (x1 - x0) * SLOPE / 2
+    for i in range(5):
+        x = x0 + (x1 - x0) * i / 4; y = base - (x - x0) * SLOPE
+        d.line([(x, y), (x, y - h)], fill=line, width=4)
+        d.line([(x0, base - h * i / 4), (x1, base - h * i / 4 - (x1 - x0) * SLOPE)], fill=line, width=4)
+    return img
+
+
+def key_scale(item: Image.Image) -> float:
+    return min(SIDE * 0.7 / item.width, SIDE * 0.7 / item.height)
+
+
 def on_key(item: Image.Image, key: str) -> Image.Image:
     """Готовая вещь обратно на ключевой фон (для финала)."""
-    k = min(SIDE * 0.7 / item.width, SIDE * 0.7 / item.height)
+    k = key_scale(item)
     im = item.resize((round(item.width * k), round(item.height * k)), Image.LANCZOS)
     out = Image.new("RGB", CANVAS, COLORS[key][0])
     out.paste(im, ((CANVAS[0] - im.width) // 2, (CANVAS[1] - im.height) // 2), im)
@@ -130,6 +165,21 @@ def same_shape(a: Image.Image, b: Image.Image) -> bool:
     return (x & y).sum() / max((x | y).sum(), 1) > 0.88
 
 
+def on_wall(item: Image.Image, width: int, side: str) -> Image.Image:
+    """Плоская вещь -> на стену: сжатие по горизонтали и сдвиг по наклону стены. Геометрия точная, надписи не искажаются генератором."""
+    h = max(1, round(item.height * width / item.width / 0.866))
+    im = item.resize((width, h), Image.LANCZOS)
+    drop = round(width * SLOPE)
+    data = (1, 0, 0, SLOPE, 1, -drop) if side == "left" else (1, 0, 0, -SLOPE, 1, 0)
+    return im.transform((width, h + drop), Image.AFFINE, data, resample=Image.BICUBIC)
+
+
+def hang(room: Image.Image, item: Image.Image) -> Image.Image:
+    out = room.convert("RGB"); cx, cy = WALL_CENTER["left"]
+    out.paste(item, (cx - item.width // 2, cy - item.height // 2), item)
+    return out
+
+
 def place(room: Image.Image, item: Image.Image, width: int, at=FLOOR_CENTER) -> Image.Image:
     """Примерка: вещь стоит центром основания в точке at, под ней мягкая тень."""
     im = item.resize((width, max(1, round(item.height * width / item.width))), Image.LANCZOS)
@@ -150,3 +200,4 @@ class Item:
     image: Image.Image
     final: bool
     attempts: int
+    meta: dict

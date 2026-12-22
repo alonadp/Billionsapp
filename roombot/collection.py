@@ -59,5 +59,5 @@ def pack(rooms, views, things=(), catalog=()) -> bytes:
             for name, img in items:
                 b = io.BytesIO(); img.save(b, "PNG"); z.writestr(f"{folder}/{name}.png", b.getvalue())
         if catalog:
-            z.writestr("items/catalog.json", json.dumps(list(catalog), ensure_ascii=False, indent=1))
+            z.writestr("catalog.json", json.dumps(list(catalog), ensure_ascii=False, indent=1))
     return buf.getvalue()

@@ -65,6 +65,7 @@ def test_sheet_and_export(pipe):
     pipe.store.approve(view.id)
     data, *_ = pipe.export()
     names = zipfile.ZipFile(io.BytesIO(data)).namelist()
+    assert "catalog.json" in names; names.remove("catalog.json")
     assert set(names) == {"rooms/base.png", "rooms/modern.png", f"windows/{view.id}.png"}
     assert Image.open(io.BytesIO(zipfile.ZipFile(io.BytesIO(data)).read(names[-1]))).mode == "RGBA"
     assert room.id == pipe.store.best_for_style("modern")

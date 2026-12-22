@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import collection, geometry, imaging, items
+from . import catalog, collection, geometry, imaging, items
 from .config import Settings
 from .providers.base import ImageProvider, ProviderError, TransientProviderError
 from .storage import Store, valid_id
@@ -122,7 +122,7 @@ class RoomPipeline:
                                style=style, seed=seed, charge=charge)
 
     async def edit(self, kind: str, text: str, source_id: str | None = None, seed: int | None = None,
-                   charge: Callable[[], None] | None = None, quality: str = "draft") -> Result:
+                   charge: Callable[[], None] | None = None, quality: str = "draft", extra: dict | None = None) -> Result:
         """Правка поверх основы: window | decor | furniture (одна штука за раз)."""
         if kind not in ("window", "decor", "furniture"):
             raise KeyError(kind)
@@ -132,7 +132,7 @@ class RoomPipeline:
         ref, ref_png = self._source(source_id)
         style = Style(kind, EDIT_KINDS[kind][0], text)
         return await self._run(ref=ref, ref_png=ref_png, make_prompt=lambda n: build_edit_prompt(kind, text, n),
-                               quality=quality, min_corr=self.cfg.min_corr_edit, meta={"kind": kind, "source": source_id},
+                               quality=quality, min_corr=self.cfg.min_corr_edit, meta={"kind": kind, "source": source_id, **(extra or {})},
                                style=style, seed=seed, charge=charge)
 
     async def finalize(self, vid: str, seed: int | None = None, charge: Callable[[], None] | None = None) -> Result:
@@ -156,6 +156,36 @@ class RoomPipeline:
         meta = {"text": text, "key": key, "width": width, "category": cat, "quality": "draft"}
         return await self._draw_item(items.guide(key), lambda n: items.prompt(text, key, n), meta, charge)
 
+    async def make_entry(self, slug: str, charge=None) -> items.Item | Result:
+        """Позиция каталога. Редкие и легендарные варианты рисуются поверх обычной вещи: тот же угол, место и масштаб."""
+        e = catalog.BY_SLUG[slug]
+        tags = {"slug": e.slug, "name": e.name, "slot": e.slot, "rarity": e.rarity}
+        if e.slot == "window":
+            return await self.edit("window", e.prompt, charge=charge, extra=tags)
+        meta = {**tags, "text": e.name, "key": e.key, "width": e.width, "category": e.slug.removesuffix("_" + e.rarity), "flat": e.flat, "quality": "draft"}
+        if e.base:
+            m = self.items.best_by_slug().get(e.base)
+            if not m:
+                raise items.ItemRejected(f"сначала нужна обычная вещь «{catalog.BY_SLUG[e.base].name}»")
+            src = self.load_item(m["id"])
+            return await self._draw_item(items.on_key(src.image, e.key), lambda n: items.prompt(e.prompt, e.key, n, items.VARIANT), {**meta, "source": src.id}, charge, variant_of=src)
+        if e.flat:
+            canvas, tpl = Image.new("RGB", imaging.CANVAS, items.COLORS[e.key][0]), items.FLAT_PROMPT
+        elif e.slot == "wall":
+            canvas, tpl = items.wall_guide(e.key), items.WALL_PROMPT
+        else:
+            canvas, tpl = items.guide(e.key), items.PROMPT
+        return await self._draw_item(canvas, lambda n: items.prompt(e.prompt, e.key, n, tpl, e.text), meta, charge)
+
+    def plan(self) -> dict[str, dict]:
+        """Что из каталога уже есть: slug -> метаданные лучшего варианта (+approved)."""
+        out = {}
+        for st in (self.items, self.store):
+            for slug, m in st.best_by_slug().items():
+                if slug in catalog.BY_SLUG:
+                    out[slug] = {**m, "approved": st.is_approved(m["id"])}
+        return out
+
     async def finalize_item(self, iid: str, charge=None) -> items.Item:
         src = self.load_item(iid); m = self.items.meta(iid)
         if src.final:
@@ -163,7 +193,7 @@ class RoomPipeline:
         meta = {**m, "quality": "final", "source": iid}
         return await self._draw_item(items.on_key(src.image, m["key"]), lambda n: items.refine_prompt(m["key"], n), meta, charge, like=src.image)
 
-    async def _draw_item(self, canvas, make_prompt, meta: dict, charge, like=None) -> items.Item:
+    async def _draw_item(self, canvas, make_prompt, meta: dict, charge, like=None, variant_of: items.Item | None = None) -> items.Item:
         loop, seed = asyncio.get_running_loop(), random.getrandbits(31)
         png, last = imaging.to_png(canvas), "нет попыток"
         for attempt in range(1, self.cfg.max_attempts + 1):
@@ -174,6 +204,11 @@ class RoomPipeline:
                 cut = await loop.run_in_executor(None, items.cut_out, gen, meta["key"])
                 if like is not None and not items.same_shape(like, cut):
                     raise items.ItemRejected("вещь изменила форму")
+                if variant_of is not None:       # масштаб холста общий, поэтому размер варианта в комнате считается точно
+                    k, src = items.key_scale(variant_of.image), variant_of.image
+                    if not (0.7 < cut.width / (src.width * k) < 1.35 and 0.6 < cut.height / (src.height * k) < 1.7):
+                        raise items.ItemRejected("вариант другого размера")
+                    meta["width"] = max(items.MIN_W, round(cut.width * variant_of.width / (src.width * k)))
             except (items.ItemRejected, ValueError, OSError) as e:
                 last = str(e) if isinstance(e, items.ItemRejected) else f"негодная картинка ({type(e).__name__})"
                 log.info("вещь, попытка %d: %s", attempt, last)
@@ -190,7 +225,7 @@ class RoomPipeline:
         if not p:
             raise ProviderError("вещь не найдена")
         m = self.items.meta(iid)
-        return items.Item(iid, m.get("text", ""), int(m.get("width", 260)), Image.open(p).convert("RGBA"), m.get("quality") == "final", m.get("attempts", 1))
+        return items.Item(iid, m.get("text", ""), int(m.get("width", 260)), Image.open(p).convert("RGBA"), m.get("quality") == "final", m.get("attempts", 1), m)
 
     def resize_item(self, iid: str, k: float) -> int:
         it = self.load_item(iid); m = self.items.meta(iid)
@@ -200,21 +235,34 @@ class RoomPipeline:
 
     def preview_item(self, iid: str, room_id: str | None) -> bytes:
         it = self.load_item(iid); room, _ = self._source(room_id)
+        if it.meta.get("slot") == "wall":
+            im = items.on_wall(it.image, it.width, "left") if it.meta.get("flat") else it.image.resize((it.width, max(1, round(it.image.height * it.width / it.image.width))), Image.LANCZOS)
+            return preview_jpeg(imaging.to_png(items.hang(room, im).crop((0, items.TOP, items.SIDE, items.TOP + items.SIDE))))
         return preview_jpeg(imaging.to_png(items.place(room, it.image, it.width).crop((0, items.TOP, items.SIDE, items.TOP + items.SIDE))))
 
     def approved_items(self) -> list[dict]:
-        return [m for m in reversed(self.items.recent(10 ** 6)) if valid_id(str(m.get("id"))) and self.items.is_approved(m["id"])]
+        """Утверждённая мебель; у позиции каталога — только один, лучший вариант."""
+        best = self.items.best_by_slug()
+        return [m for m in reversed(self.items.recent(10 ** 6)) if valid_id(str(m.get("id"))) and self.items.is_approved(m["id"])
+                and (not m.get("slug") or best.get(m["slug"], {}).get("id") == m["id"])]
 
     def items_export(self):
-        """[(id, картинка)], каталог для игры. Поля name/description/image/attributes — те, что обычно ждут NFT-метаданные."""
-        out, catalog = [], []
+        """[(имя файла, картинка)], каталог для игры. Поля name/description/image/attributes — те, что обычно ждут NFT-метаданные."""
+        out, cat = [], []
         for m in self.approved_items():
-            it = self.load_item(m["id"])
-            out.append((it.id, it.image))
-            catalog.append({"id": it.id, "name": it.text[:60], "description": it.text, "image": f"{it.id}.png", "category": m.get("category", "other"),
-                            "room_width": it.width, "aspect": round(it.image.height / it.image.width, 4),
-                            "attributes": [{"trait_type": "category", "value": m.get("category", "other")}]})
-        return out, catalog
+            it = self.load_item(m["id"]); name = m.get("slug") or it.id
+            attrs = {"slot": m.get("slot", "floor"), "category": m.get("category", "other"), "rarity": m.get("rarity", catalog.COMMON)}
+            row = {"id": name, "name": m.get("name") or it.text[:60], "description": it.text, "image": f"{name}.png", "room_width": it.width,
+                   **attrs, "attributes": [{"trait_type": k, "value": v} for k, v in attrs.items()]}
+            if m.get("flat"):                      # плоский декор кладём уже под наклоном каждой стены
+                scale = max(it.width, min(it.image.width, 600))
+                for side in ("left", "right"):
+                    out.append((f"{name}_{side}", items.on_wall(it.image, scale, side)))
+                row["image"] = f"{name}_left.png"; row["image_right"] = f"{name}_right.png"
+            else:
+                out.append((name, it.image))
+            cat.append(row)
+        return out, cat
 
     def rooms(self) -> list[tuple[str, str, Image.Image | None]]:
         """Коллекция по порядку: (id стиля, название, картинка или None, если ещё не сделан)."""
@@ -235,9 +283,14 @@ class RoomPipeline:
     def export(self) -> tuple[bytes, int, int, int]:
         """ZIP для игры: rooms/ — интерьеры, windows/ — прозрачные слои видов, items/ — мебель и catalog.json."""
         rooms = [(i, im) for i, _, im in self.rooms() if im is not None]
-        views = [(m["id"], geometry.glass_layer(imaging.load_rgb(str(self.store.path(m["id"]))), self.zones.glass)) for m in self.store.approved_windows()]
-        things, catalog = self.items_export()
-        return collection.pack(rooms, views, things, catalog), len(rooms), len(views), len(things)
+        best = self.store.best_by_slug()
+        wins = [m for m in self.store.approved_windows() if not m.get("slug") or best[m["slug"]]["id"] == m["id"]]
+        views = [(m.get("slug") or m["id"], geometry.glass_layer(imaging.load_rgb(str(self.store.path(m["id"]))), self.zones.glass)) for m in wins]
+        things, cat = self.items_export()
+        cat += [{"id": m.get("slug") or m["id"], "name": m.get("name") or m.get("prompt", "")[:60], "slot": "window", "rarity": m.get("rarity", catalog.COMMON),
+                 "image": f"{m.get('slug') or m['id']}.png"} for m in wins]
+        cat += [{"id": i, "name": t, "slot": "room", "image": f"{i}.png"} for i, t, im in self.rooms() if im is not None]
+        return collection.pack(rooms, views, things, cat), len(rooms), len(views), len(self.approved_items())
 
 
 def preview_jpeg(png: bytes, quality: int = 88) -> bytes:
