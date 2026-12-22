@@ -37,7 +37,7 @@ Isometric 3/4 view from above, standing on the guide diamond, its edges parallel
 filling about two thirds of the canvas, with empty margins on every side. Stylized semi-realistic 3D game asset, clean silhouette,
 soft light from the upper left, high detail. Everything around and behind the object stays a perfectly flat solid {key} background.
 No room, no walls, no floor, no other objects, no shadow on the background, no glow spilling onto the background,
-no {word} color on the object itself, {txt}, no logo, no people, no watermark."""
+no {word} color, tint or reflected {word} light on the object itself (neutral white studio light), {txt}, no logo, no people, no watermark."""
 
 WALL_PROMPT = PROMPT.replace("standing on the guide diamond, its edges parallel to the guide lines", "mounted on the left wall marked by the guide lines, its edges parallel to them")
 
@@ -46,19 +46,19 @@ The attached image is a flat {key} chroma-key canvas. Draw EXACTLY ONE object on
 Strictly straight-on front view, flat like a sticker, no perspective, no tilt, centered, whole object visible, filling about two thirds
 of the canvas with empty margins on every side. Stylized semi-realistic 3D game asset, clean silhouette, high detail.
 Everything around the object and in its gaps stays a perfectly flat solid {key} background: no wall, no shadow, no glow spilling onto it.
-No {word} color on the object itself, {txt}, no logo, no people, no watermark."""
+No {word} color, tint or reflected {word} light on the object itself (neutral white studio light), {txt}, no logo, no people, no watermark."""
 
 VARIANT = """\
 The attached image is one game object on a flat {key} chroma-key background. Redesign it into: {t}.
 It replaces the original in the game, so keep EXACTLY the same position on the canvas, scale, footprint, isometric angle and facing direction.
 Stylized semi-realistic 3D game asset, clean silhouette, high detail. EXACTLY ONE object.
-The background stays a perfectly flat solid {key} color, no floor, no shadow, no glow spilling onto it, no {word} color on the object itself,
+The background stays a perfectly flat solid {key} color, no floor, no shadow, no glow spilling onto it, no {word} color, tint or reflected {word} light on the object itself (neutral white studio light),
 {txt}, no logo, no people, no watermark."""
 
 REFINE = """\
 The attached image is one game object on a flat {key} chroma-key background. Produce its final high-quality version: sharper detail,
 cleaner materials, consistent light. Keep the SAME object, shape, colors, size, position and angle.
-Keep any lettering exactly as it is, add none. The background stays a perfectly flat solid {key} color, no shadow."""
+Keep any lettering exactly as it is, add none. Neutral white light, no tint from the background. The background stays a perfectly flat solid {key} color, no shadow."""
 
 
 class ItemRejected(Exception):
@@ -136,6 +136,9 @@ def cut_out(gen: Image.Image, key: str) -> Image.Image:
     if (edge > 110).mean() < 0.97:
         raise ItemRejected("фон не получился однотонным или вещь вышла за край")
     alpha = 1 - np.clip((k - 45) / 75, 0, 1)
+    # тень и затемнённая разметка: цвет тёмный, но почти чисто фоновый — судим по доле, а не по яркости
+    top = g if key == "green" else np.minimum(r, b)
+    alpha = np.where(top > 24, np.minimum(alpha, 1 - np.clip((k / np.maximum(top, 1) - 0.5) / 0.2, 0, 1)), alpha)
     lab, n = ndi.label(alpha > 0.5)
     if not n:
         raise ItemRejected("вещь не нарисована")
@@ -186,8 +189,8 @@ def place(room: Image.Image, item: Image.Image, width: int, at=FLOOR_CENTER) -> 
     depth = width * SLOPE / 2                                  # видимая глубина основания
     x, y = round(at[0] - width / 2), round(at[1] + depth / 2 - im.height)
     sh = Image.new("L", room.size, 0)
-    ImageDraw.Draw(sh).polygon([(at[0], at[1] - depth * .75), (at[0] + width * .5, at[1]), (at[0], at[1] + depth * .75), (at[0] - width * .5, at[1])], fill=120)
-    out = room.convert("RGB"); out.paste((8, 8, 18), (0, 0), sh.filter(ImageFilter.GaussianBlur(max(4, width / 25))))
+    sh.paste(150, (x, y + max(3, width // 35)), im.getchannel("A"))
+    out = room.convert("RGB"); out.paste((8, 8, 18), (0, 0), sh.filter(ImageFilter.GaussianBlur(max(3, width / 40))))
     out.paste(im, (x, y), im)
     return out
 

@@ -115,7 +115,7 @@ def test_variant_keeps_scale_of_common(tmp_path):
     w = base.image.width * k                                                 # ширина вещи на холсте варианта
     f.outs = (drawn(boxes=((540 - w * .55, 960 - w * .55, 540 + w * .55, 960 + w * .55),)),)
     rare = run(p.make_entry("chair_rare"))
-    assert abs(rare.width - 210 * 2 * 1.1) <= 6 and rare.meta["rarity"] == "rare" and rare.meta["source"] == base.id
+    assert abs(rare.width - catalog.BY_SLUG["chair_common"].width * 2 * 1.1) <= 6 and rare.meta["rarity"] == "rare" and rare.meta["source"] == base.id
     f.outs = (drawn(boxes=((400, 800, 680, 1080),)),)
     with pytest.raises(items.ItemRejected, match="размера"):
         run(p.make_entry("chair_legendary"))
@@ -158,6 +158,7 @@ def test_window_entry_and_pack_flow(tmp_path, base, monkeypatch):
     vid = app.pipe.plan()["neon_city"]["id"]; app.store.approve(vid)
     assert "windows/neon_city.png" in zipfile.ZipFile(io.BytesIO(app.pipe.export()[0])).namelist()
     calls = app.pipe.provider.calls
+    monkeypatch.setitem(catalog.PACKS, "rare", ("Редкое", [catalog.BY_SLUG["chair_rare"]]))
     run(main.run_pack(app, Msg(), 1, "windows")); run(main.run_pack(app, Msg(), 1, "rare"))
     assert app.pipe.provider.calls == calls and any("/pack base" in t for t in sent)      # готовое и невозможное не оплачиваем
     text = main.plan_text(app); assert "✅Неоновый город" in text and len(text) < 4096
