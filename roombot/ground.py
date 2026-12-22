@@ -6,7 +6,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SLOPE = 264 / 434
 M = 150                                  # пикселей комнаты в метре
@@ -144,9 +144,18 @@ def keep_inside(points, margin: float = 24, back: float = 5) -> tuple[float, flo
     return dx, dy
 
 
+def fill_holes(img: Image.Image, color=(16, 15, 24), alpha: int = 225) -> Image.Image:
+    """Сквозные дырки решётки (ящики) залить тёмным: внутри темно, пол сквозь вещь не просвечивает."""
+    im = img.convert("RGBA"); a = im.getchannel("A"); w, h = im.size
+    out = Image.new("L", (w + 2, h + 2)); out.paste(a.point(lambda v: 255 * (v > 100)), (1, 1)); ImageDraw.floodfill(out, (0, 0), 128)
+    hole = out.crop((1, 1, w + 1, h + 1)).point(lambda v: alpha * (v == 0)).filter(ImageFilter.MaxFilter(3))
+    dark = Image.new("RGBA", im.size, (*color, 0)); dark.putalpha(ImageChops.multiply(hole, out.crop((1, 1, w + 1, h + 1)).point(lambda v: 255 * (v != 128))))
+    return Image.alpha_composite(dark, im)
+
+
 def shadow(size: tuple[int, int], ft: dict) -> tuple[Image.Image, int]:
     """Тень отдельным слоем (L) и отступ вокруг вещи: мягкая под всем низом и плотная там, где вещь касается пола."""
-    w, h = size; pad = round(w * (.12 + (.45 * ft["base"] if ft["shape"] == "round" else 0))) + 4
+    w, h = size; pad = round(w * (.12 + (.45 * ft["base"] if ft["shape"] == "round" else 0))) + (4 if ft["shape"] != "box" else round(min(w, 150) * .36))
     big = (w + 2 * pad, h + 2 * pad); soft, hard = Image.new("L", big), Image.new("L", big); ds, dh = ImageDraw.Draw(soft), ImageDraw.Draw(hard)
     P = lambda p: (p[0] * w + pad, p[1] * h + pad)
     if ft["shape"] == "flat":
@@ -156,11 +165,14 @@ def shadow(size: tuple[int, int], ft: dict) -> tuple[Image.Image, int]:
         ds.ellipse((x - a * 1.25, y - b * 1.15, x + a * 1.45, y + b * 1.25), fill=150); dh.ellipse((x - a, y - b * .9, x + a, y + b * 1.04), fill=150); r1, r2 = a * .22, a * .07
     else:
         c = [P(p) for p in ft["corners"]]; cast = w * .05
-        ds.polygon([(x + (cast if i in (0, 1, 2) else 0), y + (cast * SLOPE if i in (1, 2) else 0)) for i, (x, y) in enumerate(c)], fill=165)
+        ds.polygon([(x + (cast if i in (0, 1, 2) else 0), y + (cast * SLOPE if i in (1, 2) else 0)) for i, (x, y) in enumerate(c)], fill=205)
+        wide = Image.new("L", big); m = min(w, 150); cx, cy = P(ft["foot"])       # широкая мягкая тень вокруг: без неё ящик кажется висящим
+        ImageDraw.Draw(wide).polygon([(cx + (x - cx) * (1 + .42 * m / w), cy + (y - cy) * (1 + .42 * m / w)) for x, y in c], fill=215)
+        soft = ImageChops.lighter(soft, wide.filter(ImageFilter.GaussianBlur(float(max(1, m * .1)))))
         r = w * .035
         for x, y in c:
             dh.ellipse((x - r, y - r * SLOPE - r * .3, x + r, y + r * SLOPE - r * .3), fill=190)
-        dh.line([c[3], c[2], c[1]], fill=90, width=max(2, round(w * .012))); r1, r2 = w * .025, w * .009
+        dh.line([c[3], c[2], c[1]], fill=225, width=max(2, round(w * .02))); r1, r2 = w * .025, w * .009
     soft = soft.filter(ImageFilter.GaussianBlur(float(max(1, r1)))); hard = hard.filter(ImageFilter.GaussianBlur(float(max(.8, r2))))
     return Image.fromarray(np.maximum(np.asarray(soft), np.asarray(hard))), pad
 

@@ -36,7 +36,7 @@
   },
   "shadow": {
    "image": "bed_common_shadow.webp",
-   "pad": 0.1248
+   "pad": 0.1892
   },
   "category": "bed"
  },
@@ -77,7 +77,7 @@
   },
   "shadow": {
    "image": "bed_rare_shadow.webp",
-   "pad": 0.1245
+   "pad": 0.1887
   },
   "category": "bed"
  },
@@ -118,7 +118,7 @@
   },
   "shadow": {
    "image": "bed_legendary_shadow.webp",
-   "pad": 0.1247
+   "pad": 0.1889
   },
   "category": "bed"
  },
@@ -159,7 +159,7 @@
   },
   "shadow": {
    "image": "desk_common_shadow.webp",
-   "pad": 0.126
+   "pad": 0.2028
   },
   "category": "desk"
  },
@@ -200,7 +200,7 @@
   },
   "shadow": {
    "image": "desk_rare_shadow.webp",
-   "pad": 0.1263
+   "pad": 0.2024
   },
   "category": "desk"
  },
@@ -241,7 +241,7 @@
   },
   "shadow": {
    "image": "desk_legendary_shadow.webp",
-   "pad": 0.1254
+   "pad": 0.2009
   },
   "category": "desk"
  },
@@ -282,7 +282,7 @@
   },
   "shadow": {
    "image": "miner_common_shadow.webp",
-   "pad": 0.1262
+   "pad": 0.205
   },
   "category": "miner"
  },
@@ -323,7 +323,7 @@
   },
   "shadow": {
    "image": "miner_rare_shadow.webp",
-   "pad": 0.1268
+   "pad": 0.205
   },
   "category": "miner"
  },
@@ -364,7 +364,7 @@
   },
   "shadow": {
    "image": "miner_legendary_shadow.webp",
-   "pad": 0.1261
+   "pad": 0.2021
   },
   "category": "miner"
  },
@@ -477,7 +477,7 @@
   },
   "shadow": {
    "image": "sofa_common_shadow.webp",
-   "pad": 0.125
+   "pad": 0.1881
   },
   "category": "sofa"
  },
@@ -518,7 +518,7 @@
   },
   "shadow": {
    "image": "sofa_rare_shadow.webp",
-   "pad": 0.1253
+   "pad": 0.1899
   },
   "category": "sofa"
  },
@@ -559,7 +559,7 @@
   },
   "shadow": {
    "image": "sofa_legendary_shadow.webp",
-   "pad": 0.1247
+   "pad": 0.1903
   },
   "category": "sofa"
  },
@@ -600,7 +600,7 @@
   },
   "shadow": {
    "image": "coffee_table_common_shadow.webp",
-   "pad": 0.1247
+   "pad": 0.1889
   },
   "category": "coffee_table"
  },
@@ -641,7 +641,7 @@
   },
   "shadow": {
    "image": "coffee_table_rare_shadow.webp",
-   "pad": 0.1248
+   "pad": 0.1892
   },
   "category": "coffee_table"
  },
@@ -682,7 +682,7 @@
   },
   "shadow": {
    "image": "coffee_table_legendary_shadow.webp",
-   "pad": 0.1248
+   "pad": 0.1892
   },
   "category": "coffee_table"
  },
@@ -723,7 +723,7 @@
   },
   "shadow": {
    "image": "shelf_common_shadow.webp",
-   "pad": 0.1262
+   "pad": 0.204
   },
   "category": "shelf"
  },
@@ -764,7 +764,7 @@
   },
   "shadow": {
    "image": "shelf_rare_shadow.webp",
-   "pad": 0.1263
+   "pad": 0.2024
   },
   "category": "shelf"
  },
@@ -805,7 +805,7 @@
   },
   "shadow": {
    "image": "shelf_legendary_shadow.webp",
-   "pad": 0.1261
+   "pad": 0.2012
   },
   "category": "shelf"
  },
@@ -846,7 +846,7 @@
   },
   "shadow": {
    "image": "stand_common_shadow.webp",
-   "pad": 0.1254
+   "pad": 0.2009
   },
   "category": "stand"
  },
@@ -887,7 +887,7 @@
   },
   "shadow": {
    "image": "stand_rare_shadow.webp",
-   "pad": 0.1254
+   "pad": 0.2018
   },
   "category": "stand"
  },
@@ -928,7 +928,7 @@
   },
   "shadow": {
    "image": "stand_legendary_shadow.webp",
-   "pad": 0.126
+   "pad": 0.2028
   },
   "category": "stand"
  },
@@ -1182,7 +1182,7 @@
   },
   "shadow": {
    "image": "speaker_common_shadow.webp",
-   "pad": 0.1331
+   "pad": 0.2811
   },
   "category": "speaker"
  },
@@ -1223,7 +1223,7 @@
   },
   "shadow": {
    "image": "speaker_rare_shadow.webp",
-   "pad": 0.1315
+   "pad": 0.2844
   },
   "category": "speaker"
  },
@@ -1264,7 +1264,7 @@
   },
   "shadow": {
    "image": "speaker_legendary_shadow.webp",
-   "pad": 0.1307
+   "pad": 0.2827
   },
   "category": "speaker"
  },
@@ -1305,7 +1305,7 @@
   },
   "shadow": {
    "image": "arcade_common_shadow.webp",
-   "pad": 0.1291
+   "pad": 0.2385
   },
   "category": "arcade"
  },
@@ -1346,7 +1346,7 @@
   },
   "shadow": {
    "image": "arcade_rare_shadow.webp",
-   "pad": 0.1278
+   "pad": 0.2218
   },
   "category": "arcade"
  },
@@ -1387,7 +1387,7 @@
   },
   "shadow": {
    "image": "arcade_legendary_shadow.webp",
-   "pad": 0.1271
+   "pad": 0.2206
   },
   "category": "arcade"
  },
@@ -1848,7 +1848,7 @@
   },
   "shadow": {
    "image": "bed_purple_shadow.webp",
-   "pad": 0.1245
+   "pad": 0.1887
   },
   "category": "bed"
  },
@@ -1889,7 +1889,7 @@
   },
   "shadow": {
    "image": "shelf_loft_shadow.webp",
-   "pad": 0.1267
+   "pad": 0.2012
   },
   "category": "shelf"
  },
@@ -1930,7 +1930,7 @@
   },
   "shadow": {
    "image": "stand_wood_shadow.webp",
-   "pad": 0.127
+   "pad": 0.2053
   },
   "category": "stand"
  },
@@ -2049,20 +2049,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 74,
   "image": "trash_bin.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
     0.4981,
-    0.8475
+    0.8519
    ],
-   "base": 0.7359
+   "corners": [
+    [
+     0.4854,
+     0.7052
+    ],
+    [
+     0.835,
+     0.8526
+    ],
+    [
+     0.5107,
+     0.9986
+    ],
+    [
+     0.1612,
+     0.8512
+    ]
+   ]
   },
   "shadow": {
    "image": "trash_bin_shadow.webp",
-   "pad": 0.4583
+   "pad": 0.2252
   }
  },
  {
@@ -2169,20 +2186,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 92,
   "image": "pizza_box.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.4152,
-    0.725
+    0.4114,
+    0.7057
    ],
-   "base": 0.8304
+   "corners": [
+    [
+     0.3568,
+     0.4129
+    ],
+    [
+     0.8141,
+     0.7447
+    ],
+    [
+     0.4661,
+     0.9985
+    ],
+    [
+     0.0088,
+     0.6667
+    ]
+   ]
   },
   "shadow": {
    "image": "pizza_box_shadow.webp",
-   "pad": 0.4987
+   "pad": 0.1884
   }
  },
  {
@@ -2217,20 +2251,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 66,
   "image": "power_strip.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.3798,
-    0.6681
+    0.4971,
+    0.6518
    ],
-   "base": 0.7596
+   "corners": [
+    [
+     0.7758,
+     0.3053
+    ],
+    [
+     0.9882,
+     0.4563
+    ],
+    [
+     0.2183,
+     0.9983
+    ],
+    [
+     0.0059,
+     0.8473
+    ]
+   ]
   },
   "shadow": {
    "image": "power_strip_shadow.webp",
-   "pad": 0.4676
+   "pad": 0.1991
   }
  },
  {
@@ -2241,20 +2292,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 112,
   "image": "rig_blue.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.4932,
-    0.7859
+    0.4957,
+    0.7911
    ],
-   "base": 0.9829
+   "corners": [
+    [
+     0.5214,
+     0.5834
+    ],
+    [
+     0.9812,
+     0.7803
+    ],
+    [
+     0.4701,
+     0.9988
+    ],
+    [
+     0.0103,
+     0.8019
+    ]
+   ]
   },
   "shadow": {
    "image": "rig_blue_shadow.webp",
-   "pad": 0.5692
+   "pad": 0.212
   }
  },
  {
@@ -2265,20 +2333,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 112,
   "image": "rig_red.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.4932,
-    0.7859
+    0.4957,
+    0.7911
    ],
-   "base": 0.9829
+   "corners": [
+    [
+     0.5214,
+     0.5834
+    ],
+    [
+     0.9812,
+     0.7803
+    ],
+    [
+     0.4701,
+     0.9988
+    ],
+    [
+     0.0103,
+     0.8019
+    ]
+   ]
   },
   "shadow": {
    "image": "rig_red_shadow.webp",
-   "pad": 0.5692
+   "pad": 0.212
   }
  },
  {
@@ -2457,20 +2542,37 @@
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 66,
   "image": "strip_neon.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.3011,
-    0.7441
+    0.4972,
+    0.5861
    ],
-   "base": 0.6022
+   "corners": [
+    [
+     0.8235,
+     0.1741
+    ],
+    [
+     0.9888,
+     0.3114
+    ],
+    [
+     0.1709,
+     0.9981
+    ],
+    [
+     0.0056,
+     0.8607
+    ]
+   ]
   },
   "shadow": {
    "image": "strip_neon_shadow.webp",
-   "pad": 0.3964
+   "pad": 0.1961
   }
  },
  {
@@ -2577,20 +2679,37 @@
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "category": "prop",
+  "category": "box",
   "room_width": 100,
   "image": "briefcase.webp",
   "ground": {
-   "shape": "round",
+   "shape": "box",
    "foot": [
-    0.4586,
-    0.7294
+    0.4551,
+    0.7159
    ],
-   "base": 0.9032
+   "corners": [
+    [
+     0.3757,
+     0.4329
+    ],
+    [
+     0.8985,
+     0.7634
+    ],
+    [
+     0.5344,
+     0.9988
+    ],
+    [
+     0.0117,
+     0.6683
+    ]
+   ]
   },
   "shadow": {
    "image": "briefcase_shadow.webp",
-   "pad": 0.5309
+   "pad": 0.1832
   }
  },
  {

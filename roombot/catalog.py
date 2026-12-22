@@ -128,23 +128,23 @@ WINDOWS = [
     _v("future_city", "Город будущего", LEGENDARY, "a bright futuristic city with flying cars between glass towers"),
 ]
 
-def _p(slug, name, width, prompt, rarity=COMMON, key="green"):
-    return Entry(slug, name, "floor", rarity, prompt, width, key, cat="prop")
+def _p(slug, name, width, prompt, rarity=COMMON, key="green", cat="prop"):
+    return Entry(slug, name, "floor", rarity, prompt, width, key, cat=cat)
 
 
 # мелочи, которые оживляют комнату: можно ставить на пол, на стол или на полку
 PROPS = [
     _p("cat_tabby", "Спящий кот", 78, "one cute grey-brown tabby cat sleeping curled up into a ball, eyes closed"),
-    _p("trash_bin", "Полная мусорка", 74, "one tall narrow dark grey plastic trash bin, clearly taller than wide, heaped with crumpled paper, a pizza crust and an empty noodle cup sticking out above the rim"),
+    _p("trash_bin", "Полная мусорка", 74, "one tall narrow dark grey plastic trash bin, clearly taller than wide, heaped with crumpled paper, a pizza crust and an empty noodle cup sticking out above the rim", cat="box"),
     _p("paper_balls", "Скомканная бумага", 48, "one small heap of crumpled white paper balls touching each other"),
     _p("papers", "Листы бумаги", 66, "one loose messy pile of overlapping white paper sheets with tiny pencil sketches, lying flat on the ground"),
     _p("cans", "Энергетики", 34, "two energy drink cans standing close together and touching, one black, one blue, plain abstract design"),
     _p("noodle_open", "Открытая лапша", 36, "one open white and red paper instant noodle cup with noodles inside, two short wooden chopsticks resting inside the cup"),
-    _p("pizza_box", "Коробка от пиццы", 92, "one open cardboard pizza box lying flat with one leftover pizza slice"),
+    _p("pizza_box", "Коробка от пиццы", 92, "one open cardboard pizza box lying flat with one leftover pizza slice", cat="box"),
     _p("sneakers", "Кроссовки", 56, "one pair of worn white and grey sneakers, the shoes touching each other"),
-    _p("power_strip", "Удлинитель", 66, "one white power strip lying on the ground with three black plugs plugged in, no long cable"),
-    _p("rig_blue", "Ферма на синем ящике", 112, "one tall open silver aluminium mining rig frame with four large thick graphics cards standing upright in a row, big round fans clearly visible and glowing bright cyan and blue, the frame is firmly standing on top of a sturdy blue plastic milk crate"),
-    _p("rig_red", "Ферма на красном ящике", 112, "one tall open silver aluminium mining rig frame with four large thick graphics cards standing upright in a row, big round fans clearly visible and glowing bright violet and orange, the frame is firmly standing on top of a sturdy dark red plastic milk crate"),
+    _p("power_strip", "Удлинитель", 66, "one white power strip lying on the ground with three black plugs plugged in, no long cable", cat="box"),
+    _p("rig_blue", "Ферма на синем ящике", 112, "one tall open silver aluminium mining rig frame with four large thick graphics cards standing upright in a row, big round fans clearly visible and glowing bright cyan and blue, the frame is firmly standing on top of a sturdy blue plastic milk crate", cat="box"),
+    _p("rig_red", "Ферма на красном ящике", 112, "one tall open silver aluminium mining rig frame with four large thick graphics cards standing upright in a row, big round fans clearly visible and glowing bright violet and orange, the frame is firmly standing on top of a sturdy dark red plastic milk crate", cat="box"),
     _p("cat_neon", "Неоновый котик", 78, "one cute black cat sleeping curled up into a ball, eyes closed, wearing a glowing violet collar", RARE),
     _p("trash_neon", "Чёрная мусорка", 70, "one round matte black trash bin with a thin glowing violet ring, overflowing with crushed black and violet drink cans", RARE),
     _p("cans_neon", "Неоновая банка", 20, "one black energy drink can with glowing violet stripes", RARE),
@@ -152,12 +152,12 @@ PROPS = [
     _p("gamepad", "Геймпад", 44, "one black gamepad with violet lights lying flat", RARE),
     _p("robot_vacuum", "Робот-пылесос", 74, "one round flat matte black robot vacuum cleaner with a glowing cyan ring on top", RARE),
     _p("hoodie", "Брошенное худи", 82, "one crumpled black and violet hoodie lying in a heap on the ground", RARE),
-    _p("strip_neon", "Чёрный удлинитель", 66, "one black power strip lying on the ground with glowing violet switches and three black plugs plugged in, no long cable", RARE),
+    _p("strip_neon", "Чёрный удлинитель", 66, "one black power strip lying on the ground with glowing violet switches and three black plugs plugged in, no long cable", RARE, cat="box"),
     _p("cat_gold", "Царский кот", 96, "one fluffy white persian cat with a golden collar sleeping curled up on a round black velvet cushion with golden trim", LEGENDARY),
     _p("cash", "Пачки денег", 74, "one messy pile of fictional banknote bundles with golden paper bands, abstract notes without portraits", LEGENDARY),
     _p("coins", "Горка монет", 60, "one small heap of shiny golden coins", LEGENDARY),
     _p("champagne", "Шампанское", 48, "one black champagne bottle with golden foil and blank label standing in a golden ice bucket", LEGENDARY),
-    _p("briefcase", "Чемодан с деньгами", 100, "one open black leather briefcase with golden corners full of fictional banknote bundles, abstract notes without portraits", LEGENDARY),
+    _p("briefcase", "Чемодан с деньгами", 100, "one open black leather briefcase with golden corners full of fictional banknote bundles, abstract notes without portraits", LEGENDARY, cat="box"),
     _p("trash_gold", "Золотая мусорка", 66, "one round golden waste basket overflowing with crumpled banknotes and golden ribbons", LEGENDARY),
     _p("slippers", "Бархатные тапочки", 54, "one pair of black velvet slippers with golden embroidery, touching each other", LEGENDARY),
 ]

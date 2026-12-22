@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from roombot import ground as G, items
 
@@ -72,3 +72,19 @@ def test_saved_layouts_stay_on_floor():
             pts = G.outline(G.feet(im, fam), r["room_width"], im.height * r["room_width"] / im.width, G.project(f["u"], f["v"]))
             dx, dy = G.keep_inside(pts, 20, 2)
             assert abs(dx) + abs(dy) < 1.5, f["id"]
+
+
+def test_square_things_get_square_shadow():
+    from roombot import catalog
+    im = Image.new("RGBA", (200, 260)); half = round(100 * G.SLOPE)
+    ImageDraw.Draw(im).polygon([(0, 60), (100, 60 - 59), (199, 60), (199, 259 - half), (100, 259), (0, 259 - half)], fill=(90, 90, 200, 255))
+    for slug in ("rig_blue", "rig_red", "trash_bin", "pizza_box", "power_strip", "strip_neon", "briefcase"):
+        assert G.feet(im, catalog.BY_SLUG[slug].cat)["shape"] == "box"
+    ft = G.feet(im, "box"); sh, pad = G.shadow(im.size, ft); a = np.asarray(sh); x, y = pad + 100, pad + 259
+    assert a[y + 4, x] > 110 and a[0].max() < 12 and a[-1].max() < 12 and a[:, 0].max() < 12 and a[:, -1].max() < 12
+
+
+def test_crate_holes_are_dark_but_outside_stays_clear():
+    im = Image.new("RGBA", (60, 60)); d = ImageDraw.Draw(im); d.rectangle((10, 10, 50, 50), fill=(0, 0, 255, 255)); d.rectangle((25, 25, 35, 35), fill=(0, 0, 0, 0))
+    out = G.fill_holes(im)
+    assert out.getpixel((30, 30))[3] > 200 and max(out.getpixel((30, 30))[:3]) < 40 and out.getpixel((2, 2))[3] == 0 and out.getpixel((15, 15)) == (0, 0, 255, 255)
