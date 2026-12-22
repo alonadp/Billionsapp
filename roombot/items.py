@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
+from . import ground
 from .imaging import CANVAS
 
 SLOPE = 264 / 434                       # наклон линий пола эталонной комнаты
@@ -54,6 +55,15 @@ It replaces the original in the game, so keep EXACTLY the same position on the c
 Stylized semi-realistic 3D game asset, clean silhouette, high detail. EXACTLY ONE object.
 The background stays a perfectly flat solid {key} color, no floor, no shadow, no glow spilling onto it, no {word} color, tint or reflected {word} light on the object itself (neutral white studio light),
 {txt}, no logo, no people, no watermark."""
+
+BLOCK = """\
+The attached image is a grey 3D blockout of ONE piece of furniture on a flat {key} chroma-key background. Turn it into a finished game asset: {t}.
+{note}
+Keep the geometry of the blockout EXACTLY: the same position, size, outline, orthographic isometric projection, parallel edges and the exact points
+where the legs or the bottom touch the ground. Parallel edges stay parallel, no perspective convergence. Replace grey with real materials.
+Stylized semi-realistic 3D game asset, clean silhouette, soft light from the upper left, high detail. EXACTLY ONE object.
+The background stays a perfectly flat solid {key} color, also between the legs and under the object: no floor, no shadow, no glow spilling onto it,
+no {word} color, tint or reflected {word} light on the object itself (neutral white studio light), {txt}, no logo, no people, no watermark."""
 
 REFINE = """\
 The attached image is one game object on a flat {key} chroma-key background. Produce its final high-quality version: sharper detail,
@@ -183,16 +193,9 @@ def hang(room: Image.Image, item: Image.Image) -> Image.Image:
     return out
 
 
-def place(room: Image.Image, item: Image.Image, width: int, at=FLOOR_CENTER) -> Image.Image:
-    """Примерка: вещь стоит центром основания в точке at, под ней мягкая тень."""
-    im = item.resize((width, max(1, round(item.height * width / item.width))), Image.LANCZOS)
-    depth = width * SLOPE / 2                                  # видимая глубина основания
-    x, y = round(at[0] - width / 2), round(at[1] + depth / 2 - im.height)
-    sh = Image.new("L", room.size, 0)
-    sh.paste(150, (x, y + max(3, width // 35)), im.getchannel("A"))
-    out = room.convert("RGB"); out.paste((8, 8, 18), (0, 0), sh.filter(ImageFilter.GaussianBlur(max(3, width / 40))))
-    out.paste(im, (x, y), im)
-    return out
+def place(room: Image.Image, item: Image.Image, width: int, at=FLOOR_CENTER, category: str = "other") -> Image.Image:
+    """Примерка: вещь стоит серединой основания в точке at, тень лежит на полу."""
+    return ground.put(room, item, width, at, category)
 
 
 @dataclass

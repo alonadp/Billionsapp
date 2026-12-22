@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import catalog, collection, geometry, imaging, items
+from . import catalog, collection, geometry, ground, imaging, items
 from .config import Settings
 from .providers.base import ImageProvider, ProviderError, TransientProviderError
 from .storage import Store, valid_id
@@ -163,6 +163,13 @@ class RoomPipeline:
         if e.slot == "window":
             return await self.edit("window", e.prompt, charge=charge, extra=tags)
         meta = {**tags, "text": e.name, "key": e.key, "width": e.width, "category": e.slug.removesuffix("_" + e.rarity), "flat": e.flat, "quality": "draft"}
+        cat = meta["category"]
+        cat = e.slug if e.slug in ground.BLOCKS else cat
+        if e.slot == "floor" and cat in ground.BLOCKS:      # точная болванка: угол, размер и опора заданы расчётом
+            sq, k = ground.blockout(cat, (items.SIDE, items.SIDE), .72, items.COLORS[e.key][0])
+            canvas = Image.new("RGB", imaging.CANVAS, items.COLORS[e.key][0]); canvas.paste(sq, (0, items.TOP))
+            tpl = items.BLOCK.replace("{note}", ground.BLOCK_NOTE[cat])
+            return await self._draw_item(canvas, lambda n: items.prompt(e.prompt, e.key, n, tpl), meta, charge, block_scale=k)
         if e.base:
             m = self.items.best_by_slug().get(e.base)
             if not m:
@@ -193,7 +200,7 @@ class RoomPipeline:
         meta = {**m, "quality": "final", "source": iid}
         return await self._draw_item(items.on_key(src.image, m["key"]), lambda n: items.refine_prompt(m["key"], n), meta, charge, like=src.image)
 
-    async def _draw_item(self, canvas, make_prompt, meta: dict, charge, like=None, variant_of: items.Item | None = None) -> items.Item:
+    async def _draw_item(self, canvas, make_prompt, meta: dict, charge, like=None, variant_of: items.Item | None = None, block_scale: float | None = None) -> items.Item:
         loop, seed = asyncio.get_running_loop(), random.getrandbits(31)
         png, last = imaging.to_png(canvas), "нет попыток"
         for attempt in range(1, self.cfg.max_attempts + 1):
@@ -204,6 +211,11 @@ class RoomPipeline:
                 cut = await loop.run_in_executor(None, items.cut_out, gen, meta["key"])
                 if like is not None and not items.same_shape(like, cut):
                     raise items.ItemRejected("вещь изменила форму")
+                if block_scale is not None:      # опора обязана лечь на линии пола
+                    level = ground.rectify(cut)
+                    if level is None:
+                        raise items.ItemRejected("вещь стоит не по линиям пола")
+                    meta["width"] = max(items.MIN_W, round(cut.width * ground.M / block_scale)); cut = level
                 if variant_of is not None:       # масштаб холста общий, поэтому размер варианта в комнате считается точно
                     k, src = items.key_scale(variant_of.image), variant_of.image
                     if not (0.7 < cut.width / (src.width * k) < 1.35 and 0.6 < cut.height / (src.height * k) < 1.7):
@@ -238,7 +250,7 @@ class RoomPipeline:
         if it.meta.get("slot") == "wall":
             im = items.on_wall(it.image, it.width, "left") if it.meta.get("flat") else it.image.resize((it.width, max(1, round(it.image.height * it.width / it.image.width))), Image.LANCZOS)
             return preview_jpeg(imaging.to_png(items.hang(room, im).crop((0, items.TOP, items.SIDE, items.TOP + items.SIDE))))
-        return preview_jpeg(imaging.to_png(items.place(room, it.image, it.width).crop((0, items.TOP, items.SIDE, items.TOP + items.SIDE))))
+        return preview_jpeg(imaging.to_png(items.place(room, it.image, it.width, category=it.meta.get("category", "other")).crop((0, items.TOP, items.SIDE, items.TOP + items.SIDE))))
 
     def approved_items(self) -> list[dict]:
         """Утверждённая мебель; у позиции каталога — только один, лучший вариант."""
@@ -261,6 +273,10 @@ class RoomPipeline:
                 row["image"] = f"{name}_left.png"; row["image_right"] = f"{name}_right.png"
             else:
                 out.append((name, it.image))
+                if attrs["slot"] == "floor":        # опора и тень: в игре вещь стоит на полу и сортируется по глубине
+                    ft = ground.feet(it.image, attrs["category"]); sh, pad = ground.shadow(it.image.size, ft)
+                    layer = Image.new("RGBA", sh.size, (10, 7, 14, 0)); layer.putalpha(sh); out.append((f"{name}_shadow", layer))
+                    row["ground"] = ft; row["shadow"] = {"image": f"{name}_shadow.png", "pad": round(pad / it.image.width, 4)}
             cat.append(row)
         return out, cat
 

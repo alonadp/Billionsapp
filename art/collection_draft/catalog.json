@@ -7,8 +7,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "room_width": 338,
-  "image": "bed_common.webp"
+  "room_width": 329,
+  "image": "bed_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.6784
+   ],
+   "corners": [
+    [
+     0.3565,
+     0.3582
+    ],
+    [
+     0.9987,
+     0.7707
+    ],
+    [
+     0.6435,
+     0.9986
+    ],
+    [
+     0.0013,
+     0.5862
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "bed_common_shadow.webp",
+   "pad": 0.1248
+  }
  },
  {
   "n": 2,
@@ -18,8 +47,37 @@
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 338,
-  "image": "bed_rare.webp"
+  "room_width": 329,
+  "image": "bed_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6777
+   ],
+   "corners": [
+    [
+     0.3543,
+     0.3569
+    ],
+    [
+     0.9974,
+     0.7707
+    ],
+    [
+     0.6444,
+     0.9986
+    ],
+    [
+     0.0013,
+     0.5848
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "bed_rare_shadow.webp",
+   "pad": 0.1245
+  }
  },
  {
   "n": 3,
@@ -29,8 +87,37 @@
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "room_width": 346,
-  "image": "bed_legendary.webp"
+  "room_width": 329,
+  "image": "bed_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6802
+   ],
+   "corners": [
+    [
+     0.3569,
+     0.3618
+    ],
+    [
+     0.9961,
+     0.7724
+    ],
+    [
+     0.6418,
+     0.9986
+    ],
+    [
+     0.0026,
+     0.5881
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "bed_legendary_shadow.webp",
+   "pad": 0.1245
+  }
  },
  {
   "n": 4,
@@ -40,8 +127,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "room_width": 296,
-  "image": "desk_common.webp"
+  "room_width": 254,
+  "image": "desk_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4992,
+    0.7235
+   ],
+   "corners": [
+    [
+     0.6677,
+     0.4485
+    ],
+    [
+     0.9985,
+     0.6309
+    ],
+    [
+     0.3308,
+     0.9986
+    ],
+    [
+     0.0,
+     0.8162
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "desk_common_shadow.webp",
+   "pad": 0.1262
+  }
  },
  {
   "n": 5,
@@ -51,8 +167,37 @@
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 310,
-  "image": "desk_rare.webp"
+  "room_width": 255,
+  "image": "desk_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.7248
+   ],
+   "corners": [
+    [
+     0.6667,
+     0.451
+    ],
+    [
+     0.9985,
+     0.6331
+    ],
+    [
+     0.3333,
+     0.9986
+    ],
+    [
+     0.0015,
+     0.8166
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "desk_rare_shadow.webp",
+   "pad": 0.1263
+  }
  },
  {
   "n": 6,
@@ -62,8 +207,37 @@
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "room_width": 307,
-  "image": "desk_legendary.webp"
+  "room_width": 256,
+  "image": "desk_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5008,
+    0.7281
+   ],
+   "corners": [
+    [
+     0.6631,
+     0.4575
+    ],
+    [
+     0.9909,
+     0.6384
+    ],
+    [
+     0.3384,
+     0.9986
+    ],
+    [
+     0.0106,
+     0.8178
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "desk_legendary_shadow.webp",
+   "pad": 0.1254
+  }
  },
  {
   "n": 7,
@@ -74,7 +248,36 @@
   "key": "green",
   "flat": false,
   "room_width": 136,
-  "image": "miner_common.webp"
+  "image": "miner_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.74
+   ],
+   "corners": [
+    [
+     0.4842,
+     0.4828
+    ],
+    [
+     0.9858,
+     0.749
+    ],
+    [
+     0.5158,
+     0.9972
+    ],
+    [
+     0.0142,
+     0.731
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "miner_common_shadow.webp",
+   "pad": 0.1262
+  }
  },
  {
   "n": 8,
@@ -85,7 +288,36 @@
   "key": "green",
   "flat": false,
   "room_width": 131,
-  "image": "miner_rare.webp"
+  "image": "miner_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5023,
+    0.739
+   ],
+   "corners": [
+    [
+     0.4883,
+     0.4795
+    ],
+    [
+     0.989,
+     0.7466
+    ],
+    [
+     0.5164,
+     0.9986
+    ],
+    [
+     0.0156,
+     0.7315
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "miner_rare_shadow.webp",
+   "pad": 0.1268
+  }
  },
  {
   "n": 9,
@@ -96,7 +328,36 @@
   "key": "green",
   "flat": false,
   "room_width": 135,
-  "image": "miner_legendary.webp"
+  "image": "miner_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.7323
+   ],
+   "corners": [
+    [
+     0.4909,
+     0.4659
+    ],
+    [
+     0.9878,
+     0.7371
+    ],
+    [
+     0.5091,
+     0.9986
+    ],
+    [
+     0.0122,
+     0.7275
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "miner_legendary_shadow.webp",
+   "pad": 0.1261
+  }
  },
  {
   "n": 10,
@@ -107,7 +368,19 @@
   "key": "green",
   "flat": false,
   "room_width": 134,
-  "image": "chair_common.webp"
+  "image": "chair_common.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4958,
+    0.8325
+   ],
+   "base": 0.9329
+  },
+  "shadow": {
+   "image": "chair_common_shadow.webp",
+   "pad": 0.5472
+  }
  },
  {
   "n": 11,
@@ -118,7 +391,19 @@
   "key": "green",
   "flat": false,
   "room_width": 131,
-  "image": "chair_rare.webp"
+  "image": "chair_rare.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5023,
+    0.8298
+   ],
+   "base": 0.963
+  },
+  "shadow": {
+   "image": "chair_rare_shadow.webp",
+   "pad": 0.5635
+  }
  },
  {
   "n": 12,
@@ -129,7 +414,19 @@
   "key": "green",
   "flat": false,
   "room_width": 146,
-  "image": "chair_legendary.webp"
+  "image": "chair_legendary.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5175,
+    0.8225
+   ],
+   "base": 0.9072
+  },
+  "shadow": {
+   "image": "chair_legendary_shadow.webp",
+   "pad": 0.5361
+  }
  },
  {
   "n": 13,
@@ -140,7 +437,36 @@
   "key": "green",
   "flat": false,
   "room_width": 335,
-  "image": "sofa_common.webp"
+  "image": "sofa_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4912,
+    0.6679
+   ],
+   "corners": [
+    [
+     0.2765,
+     0.3373
+    ],
+    [
+     0.9545,
+     0.8202
+    ],
+    [
+     0.7058,
+     0.9985
+    ],
+    [
+     0.0278,
+     0.5156
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "sofa_common_shadow.webp",
+   "pad": 0.125
+  }
  },
  {
   "n": 14,
@@ -151,7 +477,36 @@
   "key": "green",
   "flat": false,
   "room_width": 343,
-  "image": "sofa_rare.webp"
+  "image": "sofa_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.491,
+    0.661
+   ],
+   "corners": [
+    [
+     0.2687,
+     0.3236
+    ],
+    [
+     0.9548,
+     0.8213
+    ],
+    [
+     0.7132,
+     0.9985
+    ],
+    [
+     0.0271,
+     0.5008
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "sofa_rare_shadow.webp",
+   "pad": 0.1253
+  }
  },
  {
   "n": 15,
@@ -162,7 +517,36 @@
   "key": "green",
   "flat": false,
   "room_width": 338,
-  "image": "sofa_legendary.webp"
+  "image": "sofa_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4993,
+    0.6501
+   ],
+   "corners": [
+    [
+     0.2769,
+     0.3018
+    ],
+    [
+     0.9672,
+     0.8154
+    ],
+    [
+     0.7218,
+     0.9984
+    ],
+    [
+     0.0315,
+     0.4848
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "sofa_legendary_shadow.webp",
+   "pad": 0.1247
+  }
  },
  {
   "n": 16,
@@ -172,19 +556,77 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "room_width": 179,
-  "image": "coffee_table_common.webp"
+  "room_width": 180,
+  "image": "coffee_table_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6557
+   ],
+   "corners": [
+    [
+     0.6183,
+     0.313
+    ],
+    [
+     0.9974,
+     0.5735
+    ],
+    [
+     0.3805,
+     0.9985
+    ],
+    [
+     0.0013,
+     0.738
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "coffee_table_common_shadow.webp",
+   "pad": 0.1247
+  }
  },
  {
   "n": 17,
   "id": "coffee_table_rare",
-  "name": "Стеклянный столик",
+  "name": "Неоновый столик",
   "slot": "floor",
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 179,
-  "image": "coffee_table_rare.webp"
+  "room_width": 180,
+  "image": "coffee_table_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.6545
+   ],
+   "corners": [
+    [
+     0.6178,
+     0.3105
+    ],
+    [
+     0.9987,
+     0.5729
+    ],
+    [
+     0.381,
+     0.9985
+    ],
+    [
+     0.0,
+     0.7362
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "coffee_table_rare_shadow.webp",
+   "pad": 0.1248
+  }
  },
  {
   "n": 18,
@@ -194,8 +636,37 @@
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "room_width": 179,
-  "image": "coffee_table_legendary.webp"
+  "room_width": 180,
+  "image": "coffee_table_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4994,
+    0.657
+   ],
+   "corners": [
+    [
+     0.6203,
+     0.3169
+    ],
+    [
+     0.9974,
+     0.5745
+    ],
+    [
+     0.3784,
+     0.9971
+    ],
+    [
+     0.0013,
+     0.7395
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "coffee_table_legendary_shadow.webp",
+   "pad": 0.1248
+  }
  },
  {
   "n": 19,
@@ -206,7 +677,36 @@
   "key": "green",
   "flat": false,
   "room_width": 218,
-  "image": "shelf_common.webp"
+  "image": "shelf_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.7534
+   ],
+   "corners": [
+    [
+     0.2695,
+     0.5081
+    ],
+    [
+     0.9657,
+     0.8723
+    ],
+    [
+     0.7305,
+     0.9987
+    ],
+    [
+     0.0343,
+     0.6344
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "shelf_common_shadow.webp",
+   "pad": 0.1262
+  }
  },
  {
   "n": 20,
@@ -217,18 +717,76 @@
   "key": "green",
   "flat": false,
   "room_width": 219,
-  "image": "shelf_rare.webp"
+  "image": "shelf_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5,
+    0.735
+   ],
+   "corners": [
+    [
+     0.2653,
+     0.4714
+    ],
+    [
+     0.9642,
+     0.8689
+    ],
+    [
+     0.7347,
+     0.9986
+    ],
+    [
+     0.0358,
+     0.6011
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "shelf_rare_shadow.webp",
+   "pad": 0.1267
+  }
  },
  {
   "n": 21,
   "id": "shelf_legendary",
-  "name": "Парящие полки",
+  "name": "Золотой стеллаж",
   "slot": "floor",
   "rarity": "legendary",
   "key": "green",
   "flat": false,
   "room_width": 218,
-  "image": "shelf_legendary.webp"
+  "image": "shelf_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4962,
+    0.7419
+   ],
+   "corners": [
+    [
+     0.2658,
+     0.4851
+    ],
+    [
+     0.967,
+     0.8676
+    ],
+    [
+     0.7267,
+     0.9986
+    ],
+    [
+     0.0255,
+     0.6162
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "shelf_legendary_shadow.webp",
+   "pad": 0.1261
+  }
  },
  {
   "n": 22,
@@ -238,8 +796,37 @@
   "rarity": "common",
   "key": "green",
   "flat": false,
-  "room_width": 101,
-  "image": "stand_common.webp"
+  "room_width": 113,
+  "image": "stand_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4985,
+    0.7372
+   ],
+   "corners": [
+    [
+     0.5181,
+     0.4758
+    ],
+    [
+     0.9955,
+     0.7274
+    ],
+    [
+     0.4789,
+     0.9987
+    ],
+    [
+     0.0015,
+     0.7471
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "stand_common_shadow.webp",
+   "pad": 0.1254
+  }
  },
  {
   "n": 23,
@@ -249,8 +836,37 @@
   "rarity": "rare",
   "key": "green",
   "flat": false,
-  "room_width": 104,
-  "image": "stand_rare.webp"
+  "room_width": 109,
+  "image": "stand_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4812,
+    0.7418
+   ],
+   "corners": [
+    [
+     0.4796,
+     0.4863
+    ],
+    [
+     0.9608,
+     0.7425
+    ],
+    [
+     0.4828,
+     0.9973
+    ],
+    [
+     0.0016,
+     0.7411
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "stand_rare_shadow.webp",
+   "pad": 0.127
+  }
  },
  {
   "n": 24,
@@ -260,8 +876,37 @@
   "rarity": "legendary",
   "key": "green",
   "flat": false,
-  "room_width": 102,
-  "image": "stand_legendary.webp"
+  "room_width": 112,
+  "image": "stand_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4992,
+    0.7419
+   ],
+   "corners": [
+    [
+     0.5223,
+     0.485
+    ],
+    [
+     0.9969,
+     0.7301
+    ],
+    [
+     0.4762,
+     0.9987
+    ],
+    [
+     0.0015,
+     0.7536
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "stand_legendary_shadow.webp",
+   "pad": 0.126
+  }
  },
  {
   "n": 25,
@@ -272,7 +917,18 @@
   "key": "green",
   "flat": false,
   "room_width": 377,
-  "image": "rug_common.webp"
+  "image": "rug_common.webp",
+  "ground": {
+   "shape": "flat",
+   "foot": [
+    0.5,
+    0.5
+   ]
+  },
+  "shadow": {
+   "image": "rug_common_shadow.webp",
+   "pad": 0.124
+  }
  },
  {
   "n": 26,
@@ -283,7 +939,18 @@
   "key": "green",
   "flat": false,
   "room_width": 376,
-  "image": "rug_rare.webp"
+  "image": "rug_rare.webp",
+  "ground": {
+   "shape": "flat",
+   "foot": [
+    0.5,
+    0.5
+   ]
+  },
+  "shadow": {
+   "image": "rug_rare_shadow.webp",
+   "pad": 0.1247
+  }
  },
  {
   "n": 27,
@@ -294,7 +961,18 @@
   "key": "green",
   "flat": false,
   "room_width": 377,
-  "image": "rug_legendary.webp"
+  "image": "rug_legendary.webp",
+  "ground": {
+   "shape": "flat",
+   "foot": [
+    0.5,
+    0.5
+   ]
+  },
+  "shadow": {
+   "image": "rug_legendary_shadow.webp",
+   "pad": 0.1257
+  }
  },
  {
   "n": 28,
@@ -305,7 +983,19 @@
   "key": "green",
   "flat": false,
   "room_width": 63,
-  "image": "lamp_common.webp"
+  "image": "lamp_common.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4973,
+    0.9302
+   ],
+   "base": 0.9946
+  },
+  "shadow": {
+   "image": "lamp_common_shadow.webp",
+   "pad": 0.5892
+  }
  },
  {
   "n": 29,
@@ -316,7 +1006,19 @@
   "key": "green",
   "flat": false,
   "room_width": 63,
-  "image": "lamp_rare.webp"
+  "image": "lamp_rare.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4971,
+    0.9304
+   ],
+   "base": 0.9943
+  },
+  "shadow": {
+   "image": "lamp_rare_shadow.webp",
+   "pad": 0.592
+  }
  },
  {
   "n": 30,
@@ -327,7 +1029,19 @@
   "key": "green",
   "flat": false,
   "room_width": 84,
-  "image": "lamp_legendary.webp"
+  "image": "lamp_legendary.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5,
+    0.9276
+   ],
+   "base": 0.7768
+  },
+  "shadow": {
+   "image": "lamp_legendary_shadow.webp",
+   "pad": 0.485
+  }
  },
  {
   "n": 31,
@@ -338,7 +1052,19 @@
   "key": "magenta",
   "flat": false,
   "room_width": 110,
-  "image": "plant_common.webp"
+  "image": "plant_common.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4951,
+    0.9053
+   ],
+   "base": 0.3992
+  },
+  "shadow": {
+   "image": "plant_common_shadow.webp",
+   "pad": 0.3072
+  }
  },
  {
   "n": 32,
@@ -349,7 +1075,19 @@
   "key": "magenta",
   "flat": false,
   "room_width": 110,
-  "image": "plant_rare.webp"
+  "image": "plant_rare.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4153,
+    0.8341
+   ],
+   "base": 0.4946
+  },
+  "shadow": {
+   "image": "plant_rare_shadow.webp",
+   "pad": 0.3482
+  }
  },
  {
   "n": 33,
@@ -360,7 +1098,19 @@
   "key": "magenta",
   "flat": false,
   "room_width": 110,
-  "image": "plant_legendary.webp"
+  "image": "plant_legendary.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4867,
+    0.8199
+   ],
+   "base": 0.5032
+  },
+  "shadow": {
+   "image": "plant_legendary_shadow.webp",
+   "pad": 0.3515
+  }
  },
  {
   "n": 34,
@@ -371,7 +1121,36 @@
   "key": "green",
   "flat": false,
   "room_width": 82,
-  "image": "speaker_common.webp"
+  "image": "speaker_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.4985,
+    0.8723
+   ],
+   "corners": [
+    [
+     0.4497,
+     0.7471
+    ],
+    [
+     0.9822,
+     0.8856
+    ],
+    [
+     0.5473,
+     0.9975
+    ],
+    [
+     0.0148,
+     0.859
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "speaker_common_shadow.webp",
+   "pad": 0.1331
+  }
  },
  {
   "n": 35,
@@ -382,7 +1161,36 @@
   "key": "green",
   "flat": false,
   "room_width": 82,
-  "image": "speaker_rare.webp"
+  "image": "speaker_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5015,
+    0.872
+   ],
+   "corners": [
+    [
+     0.4495,
+     0.7454
+    ],
+    [
+     0.9878,
+     0.8865
+    ],
+    [
+     0.5535,
+     0.9987
+    ],
+    [
+     0.0153,
+     0.8575
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "speaker_rare_shadow.webp",
+   "pad": 0.1315
+  }
  },
  {
   "n": 36,
@@ -393,7 +1201,36 @@
   "key": "green",
   "flat": false,
   "room_width": 82,
-  "image": "speaker_legendary.webp"
+  "image": "speaker_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.503,
+    0.8699
+   ],
+   "corners": [
+    [
+     0.4468,
+     0.7411
+    ],
+    [
+     0.9909,
+     0.8851
+    ],
+    [
+     0.5593,
+     0.9987
+    ],
+    [
+     0.0152,
+     0.8547
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "speaker_legendary_shadow.webp",
+   "pad": 0.1307
+  }
  },
  {
   "n": 37,
@@ -404,7 +1241,36 @@
   "key": "green",
   "flat": false,
   "room_width": 152,
-  "image": "arcade_common.webp"
+  "image": "arcade_common.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5175,
+    0.8013
+   ],
+   "corners": [
+    [
+     0.4661,
+     0.6042
+    ],
+    [
+     0.9519,
+     0.8241
+    ],
+    [
+     0.5689,
+     0.9984
+    ],
+    [
+     0.0832,
+     0.7785
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "arcade_common_shadow.webp",
+   "pad": 0.1291
+  }
  },
  {
   "n": 38,
@@ -415,7 +1281,36 @@
   "key": "green",
   "flat": false,
   "room_width": 151,
-  "image": "arcade_rare.webp"
+  "image": "arcade_rare.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5169,
+    0.8029
+   ],
+   "corners": [
+    [
+     0.4643,
+     0.6072
+    ],
+    [
+     0.9492,
+     0.8259
+    ],
+    [
+     0.5695,
+     0.9986
+    ],
+    [
+     0.0846,
+     0.7799
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "arcade_rare_shadow.webp",
+   "pad": 0.1278
+  }
  },
  {
   "n": 39,
@@ -426,7 +1321,36 @@
   "key": "green",
   "flat": false,
   "room_width": 152,
-  "image": "arcade_legendary.webp"
+  "image": "arcade_legendary.webp",
+  "ground": {
+   "shape": "box",
+   "foot": [
+    0.5196,
+    0.8018
+   ],
+   "corners": [
+    [
+     0.4673,
+     0.6064
+    ],
+    [
+     0.9533,
+     0.8248
+    ],
+    [
+     0.572,
+     0.9972
+    ],
+    [
+     0.086,
+     0.7789
+    ]
+   ]
+  },
+  "shadow": {
+   "image": "arcade_legendary_shadow.webp",
+   "pad": 0.1271
+  }
  },
  {
   "n": 40,
