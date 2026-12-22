@@ -3,7 +3,7 @@ from pathlib import Path; from PIL import Image
 import room2 as R; from roombot import catalog as C, ground as G
 out=Path('art/rooms'); (out/'layers').mkdir(parents=True,exist_ok=True); p=R.p; orig=R.room; L={}; used=set(); CAP={'coder':'«Кодер»','neon':'«Неон»','gold':'«Золото»'}; rows=[]
 def wrap(st,wall,floor,top,t,g_,cables=(),lights=()):
-    im=orig(st,wall,floor,top,t,g_,cables,lights); im.save(out/f'{st}.jpg',quality=94); im.crop((230,560,790,1010)).resize((1680,1350),Image.LANCZOS).save(out/f'{st}_close.jpg',quality=90)
+    im=orig(st,wall,floor,top,t,g_,cables,lights); im.save(out/f'{st}.jpg',quality=94); im.crop((300,470,790,970)).resize((1470,1500),Image.LANCZOS).save(out/f'{st}_close.jpg',quality=90)
     rows.extend([{'file':f'{st}.jpg','caption':f'Комната {CAP[st]}'},{'file':f'{st}_close.jpg','caption':f'{CAP[st]} крупно: провода и мелочи'}])
     R.base(st).save(out/f'{st}_empty.webp',quality=92)
     fl=[]

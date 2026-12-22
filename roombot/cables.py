@@ -42,8 +42,8 @@ def inside(route_: np.ndarray, margin: float = 6) -> bool:
     return not pts or max(map(abs, G.keep_inside(pts, margin, 0))) < .5
 
 
-def draw(img: Image.Image, line: np.ndarray, color, things, width: float = 4, glow: float = 0, own=((), ()), plugs=(True, True), top: int = 420) -> Image.Image:
-    """things: [(ключ, box, слой L размером с кадр)]; own — ключи вещей, в которые воткнуты начало и конец."""
+def draw(img: Image.Image, line: np.ndarray, color, things, width: float = 4, glow: float = 0, own=((), ()), plugs=(True, True), jacks=(False, False), top: int = 420) -> Image.Image:
+    """things: [(ключ, box, слой L размером с кадр)]; own — ключи вещей, в которые воткнуты начало и конец; jacks — нарисовать под вилкой разъём."""
     size = (img.width, img.width); at = [G.project(*p) for p in line]; at = [((x) * Z, (y - top) * Z) for x, y in at]; n = len(line)
     full = lambda pts, w, off=(0, 0): _stroke(size, pts, w, off)
     end = lambda i, who: (who in own[0] and i < 13) or (who in own[1] and i >= n - 13)     # у самой вилки вещь провод не закрывает
@@ -73,6 +73,11 @@ def draw(img: Image.Image, line: np.ndarray, color, things, width: float = 4, gl
         c = ImageChops.screen(c, l.point(lambda v: min(255, int(v * glow))))
     c.paste(tuple(int(v * .32) for v in color), (0, 0), body); c.paste(tuple(color), (0, 0), ImageChops.multiply(body, paint(width - 1.5, (-.2, -.3))))
     c.paste(tuple(int(v + (255 - v) * .45) for v in color), (0, 0), ImageChops.multiply(body, paint(.9, (-.4, -width * .2))).point(lambda v: int(v * .8)))
+    for i, on in enumerate(jacks):      # разъём на корпусе: видно, что вилка вставлена в технику
+        if on:
+            x, y = at[0 if i == 0 else -1]; x /= Z; y /= Z; k = G.SLOPE if jacks[i] == "L" else -G.SLOPE
+            for r, col in ((5.8, (12, 11, 15)), (4.7, (150, 146, 142)), (3.7, (30, 29, 36))):
+                m = Image.new("L", (size[0] * Z, size[1] * Z)); ImageDraw.Draw(m).polygon([((x + a * r) * Z, (y + b * r + a * r * k) * Z) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=255); c.paste(col, (0, 0), m.resize(size, Image.LANCZOS))
     for i, on in enumerate(plugs):      # вилка: последние сантиметры толще и темнее
         if on:
             q = at[:3] if i == 0 else at[-3:]; c.paste((10, 9, 13), (0, 0), _stroke(size, q, width + 3.2)); c.paste((44, 43, 50), (0, 0), _stroke(size, q, width + 1.4))
