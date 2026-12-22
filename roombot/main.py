@@ -7,9 +7,9 @@ import logging
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandObject
-from aiogram.types import BufferedInputFile, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import BufferedInputFile, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, FSInputFile, Message
 
-from . import catalog, collection
+from . import catalog, collection, news
 from .config import Settings
 from .items import ItemRejected
 from .pipeline import GeometryRejected, RoomPipeline, preview_jpeg
@@ -25,7 +25,7 @@ HELP = (
     "/room [стиль|random] — новый дизайн стен/пола/света на пустой комнате\n"
     "/set — сделать недостающие интерьеры коллекции\n/sheet — вся коллекция одной картинкой\n"
     "/export — ZIP для игры: интерьеры и слои утверждённых видов из окна\n\n"
-    "/plan — весь план коллекции и что готово\n/pack партия — нарисовать недостающее: base, rare, legendary, table, props, wall, windows\n"
+    "/rooms — готовые комнаты\n/plan — весь план коллекции и что готово\n/pack партия — нарисовать недостающее: base, rare, legendary, table, props, wall, windows\n"
     "/item описание — своя мебель ОТДЕЛЬНЫМ слоем (прозрачный PNG)\n/items — вся утверждённая мебель\n\n"
     "/window описание — вид из окна\n/decor описание — украшения\n/furniture описание — вещь прямо в комнате (только посмотреть)\n"
     "/final ID — довести черновик до высокого качества (дороже)\n"
@@ -236,6 +236,14 @@ def build_router(app: App) -> Router:
     @r.message(Command("start", "help"))
     async def _help(m: Message):
         await m.answer(HELP.format(mb=app.s.max_batch))
+
+    @r.message(Command("rooms"))
+    async def _rooms(m: Message):
+        pics = news.pictures()
+        if not pics:
+            await m.answer("Готовых комнат пока нет.")
+        for path, caption in pics:
+            await m.answer_photo(FSInputFile(path), caption=caption)
 
     @r.message(Command("styles"))
     async def _styles(m: Message):
@@ -494,9 +502,14 @@ async def amain() -> None:
     dp = Dispatcher()
     dp.include_router(build_router(app))
     log.info("бот запущен, провайдер=%s, пользователей в allowlist: %d", s.provider, len(s.allowed_user_ids))
+    async def send(uid: int, path, caption: str):
+        await bot.send_photo(uid, FSInputFile(path), caption=caption)
+
+    fresh = asyncio.create_task(news.deliver(send, s.allowed_user_ids, s.data_dir))   # новые готовые комнаты приходят сами
     try:
         await dp.start_polling(bot)
     finally:
+        fresh.cancel()
         await app.pipe.provider.aclose()
         await bot.session.close()
 

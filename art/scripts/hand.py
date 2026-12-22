@@ -9,7 +9,12 @@ WEAR={'coder':"The object is old, cheap and really used: scratches, chipped corn
  'neon':"The object is used every day: light scratches, fingerprints, dust, small stickers, worn edges, wrinkled fabric, uneven soft neon glow.",
  'gold':"The object is luxurious but lived-in: aged gold with patina in the grooves, small scuffs, wrinkled fabric, uneven painted highlights instead of mirror shine."}
 CLEAN="It is clean and healthy: no dirt, no stains, no scratches. Soft uneven painted strokes."
-EXTRA={'bed_common':"The bed is unmade: a crumpled grey-beige wool blanket thrown over it unevenly with deep folds, one corner hanging down over the side, white wrinkled sheet visible, dented pillows. Only light wear on the wood, no stains.",
+EXTRA={'bed_rare':"The bed is used: the dark blanket is wrinkled with deep folds and unevenly pulled, pillows dented. Neon edge light stays bright.",
+ 'bed_legendary':"The bed is used: the black silk blanket is wrinkled with deep folds and unevenly pulled, golden pillows dented.",
+ 'desk_rare':"Screens are switched on and bright with violet code lines, PC fans glow. Neon edge light stays bright.", 'desk_legendary':"Screens are switched on and bright with colorful charts, the PC glows warm gold.",
+ 'miner_rare':"The fans glow bright violet and cyan.", 'miner_legendary':"The golden frame is bright and readable, fans glow warm orange.",
+ 'neon_cat':"The neon tubes stay very bright pink.", 'neon_chart':"The neon tubes stay very bright cyan and violet.", 'hex_panels':"The panels stay very bright glowing violet.",
+ 'hustle_poster':"The lettering is bright cream white with strong contrast on dark paper, clearly readable.", 'code_poster':"The lettering is bright cream white with strong contrast on dark paper, clearly readable.",'bed_common':"The bed is unmade: a crumpled grey-beige wool blanket thrown over it unevenly with deep folds, one corner hanging down over the side, white wrinkled sheet visible, dented pillows. Only light wear on the wood, no stains.",
  'chair_common':"A patch of brown tape on the seat.", 'desk_common':"Only a few coffee rings and scratches. The monitor is switched on: the screen is the brightest spot, very bright white-cyan with thin code lines and a soft light on the keyboard. The PC tower fans glow bright rainbow colors.",
  'whiteboard':"The board surface stays bright clean white, marker drawings stay saturated and colorful.",
  'rig_blue':"Only light wear. The fans glow bright cyan, graphics cards are clearly readable with light edges.", 'rig_red':"Only light wear. The fans glow bright violet and orange, graphics cards are clearly readable with light edges."}
@@ -22,7 +27,7 @@ async def item(p,slug,st):
     txt=f'The lettering stays exactly "{e.text}".' if e.text else 'No text.'
     base=imaging.to_png(T.on_key(src.image,key)); last=''
     for a in range(3):
-        raw=await p._call(base,P.format(key=T.COLORS[key][2],word=key,look=LOOK,wear=(CLEAN if any(q in slug for q in ('cat_','plant','pizza','noodle','mug','champagne','whiteboard','rig_')) else WEAR[st])+' '+EXTRA.get(slug,''),txt=txt)+f'\nVariation token: {a}{slug}',1000+a,gen.charge,'draft')
+        raw=await p._call(base,P.format(key=T.COLORS[key][2],word=key,look=LOOK,wear=(CLEAN if any(q in slug for q in ('cat_','plant','pizza','noodle','mug','champagne','whiteboard','rig_')) else WEAR[st])+' '+EXTRA.get(slug,''),txt=txt)+f'\nVariation token: {a}{slug}'+os.getenv('SEED',''),int(os.getenv('SEED','1000'))+a,gen.charge,'draft')
         try:
             cut=T.cut_out(imaging.fit_to_canvas(imaging.load_rgb(raw)),key)
             r=(cut.width/cut.height)/(src.image.width/src.image.height)
