@@ -51,3 +51,20 @@
 - Размер любой: слои растягиваются на весь кадр, главное — **одинаковое соотношение сторон у всех файлов**.
 - Точки плашек и «пол» для расстановки — в `assets/layers/manifest.json` (доли от кадра 0..1).
 - Когда файлы лежат на месте, поставьте `"enabled": true` в манифесте. Пока `false` — работает 3D-комната.
+
+
+## Рисованная манера (art/collection_hand)
+Перерисовка готовых слоёв на ключевом фоне, форма и размер прежние; затем средний цвет и контраст вещи подтягиваются к исходному слою на 72%.
+
+```
+The attached image is one game object on a flat {key} chroma-key background. Repaint it in a new art style: hand-painted 2D game illustration, like a detailed cozy indie game background: visible brush texture, thin dark brown ink outlines of uneven thickness,
+muted dusty slightly desaturated colors, soft painted shadows inside the object. NOT a 3D render, NOT glossy, NOT plastic, no perfect clean surfaces.
+{wear}
+Neutral white balance, no yellow filter. Keep the SAME object, the same type of details, the same colors in general, and EXACTLY the same position, size, isometric angle and outline. {txt}
+The background stays a perfectly flat solid {key} color, no shadow, no floor, no paper texture on it, no {word} tint on the object.
+```
+Износ по стилям:
+- coder: The object is old, cheap and really used: scratches, chipped corners, stains, dust, faded paint, small dents, slightly uneven edges, wrinkled fabric, a bit of tape or a patch where it makes sense.
+- neon: The object is used every day: light scratches, fingerprints, dust, small stickers, worn edges, wrinkled fabric, uneven soft neon glow.
+- gold: The object is luxurious but lived-in: aged gold with patina in the grooves, small scuffs, wrinkled fabric, uneven painted highlights instead of mirror shine.
+- коты, растения, еда: It is clean and healthy: no dirt, no stains, no scratches. Soft uneven painted strokes.
