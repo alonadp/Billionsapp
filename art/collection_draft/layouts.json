@@ -41,63 +41,54 @@
   "floor": [
    {
     "id": "desk_common",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 0.5,
+    "u": 0.477,
+    "v": 1.3,
     "flip": false
    },
    {
     "id": "chair_common",
-    "anchor": "center",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_common",
-    "anchor": "back",
-    "u": 2.85,
-    "v": 0.1,
+    "u": 3.15,
+    "v": 0.984,
     "flip": true
    },
    {
     "id": "shelf_common",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 2.3,
+    "u": 0.315,
+    "v": 3.006,
     "flip": true
    },
    {
     "id": "stand_common",
-    "anchor": "back",
-    "u": 3.2,
-    "v": 2.3,
+    "u": 3.427,
+    "v": 2.562,
     "flip": false
    },
    {
     "id": "backpack",
-    "anchor": "center",
     "u": 2.25,
     "v": 0.4,
     "flip": false
    },
    {
     "id": "miner_common",
-    "anchor": "back",
-    "u": 2.2,
-    "v": 3.0,
+    "u": 2.52,
+    "v": 3.3,
     "flip": false
    },
    {
     "id": "miner_common",
-    "anchor": "back",
-    "u": 3.05,
-    "v": 3.1,
+    "u": 3.328,
+    "v": 3.355,
     "flip": false
    },
    {
     "id": "plant_common",
-    "anchor": "center",
     "u": 0.35,
     "v": 0.25,
     "flip": false
@@ -181,63 +172,54 @@
   "floor": [
    {
     "id": "rug_rare",
-    "anchor": "center",
     "u": 2.0,
     "v": 2.35,
     "flip": false
    },
    {
     "id": "desk_rare",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 0.5,
+    "u": 0.477,
+    "v": 1.298,
     "flip": false
    },
    {
     "id": "chair_rare",
-    "anchor": "center",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_rare",
-    "anchor": "back",
-    "u": 2.85,
-    "v": 0.1,
+    "u": 3.152,
+    "v": 0.976,
     "flip": true
    },
    {
     "id": "shelf_rare",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 2.3,
+    "u": 0.283,
+    "v": 2.975,
     "flip": true
    },
    {
     "id": "stand_rare",
-    "anchor": "back",
-    "u": 3.2,
-    "v": 2.3,
+    "u": 3.432,
+    "v": 2.569,
     "flip": false
    },
    {
     "id": "speaker_rare",
-    "anchor": "back",
-    "u": 2.05,
-    "v": 0.1,
+    "u": 2.257,
+    "v": 0.267,
     "flip": false
    },
    {
     "id": "miner_rare",
-    "anchor": "back",
-    "u": 2.95,
-    "v": 3.15,
+    "u": 3.223,
+    "v": 3.366,
     "flip": false
    },
    {
     "id": "lamp_rare",
-    "anchor": "center",
     "u": 0.35,
     "v": 0.25,
     "flip": false
@@ -290,65 +272,56 @@
   "floor": [
    {
     "id": "rug_legendary",
-    "anchor": "center",
     "u": 2.0,
     "v": 2.35,
     "flip": false
    },
    {
     "id": "desk_legendary",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 0.5,
+    "u": 0.476,
+    "v": 1.288,
     "flip": false
    },
    {
     "id": "chair_legendary",
-    "anchor": "center",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_legendary",
-    "anchor": "back",
-    "u": 2.85,
-    "v": 0.1,
+    "u": 3.151,
+    "v": 0.978,
     "flip": true
    },
    {
     "id": "shelf_legendary",
-    "anchor": "back",
-    "u": 0.08,
-    "v": 2.3,
+    "u": 0.316,
+    "v": 3.004,
     "flip": true
    },
    {
     "id": "stand_legendary",
-    "anchor": "back",
-    "u": 3.2,
-    "v": 2.3,
+    "u": 3.43,
+    "v": 2.565,
     "flip": false
    },
    {
     "id": "speaker_legendary",
-    "anchor": "back",
-    "u": 2.05,
-    "v": 0.1,
+    "u": 2.26,
+    "v": 0.267,
     "flip": false
    },
    {
     "id": "miner_legendary",
-    "anchor": "back",
-    "u": 2.95,
-    "v": 3.15,
+    "u": 3.218,
+    "v": 3.352,
     "flip": false
    },
    {
     "id": "lamp_legendary",
-    "anchor": "center",
-    "u": 0.35,
-    "v": 0.25,
+    "u": 0.351,
+    "v": 0.252,
     "flip": false
    }
   ],

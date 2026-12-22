@@ -116,6 +116,34 @@ def feet(img: Image.Image, cat: str) -> dict:
     return {"shape": "box", "foot": n(((L[0] + R[0]) / 2, (L[1] + R[1]) / 2)), "corners": [n(B), n(R), n(F), n(L)]}
 
 
+# видимый пол: задний угол, правый, ближний, левый
+FLOOR = ((540, 928), (974, 1175), (541, 1428), (106, 1175))
+
+
+def outline(ft: dict, width: float, height: float, at) -> list[tuple[float, float]]:
+    """Точки, которыми вещь стоит на полу, если её точка опоры в at."""
+    if ft["shape"] == "box":
+        return [(at[0] + (x - ft["foot"][0]) * width, at[1] + (y - ft["foot"][1]) * height) for x, y in ft["corners"]]
+    a, b = (width / 2, height / 2) if ft["shape"] == "flat" else (ft["base"] * width / 2, ft["base"] * width * SLOPE / 2)
+    return [(at[0] + a * math.cos(t * math.pi / 8), at[1] + b * math.sin(t * math.pi / 8)) for t in range(16)]
+
+
+def keep_inside(points, margin: float = 24, back: float = 5) -> tuple[float, float]:
+    """Наименьший сдвиг (dx, dy), после которого вся опора лежит на полу. margin — отступ от открытых краёв, back — от стен."""
+    dx = dy = 0.0
+    for _ in range(60):
+        moved = False
+        for i in range(4):
+            (x0, y0), (x1, y1) = FLOOR[i], FLOOR[(i + 1) % 4]; n = math.hypot(x1 - x0, y1 - y0)
+            nx, ny = -(y1 - y0) / n, (x1 - x0) / n                 # нормаль внутрь пола
+            gap = min((x + dx - x0) * nx + (y + dy - y0) * ny for x, y in points) - (margin if i in (1, 2) else back)
+            if gap < -.05:
+                dx -= gap * nx; dy -= gap * ny; moved = True
+        if not moved:
+            break
+    return dx, dy
+
+
 def shadow(size: tuple[int, int], ft: dict) -> tuple[Image.Image, int]:
     """Тень отдельным слоем (L) и отступ вокруг вещи: мягкая под всем низом и плотная там, где вещь касается пола."""
     w, h = size; pad = round(w * (.12 + (.45 * ft["base"] if ft["shape"] == "round" else 0))) + 4

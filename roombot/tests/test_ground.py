@@ -43,3 +43,30 @@ def test_style_sets_are_complete():
     for s in C.SETS.values():
         assert s["room"] is None or s["room"] in BY_ID
         assert C.BY_SLUG[s["window"]].slot == "window" and all(C.BY_SLUG[w].slot == "wall" for w in s["wall"])
+
+
+@pytest.mark.parametrize("at", [(860, 1330), (540, 900), (150, 1180), (560, 1420), (950, 1170), (540, 1180)])
+@pytest.mark.parametrize("cat", ["stand", "chair"])
+def test_item_never_leaves_floor(at, cat):
+    im = _box().crop(_box().getbbox()); ft = G.feet(im, cat); w, h = 150, 150 * im.height / im.width
+    pts = G.outline(ft, w, h, at); dx, dy = G.keep_inside(pts)
+    for i in range(4):
+        (x0, y0), (x1, y1) = G.FLOOR[i], G.FLOOR[(i + 1) % 4]
+        assert all((x + dx - x0) * -(y1 - y0) + (y + dy - y0) * (x1 - x0) > 0 for x, y in pts)      # каждая точка опоры на полу
+    if at == (540, 1180):
+        assert (dx, dy) == (0, 0)                                              # вещь посреди комнаты не двигаем
+
+
+def test_saved_layouts_stay_on_floor():
+    import json
+    from pathlib import Path
+    d = Path(__file__).parents[2] / "art" / "collection_draft"; cat = {r["id"]: r for r in json.loads((d / "catalog.json").read_text("utf-8"))}
+    for st in json.loads((d / "layouts.json").read_text("utf-8")).values():
+        for f in st["floor"]:
+            r = cat[f["id"]]; im = Image.open(d / r["image"]).convert("RGBA")
+            if f["flip"]:
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)
+            fam = "chair" if r["slot"] == "table" else next((k for k in ("rug", "lamp", "plant", "chair") if f["id"].startswith(k)), "box")
+            pts = G.outline(G.feet(im, fam), r["room_width"], im.height * r["room_width"] / im.width, G.project(f["u"], f["v"]))
+            dx, dy = G.keep_inside(pts, 20, 2)
+            assert abs(dx) + abs(dy) < 1.5, f["id"]
