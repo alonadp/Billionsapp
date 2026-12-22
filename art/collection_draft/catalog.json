@@ -2151,14 +2151,14 @@
   "ground": {
    "shape": "round",
    "foot": [
-    0.3653,
-    0.7971
+    0.5342,
+    0.7955
    ],
-   "base": 0.6314
+   "base": 0.8205
   },
   "shadow": {
    "image": "noodle_open_shadow.webp",
-   "pad": 0.4088
+   "pad": 0.4979
   }
  },
  {
@@ -2242,19 +2242,19 @@
   "key": "green",
   "flat": false,
   "category": "prop",
-  "room_width": 104,
+  "room_width": 112,
   "image": "rig_blue.webp",
   "ground": {
    "shape": "round",
    "foot": [
-    0.4985,
-    0.7427
+    0.4932,
+    0.7859
    ],
-   "base": 0.9883
+   "base": 0.9829
   },
   "shadow": {
    "image": "rig_blue_shadow.webp",
-   "pad": 0.5702
+   "pad": 0.5692
   }
  },
  {
@@ -2266,19 +2266,19 @@
   "key": "green",
   "flat": false,
   "category": "prop",
-  "room_width": 104,
+  "room_width": 112,
   "image": "rig_red.webp",
   "ground": {
    "shape": "round",
    "foot": [
-    0.4981,
-    0.7807
+    0.4932,
+    0.7859
    ],
-   "base": 0.9962
+   "base": 0.9829
   },
   "shadow": {
    "image": "rig_red_shadow.webp",
-   "pad": 0.575
+   "pad": 0.5692
   }
  },
  {

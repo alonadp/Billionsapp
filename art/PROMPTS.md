@@ -68,3 +68,12 @@ The background stays a perfectly flat solid {key} color, no shadow, no floor, no
 - neon: The object is used every day: light scratches, fingerprints, dust, small stickers, worn edges, wrinkled fabric, uneven soft neon glow.
 - gold: The object is luxurious but lived-in: aged gold with patina in the grooves, small scuffs, wrinkled fabric, uneven painted highlights instead of mirror shine.
 - коты, растения, еда: It is clean and healthy: no dirt, no stains, no scratches. Soft uneven painted strokes.
+- комната Кодера: light warm grey-beige plaster, mostly clean and evenly lit, with only a few thin cracks and two or three small peeling patches, no water stains, no dark grime. Floor: warm brown worn walnut planks with light scratches
+- уточнения:
+  - bed_common: The bed is unmade: a crumpled grey-beige wool blanket thrown over it unevenly with deep folds, one corner hanging down over the side, white wrinkled sheet visible, dented pillows. Only light wear on the wood, no stains.
+  - chair_common: A patch of brown tape on the seat.
+  - desk_common: Only a few coffee rings and scratches. The monitor is switched on: the screen is the brightest spot, very bright white-cyan with thin code lines and a soft light on the keyboard. The PC tower fans glow bright rainbow colors.
+  - whiteboard: The board surface stays bright clean white, marker drawings stay saturated and colorful.
+  - rig_blue: Only light wear. The fans glow bright cyan, graphics cards are clearly readable with light edges.
+  - rig_red: Only light wear. The fans glow bright violet and orange, graphics cards are clearly readable with light edges.
+- красная ферма это перекрашенная синяя, экран и вентиляторы подсвечиваются кодом
