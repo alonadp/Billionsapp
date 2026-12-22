@@ -101,6 +101,7 @@ WALL = [
     _w("hustle_poster", "Постер Hustle", COMMON, 95, "a dark worn black paper poster with beige block lettering", text="HUSTLE"),
     _w("code_poster", "Постер Code 24/7", COMMON, 78, "a dark grey worn paper poster with beige block lettering", text="CODE 24/7"),
     _w("sticky_notes", "Стикеры", COMMON, 62, "one cluster of overlapping yellow, pink and orange blank sticky notes with tiny scribbles"),
+    _w("wall_socket", "Розетка", COMMON, 34, "one white plastic double wall power socket plate with one thick black plug plugged into it, no cable"),
     _w("neon_chart", "Неоновый график", RARE, 150, "a cyan and violet neon tube sign of a rising chart line with an arrow, mounted on a solid black rectangular backing board"),
     _w("gold_bull", "Золотой бык", LEGENDARY, 130, "a square framed picture: a golden bull head relief on black marble in an ornate golden frame"),
     _w("gold_clock", "Золотые часы", LEGENDARY, 110, "a round luxury wall clock with a black marble face, golden hands and a wide golden rim, no digits"),

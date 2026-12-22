@@ -2783,5 +2783,17 @@
   "category": "sticky_notes",
   "room_width": 62,
   "image": "sticky_notes.webp"
+ },
+ {
+  "n": 105,
+  "id": "wall_socket",
+  "name": "Розетка",
+  "slot": "wall",
+  "rarity": "common",
+  "key": "green",
+  "flat": true,
+  "category": "wall_socket",
+  "room_width": 34,
+  "image": "wall_socket.webp"
  }
 ]

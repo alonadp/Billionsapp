@@ -63,7 +63,13 @@ def test_saved_layouts_stay_on_floor():
     d = Path(__file__).parents[2] / "art" / "collection_draft"; cat = {r["id"]: r for r in json.loads((d / "catalog.json").read_text("utf-8"))}
     for st in json.loads((d / "layouts.json").read_text("utf-8")).values():
         keys = {f["key"] for f in st["floor"]}
-        assert all(t["on"] in keys and t["id"] in cat for t in st["top"]) and all(c["after"] is None or c["after"] in keys for c in st["cables"])
+        assert all(t["on"] in keys and t["id"] in cat for t in st["top"])
+        things = keys | {t["id"] for t in st["top"]} | {w["id"] for w in st["wall"]}
+        for c in st["cables"]:       # провод обязан выходить из одной вещи и входить в другую
+            a, b = c["points"][0], c["points"][-1]
+            assert a.get("item") in things and b.get("item") in things and a["item"] != b["item"]
+            assert all(0 <= v <= 1 for p in (a, b) for v in p["at"]) and set(c["after"]) <= keys
+            assert all(0 <= v <= 4 for p in c["points"] if "floor" in p for v in p["floor"][:2])
         for f in st["floor"]:
             r = cat[f["id"]]; im = Image.open(d / r["image"]).convert("RGBA")
             fam = "prop" if r["slot"] == "table" else r["category"]

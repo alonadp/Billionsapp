@@ -51,7 +51,7 @@ def grade(im):
     return Image.fromarray(np.clip(a*v+n,0,255).astype(np.uint8))
 S='/tmp/claude-0/s/409149731919/scratchpad/'
 FINAL={}
-LIFT={('neon','cat_neon'):(1.75,1.6,2.0),('neon','cans_neon'):(1.3,1.2,1.45),('neon','headset'):(1.25,1.15,1.4),('neon','robot_vacuum'):(1.3,1.25,1.5),('neon','gamepad'):(1.35,1.25,1.5),('neon','strip_neon'):(1.4,1.3,1.6)}
+LIFT={('neon','wall_socket'):(.42,.38,.6),('gold','wall_socket'):(1.0,.78,.42),('neon','cat_neon'):(1.75,1.6,2.0),('neon','cans_neon'):(1.3,1.2,1.45),('neon','headset'):(1.25,1.15,1.4),('neon','robot_vacuum'):(1.3,1.25,1.5),('neon','gamepad'):(1.35,1.25,1.5),('neon','strip_neon'):(1.4,1.3,1.6)}
 NAMES={}
 def FINAL_Y(L): return [(NAMES.get(id(q[2])),q[1]) for q in L]
 def tint(im,t):
@@ -73,9 +73,14 @@ def spline(P,n=24):
         for i in range(n):
             q=i/n; o.append(tuple(.5*(2*b[k]+(c[k]-a[k])*q+(2*a[k]-5*b[k]+4*c[k]-d[k])*q*q+(3*b[k]-a[k]-3*c[k]+d[k])*q**3) for k in (0,1)))
     return o+[P[-2]]
-def cable(r,pts,col,w=5,gl=0):
+POS={}
+def at_(q):
+    # точка провода: (u,v,z) на полу или ('@',вещь,доля x,доля y[,сдвиг px]) — место на самой вещи
+    if q[0]!='@': return G.project(*q)
+    x,y,w,h=POS[q[1]]; d=q[4:] or (0,0); return (x+q[2]*w+d[0],y+q[3]*h+d[1])
+def cable(r,pts,col,w=5,gl=0,tail=0):
     from PIL import ImageDraw
-    Z=3; sp=spline([G.project(*q) for q in pts]); box=(0,420,1080,1500); sc=[(x*Z,(y-420)*Z) for x,y in sp]
+    Z=3; sp=spline([at_(q) for q in pts]); sp=sp[-24*tail-1:] if tail else sp; box=(0,420,1080,1500); sc=[(x*Z,(y-420)*Z) for x,y in sp]
     def line(wd,off=(0,0)):
         m=Image.new('L',(1080*Z,1080*Z)); d=ImageDraw.Draw(m); q=[(x+off[0]*Z,y+off[1]*Z) for x,y in sc]; d.line(q,fill=255,width=round(wd*Z),joint='curve'); e=wd*Z/2
         for x,y in (q[0],q[-1]): d.ellipse((x-e,y-e,x+e,y+e),fill=255)
@@ -84,6 +89,15 @@ def cable(r,pts,col,w=5,gl=0):
     if gl:
         b=np.asarray(Image.composite(Image.new('RGB',c.size,col),Image.new('RGB',c.size),line(w+2)).filter(ImageFilter.GaussianBlur(9))).astype(np.float32)*gl; q=np.asarray(c).astype(np.float32); c=Image.fromarray((255-(255-q)*(255-np.clip(b,0,255))/255).astype(np.uint8))
     c.paste(tuple(int(v*.45) for v in col),(0,0),line(w)); c.paste(col,(0,0),line(w-1.4,(-.2,-.4))); c.paste(tuple(int(v+(255-v)*.55) for v in col),(0,0),line(1,(-.5,-w*.2)))
+    def cap(ps):       # вилка на конце: провод заметно входит в вещь
+        o=[ps[0]]; n=0
+        for a,b in zip(ps,ps[1:]):
+            n+=((a[0]-b[0])**2+(a[1]-b[1])**2)**.5; o.append(b)
+            if n>6: break
+        m=Image.new('L',(1080*Z,1080*Z)); ImageDraw.Draw(m).line([(x*Z,(y-420)*Z) for x,y in o],fill=255,width=round((w+1.6)*Z)); return m.resize((1080,1080),Image.LANCZOS)
+    for ps,q in ((sp[::-1],pts[-1]),)+(() if tail else ((sp,pts[0]),)):
+        if q[0]=='@':
+            m=cap(ps); c.paste((14,13,18),(0,0),m.filter(ImageFilter.MaxFilter(3))); c.paste((52,50,60),(0,0),m)
     r.paste(c,box[:2]); return r
 def light(r,at,col,rad,k):
     from PIL import ImageDraw
@@ -96,7 +110,7 @@ def room(st,wall,floor,top,t,g,cables=(),lights=()):
         cx=540+s*d*G.AX*G.M; cy=928+d*G.AY*G.M-z*G.AZ*G.M; xy=(round(cx-im.width/2),round(cy-im.height/2))
         if g and 'neon' in x or x=='hex_panels': r=glow(r,im,xy,g)
         sh=Image.new('L',r.size); sh.paste(120,(xy[0]+4,xy[1]+5),im.getchannel('A')); r.paste((8,6,12),(0,0),sh.filter(ImageFilter.GaussianBlur(4)))
-        im=im if 'neon' in x else tint(im,t); r.paste(im,xy,im)
+        POS[x]=(*xy,im.width,im.height); im=im if 'neon' in x else tint(im,LIFT.get((st,x)) or t); r.paste(im,xy,im)
     L=[]
     for x0,mode,u,v,fl in floor:
         x=x0.split('#')[0]
@@ -107,10 +121,18 @@ def room(st,wall,floor,top,t,g,cables=(),lights=()):
         fd=G.feet(im,cat); H0=im.height*it.width/im.width; d=G.keep_inside(G.outline(fd,it.width,H0,at)); at=(at[0]+d[0],at[1]+d[1])
         if max(map(abs,d))>.5: print(st,x,'сдвиг px',round(d[0]),round(d[1]))
         FINAL.setdefault(st,[]).append((x0,round(at[0],1),round(at[1],1)))
+        f=G.feet(im,cat)['foot']; POS[x0]=(at[0]-f[0]*it.width,at[1]-f[1]*H0,it.width,H0)
         NAMES[id(im)]=x0; L.append((0 if cat=='rug' else 1,at[1],im,it.width,at,cat,[q for q in top if q[0]==x0]))
-    for c in cables: L.append((.5 if c[0] is None else 1,0 if c[0] is None else next(q[1] for q,f in zip(FINAL_Y(L),L) if q[0]==c[0])+.5,None,None,None,None,c))
+    Y=dict(FINAL_Y(L)); pend=[]
+    for c in cables:
+        a=c['after']; y=max((Y[q] for q in a),default=0); L.append((1 if a else .5,y+.5,None,None,None,None,(c,0)))
+        if c.get('tail'): L.append((1,Y[c['tail'][0]]+.5,None,None,None,None,(c,c['tail'][1])))
+    for o in L[:len(floor)]:     # места мелочей на поверхностях нужны проводам заранее
+        for _,x,du,dv,z,k in o[6]:
+            it=p.load_item(pl[x]['id']); W=round(it.width*k); H=W*it.image.height/it.image.width; z=z if z else (o[2].height*o[3]/o[2].width-o[3]*G.SLOPE)/(G.AZ*G.M)
+            q=(o[4][0]+(du-dv)*G.AX*G.M, o[4][1]+(du+dv)*G.AY*G.M-z*G.AZ*G.M); POS[x]=(q[0]-W/2,q[1]-H+W*.25,W,H)
     for _,_,im,w,at,cat,ts in sorted(L,key=lambda q:q[:2]):
-        if im is None: r=cable(r,*ts[1:]); continue
+        if im is None: r=cable(r,ts[0]['points'],ts[0]['color'],ts[0].get('width',5),ts[0].get('glow',0),ts[1]); continue
         r=G.put(r,tint(im,LIFT.get((st,NAMES[id(im)].split('#')[0])) or t),w,at,cat)
         if HAND and NAMES[id(im)] in SHINE: r=bloom(r,im,NAMES[id(im)],w,at,cat)
         for _,x,du,dv,z,k in ts:       # мелочь на поверхности: смещение от центра опоры в метрах и высота
@@ -125,33 +147,30 @@ def lay(r,rug=True,extra=()):
     return ([(f'rug_{r}','c',2.0,2.35,0)] if rug else [])+[(f'desk_{r}','b',.08,.5,0),(f'chair_{r}','c',1.45,1.35,0),(f'bed_{r}','b',2.85,.1,1),(f'shelf_{r}','b',.08,2.3,1),(f'stand_{r}','b',3.2,2.3,0),*extra]
 BLK=(38,38,44)
 A=dict(
- coder=lambda: room('coder',[('hustle_poster','left',.52,2.45,.9),('chart_poster','left',1.62,2.35,1),('poster','left',2.85,2.35,1),('sticky_notes','left',1.72,1.68,.8),('code_poster','right',.34,2.55,.72),('whiteboard','right',3.12,1.95,.9)],
+ coder=lambda: room('coder',[('hustle_poster','left',.52,2.45,.9),('chart_poster','left',1.62,2.35,1),('poster','left',2.85,2.35,1),('sticky_notes','left',1.72,1.68,.8),('code_poster','right',.34,2.55,.72),('whiteboard','right',3.12,1.95,.9),('wall_socket','right',1.95,.72,.8)],
    lay('common',False,[('backpack','c',2.25,.4,0),('plant_common','c',.35,.25,0),('rig_blue','c',2.5,3.35,0),('rig_red','c',3.25,3.3,0),('stand_common#2','b',1.05,3.1,0),('trash_bin','c',1.0,2.72,0),
-     ('paper_balls','c',1.45,2.85,0),('papers','c',1.95,.95,0),('sneakers','c',1.95,1.6,0),('pizza_box','c',1.85,2.1,0),('power_strip','c',1.4,2.3,0),('cans','c',2.4,2.05,0)]),
+     ('paper_balls','c',.85,2.2,0),('papers','c',1.95,.95,0),('sneakers','c',1.95,1.6,0),('pizza_box','c',1.85,2.1,0),('power_strip','c',1.4,2.3,0),('cans','c',2.4,2.05,0)]),
    [('desk_common','mug',.16,.42,.77,1),('desk_common','noodle_open',-.12,.66,.77,1),('desk_common','cans',.2,.68,.77,.85),('shelf_common','kettle',-.06,-.5,0,1),('shelf_common','noodles',-.06,-.12,0,1),('shelf_common','noodle_open',.08,.12,0,.9),('shelf_common','books',-.08,.42,0,.8),('stand_common','router',0,0,0,1.1),('stand_common#2','cat_tabby',0,0,0,1.02)],(.97,.93,.9),0,
-   [(None,[(.05,2.2,0),(.5,2.18,0),(1.0,2.24,0),(1.3,2.28,0)],BLK),
-    ('desk_common',[(.86,1.75,.76),(.96,1.8,.45),(1.02,1.95,.02),(1.22,2.02,0),(1.35,2.2,.06)],(70,190,110)),
-    ('desk_common',[(.86,1.3,.74),(.94,1.42,.35),(1.02,1.62,0),(1.35,1.85,0),(1.45,2.2,.06)],(225,140,60)),
-    (None,[(1.4,2.42,0),(1.5,2.8,0),(1.72,3.2,0),(2.1,3.42,0),(2.5,3.4,0)],(105,95,215)),
-    (None,[(1.45,2.42,0),(1.55,3.0,0),(1.95,3.66,0),(2.6,3.8,0),(3.25,3.8,0),(3.68,3.72,0),(3.76,3.4,0),(3.62,3.2,0),(3.3,3.25,0)],(70,235,190),5,.8),
-    (None,[(1.55,2.22,0),(1.85,2.42,0),(2.3,2.48,0),(2.75,2.72,0),(3.2,3.2,0)],(205,60,60)),
-    ('stand_common',[(3.7,2.6,.5),(3.76,2.72,.2),(3.7,2.9,0),(3.5,2.98,0),(3.25,3.1,0)],BLK)],
+   [dict(after=(),color=BLK,points=[('@','wall_socket',.3,.6),(1.95,.02,.45),(1.95,.12,0),(1.9,.6,0),(1.75,1.3,0),(1.75,1.9,0),('@','power_strip',1.04,.38),('@','power_strip',.97,.42)]),
+    dict(after=('desk_common','power_strip'),color=(225,140,60),points=[('@','desk_common',.40,.44),('@','desk_common',.43,.53),('@','desk_common',.465,.615),('@','desk_common',.475,.76),('@','desk_common',.50,.95),('@','power_strip',.52,.18,-3,-12),('@','power_strip',.53,.2)]),
+    dict(after=('power_strip','rig_red'),color=(70,235,190),points=[('@','power_strip',.285,.36),('@','power_strip',.26,.33,-3,-9),('@','power_strip',0,.7,-12,2),(1.42,2.95,0),(1.62,3.35,0),(2.0,3.72,0),(2.6,3.84,0),(3.25,3.84,0),(3.7,3.76,0),(3.84,3.5,0),('@','rig_red',.93,.68,12,4),('@','rig_red',.87,.62)],glow=.8),
+    dict(after=('power_strip','rig_blue'),color=(105,95,215),points=[('@','power_strip',.75,.05),('@','power_strip',.8,.02,3,-8),('@','power_strip',1.0,.5,7,0),('@','rig_blue',.72,.0,6,-10),('@','rig_blue',.62,.1)]),
+    dict(after=('stand_common','rig_red'),color=BLK,points=[('@','router',.22,.85),('@','router',.08,1.05,-2,2),('@','rig_red',1.0,.36,6,8),('@','rig_red',.9,.3)])],
    [((1.35,.75,0),(140,90,255),110,.22)]),
- neon=lambda: room('neon',[('neon_chart','left',1.35,2.15,.95),('hex_panels','left',2.75,2.25,.8),('neon_cat','right',3.1,2.0,1)],
+ neon=lambda: room('neon',[('neon_chart','left',1.35,2.15,.95),('hex_panels','left',2.75,2.25,.8),('neon_cat','right',3.1,2.0,1),('wall_socket','left',1.86,1.15,.8)],
    lay('rare',True,[('speaker_rare','b',2.05,.1,0),('miner_rare','b',2.95,3.15,0),('lamp_rare','c',.35,.25,0),('trash_neon','c',1.0,2.8,0),('robot_vacuum','c',1.45,3.3,0),('hoodie','c',2.0,1.72,0),('pizza_box','c',2.1,2.95,0),('strip_neon','c',1.35,2.25,0),('cans_neon','c',2.45,2.15,0),('cans_neon#2','c',2.5,2.32,0)]),
    [('desk_rare','mug',.16,.42,.77,1),('desk_rare','cans_neon',-.1,.66,.77,1),('desk_rare','cans_neon',.12,.7,.77,1),('shelf_rare','headset',-.05,-.4,0,1.05),('shelf_rare','gamepad',0,.1,0,1),('stand_rare','router',0,0,0,1.1),('bed_rare','cat_neon',.12,.35,.56,1)],(.86,.78,1.04),.75,
-   [(None,[(.05,2.2,0),(.5,2.18,0),(1.0,2.22,0),(1.3,2.24,0)],BLK),
-    ('desk_rare',[(.86,1.75,.74),(.96,1.8,.4),(1.02,1.92,.02),(1.2,2.0,0),(1.32,2.18,.06)],(190,70,255),5,.8),
-    ('desk_rare',[(.86,1.3,.74),(.94,1.42,.35),(1.02,1.62,0),(1.35,1.85,0),(1.42,2.18,.06)],(50,200,255),5,.8),
-    (None,[(1.45,2.35,0),(1.6,2.9,0),(2.0,3.4,0),(2.5,3.6,0),(3.0,3.5,0)],(50,220,255),5,.9),
-    (None,[(1.5,2.3,0),(1.9,2.6,0),(1.85,3.1,0),(2.4,3.3,0),(3.0,3.35,0)],(235,60,210),5,.9),
-    (None,[(2.4,.6,0),(2.0,.95,0),(1.75,1.7,0),(1.45,2.2,0)],BLK)],
+   [dict(after=(),color=BLK,points=[('@','wall_socket',.3,.6),(.03,2.0,.6),(.05,2.1,0),(.5,2.2,0),(.95,2.35,0),('@','strip_neon',-.03,.8),('@','strip_neon',.05,.78)]),
+    dict(after=('desk_rare','strip_neon'),color=(190,70,255),points=[('@','desk_rare',.47,.35),('@','desk_rare',.42,.46),('@','desk_rare',.42,.55),('@','desk_rare',.44,.635),('@','desk_rare',.45,.78),('@','desk_rare',.48,.94),('@','strip_neon',.5,.26,-2,-12),('@','strip_neon',.5,.3)],glow=.8),
+    dict(after=('strip_neon','miner_rare'),color=(50,220,255),points=[('@','strip_neon',.35,.44),('@','strip_neon',.33,.4,-3,-9),('@','strip_neon',.1,.75,-12,4),(1.62,2.9,0),(1.95,3.35,0),(2.3,3.5,0),('@','miner_rare',.0,.86,-9,3),('@','miner_rare',.1,.79)],glow=.9),
+    dict(after=('speaker_rare',),color=(235,60,210),points=[('@','speaker_rare',.07,.84),('@','speaker_rare',-.1,.95,-4,2),(1.72,.95,0),(1.72,1.5,0),(1.65,1.95,0),('@','strip_neon',1.03,.2),('@','strip_neon',.97,.25)],glow=.8),
+    dict(after=('stand_rare','miner_rare'),color=BLK,points=[('@','router',.22,.85),('@','router',.08,1.05,-2,2),('@','miner_rare',1.0,.38,6,6),('@','miner_rare',.93,.3)])],
    [((.6,1.4,1.0),(170,90,255),130,.3)]),
- gold=lambda: room('gold',[('gold_bull','left',1.4,2.35,1),('gold_clock','right',3.1,2.05,1)],
+ gold=lambda: room('gold',[('gold_bull','left',1.4,2.35,1),('gold_clock','right',3.1,2.05,1),('wall_socket','left',1.86,1.15,.8)],
    lay('legendary',True,[('speaker_legendary','b',2.05,.1,0),('miner_legendary','b',2.95,3.15,0),('lamp_legendary','c',.35,.25,0),('cat_gold','c',2.0,2.3,0),('briefcase','c',1.4,3.35,0),('coins','c',2.05,3.4,0),('trash_gold','c',1.0,2.75,0),('slippers','c',2.0,1.55,0),('cash','c',2.45,3.45,0)]),
    [('desk_legendary','mug',.16,.42,.77,1),('desk_legendary','cash',.02,.66,.77,.62),('shelf_legendary','plant_legendary',-.12,-.4,0,.7),('shelf_legendary','champagne',-.04,.05,0,1),('shelf_legendary','coins',-.14,.5,0,.7)],(1.0,.94,.86),0,
-   [(None,[(.05,2.2,0),(.5,2.2,0),(1.0,2.3,0),(1.35,2.75,0),(1.8,3.1,0),(2.4,3.15,0),(3.0,3.3,0)],(200,150,60)),
-    ('desk_legendary',[(.86,1.75,.74),(.96,1.8,.4),(.98,1.95,.02),(.8,2.17,0),(.4,2.21,0)],(200,150,60))],
+   [dict(after=(),color=(200,150,60),points=[('@','wall_socket',.67,.6),(.03,1.95,.6),(.05,2.1,0),(.5,2.25,0),(1.0,2.3,0),(1.35,2.75,0),(1.8,3.1,0),(2.35,3.1,0),('@','miner_legendary',.02,.55,-10,2),('@','miner_legendary',.05,.5)],tail=('miner_legendary',2)),
+    dict(after=('desk_legendary',),color=(200,150,60),points=[('@','desk_legendary',.22,.38),('@','desk_legendary',.14,.38),('@','wall_socket',.2,1.1,-4,6),('@','wall_socket',.3,.6)])],
    [((.35,.25,1.75),(255,225,170),130,.3),((.6,1.4,1.0),(255,190,90),110,.2)]))
 if __name__=='__main__':
     n=sys.argv[1]; A[n]().save(S+('hand_' if HAND else 'room_')+n+'.png')
