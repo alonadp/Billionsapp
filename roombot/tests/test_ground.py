@@ -62,11 +62,13 @@ def test_saved_layouts_stay_on_floor():
     from pathlib import Path
     d = Path(__file__).parents[2] / "art" / "collection_draft"; cat = {r["id"]: r for r in json.loads((d / "catalog.json").read_text("utf-8"))}
     for st in json.loads((d / "layouts.json").read_text("utf-8")).values():
+        keys = {f["key"] for f in st["floor"]}
+        assert all(t["on"] in keys and t["id"] in cat for t in st["top"]) and all(c["after"] is None or c["after"] in keys for c in st["cables"])
         for f in st["floor"]:
             r = cat[f["id"]]; im = Image.open(d / r["image"]).convert("RGBA")
+            fam = "prop" if r["slot"] == "table" else r["category"]
             if f["flip"]:
                 im = im.transpose(Image.FLIP_LEFT_RIGHT)
-            fam = "chair" if r["slot"] == "table" else next((k for k in ("rug", "lamp", "plant", "chair") if f["id"].startswith(k)), "box")
             pts = G.outline(G.feet(im, fam), r["room_width"], im.height * r["room_width"] / im.width, G.project(f["u"], f["v"]))
             dx, dy = G.keep_inside(pts, 20, 2)
             assert abs(dx) + abs(dy) < 1.5, f["id"]

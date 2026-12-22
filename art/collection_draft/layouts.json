@@ -8,6 +8,7 @@
    0.93,
    0.9
   ],
+  "glow": 0,
   "wall": [
    {
     "id": "hustle_poster",
@@ -20,7 +21,7 @@
     "id": "chart_poster",
     "side": "left",
     "along": 1.62,
-    "height": 2.3,
+    "height": 2.35,
     "scale": 1
    },
    {
@@ -29,6 +30,20 @@
     "along": 2.85,
     "height": 2.35,
     "scale": 1
+   },
+   {
+    "id": "sticky_notes",
+    "side": "left",
+    "along": 1.72,
+    "height": 1.68,
+    "scale": 0.8
+   },
+   {
+    "id": "code_poster",
+    "side": "right",
+    "along": 0.34,
+    "height": 2.55,
+    "scale": 0.72
    },
    {
     "id": "whiteboard",
@@ -41,56 +56,121 @@
   "floor": [
    {
     "id": "desk_common",
-    "u": 0.477,
-    "v": 1.3,
+    "key": "desk_common",
+    "u": 0.474,
+    "v": 1.295,
     "flip": false
    },
    {
     "id": "chair_common",
+    "key": "chair_common",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_common",
+    "key": "bed_common",
     "u": 3.15,
     "v": 0.984,
     "flip": true
    },
    {
     "id": "shelf_common",
+    "key": "shelf_common",
     "u": 0.315,
     "v": 3.006,
     "flip": true
    },
    {
     "id": "stand_common",
+    "key": "stand_common",
     "u": 3.427,
     "v": 2.562,
     "flip": false
    },
    {
     "id": "backpack",
+    "key": "backpack",
     "u": 2.25,
     "v": 0.4,
     "flip": false
    },
    {
-    "id": "miner_common",
-    "u": 2.52,
+    "id": "plant_common",
+    "key": "plant_common",
+    "u": 0.35,
+    "v": 0.25,
+    "flip": false
+   },
+   {
+    "id": "rig_blue",
+    "key": "rig_blue",
+    "u": 2.494,
+    "v": 3.338,
+    "flip": false
+   },
+   {
+    "id": "rig_red",
+    "key": "rig_red",
+    "u": 3.25,
     "v": 3.3,
     "flip": false
    },
    {
-    "id": "miner_common",
-    "u": 3.328,
-    "v": 3.355,
+    "id": "stand_common",
+    "key": "stand_common#2",
+    "u": 1.303,
+    "v": 3.375,
     "flip": false
    },
    {
-    "id": "plant_common",
-    "u": 0.35,
-    "v": 0.25,
+    "id": "trash_bin",
+    "key": "trash_bin",
+    "u": 1.0,
+    "v": 2.72,
+    "flip": false
+   },
+   {
+    "id": "paper_balls",
+    "key": "paper_balls",
+    "u": 1.45,
+    "v": 2.85,
+    "flip": false
+   },
+   {
+    "id": "papers",
+    "key": "papers",
+    "u": 1.95,
+    "v": 0.95,
+    "flip": false
+   },
+   {
+    "id": "sneakers",
+    "key": "sneakers",
+    "u": 1.95,
+    "v": 1.6,
+    "flip": false
+   },
+   {
+    "id": "pizza_box",
+    "key": "pizza_box",
+    "u": 2.0,
+    "v": 2.5,
+    "flip": false
+   },
+   {
+    "id": "power_strip",
+    "key": "power_strip",
+    "u": 1.4,
+    "v": 2.3,
+    "flip": false
+   },
+   {
+    "id": "cans",
+    "key": "cans",
+    "u": 2.4,
+    "v": 2.05,
     "flip": false
    }
   ],
@@ -98,10 +178,26 @@
    {
     "on": "desk_common",
     "id": "mug",
-    "du": 0.12,
-    "dv": 0.58,
+    "du": 0.16,
+    "dv": 0.42,
     "z": 0.77,
     "scale": 1
+   },
+   {
+    "on": "desk_common",
+    "id": "noodle_open",
+    "du": -0.12,
+    "dv": 0.66,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "desk_common",
+    "id": "cans",
+    "du": 0.2,
+    "dv": 0.68,
+    "z": 0.77,
+    "scale": 0.85
    },
    {
     "on": "shelf_common",
@@ -115,15 +211,23 @@
     "on": "shelf_common",
     "id": "noodles",
     "du": -0.06,
-    "dv": -0.08,
+    "dv": -0.12,
     "z": 0,
     "scale": 1
    },
    {
     "on": "shelf_common",
+    "id": "noodle_open",
+    "du": 0.08,
+    "dv": 0.12,
+    "z": 0,
+    "scale": 0.9
+   },
+   {
+    "on": "shelf_common",
     "id": "books",
     "du": -0.08,
-    "dv": 0.38,
+    "dv": 0.42,
     "z": 0,
     "scale": 0.8
    },
@@ -134,8 +238,294 @@
     "dv": 0,
     "z": 0,
     "scale": 1.1
+   },
+   {
+    "on": "stand_common#2",
+    "id": "cat_tabby",
+    "du": 0,
+    "dv": 0,
+    "z": 0,
+    "scale": 1.02
    }
-  ]
+  ],
+  "cables": [
+   {
+    "after": null,
+    "points": [
+     [
+      0.05,
+      2.2,
+      0
+     ],
+     [
+      0.5,
+      2.18,
+      0
+     ],
+     [
+      1.0,
+      2.24,
+      0
+     ],
+     [
+      1.3,
+      2.28,
+      0
+     ]
+    ],
+    "color": [
+     38,
+     38,
+     44
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": "desk_common",
+    "points": [
+     [
+      0.86,
+      1.75,
+      0.76
+     ],
+     [
+      0.96,
+      1.8,
+      0.45
+     ],
+     [
+      1.02,
+      1.95,
+      0.02
+     ],
+     [
+      1.22,
+      2.02,
+      0
+     ],
+     [
+      1.35,
+      2.2,
+      0.06
+     ]
+    ],
+    "color": [
+     70,
+     190,
+     110
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": "desk_common",
+    "points": [
+     [
+      0.86,
+      1.3,
+      0.74
+     ],
+     [
+      0.94,
+      1.42,
+      0.35
+     ],
+     [
+      1.02,
+      1.62,
+      0
+     ],
+     [
+      1.35,
+      1.85,
+      0
+     ],
+     [
+      1.45,
+      2.2,
+      0.06
+     ]
+    ],
+    "color": [
+     225,
+     140,
+     60
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      1.5,
+      2.4,
+      0
+     ],
+     [
+      1.85,
+      2.7,
+      0
+     ],
+     [
+      1.7,
+      3.1,
+      0
+     ],
+     [
+      2.1,
+      3.3,
+      0
+     ],
+     [
+      2.45,
+      3.35,
+      0
+     ]
+    ],
+    "color": [
+     105,
+     95,
+     215
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      1.45,
+      2.42,
+      0
+     ],
+     [
+      1.55,
+      3.0,
+      0
+     ],
+     [
+      1.95,
+      3.62,
+      0
+     ],
+     [
+      2.6,
+      3.7,
+      0
+     ],
+     [
+      3.0,
+      3.6,
+      0
+     ],
+     [
+      3.25,
+      3.4,
+      0
+     ]
+    ],
+    "color": [
+     70,
+     235,
+     190
+    ],
+    "width": 5,
+    "glow": 0.8
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      1.55,
+      2.3,
+      0
+     ],
+     [
+      2.0,
+      2.75,
+      0
+     ],
+     [
+      2.6,
+      2.85,
+      0
+     ],
+     [
+      2.9,
+      3.05,
+      0
+     ],
+     [
+      3.2,
+      3.25,
+      0
+     ]
+    ],
+    "color": [
+     205,
+     60,
+     60
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": "stand_common",
+    "points": [
+     [
+      3.7,
+      2.6,
+      0.5
+     ],
+     [
+      3.76,
+      2.72,
+      0.2
+     ],
+     [
+      3.72,
+      2.95,
+      0
+     ],
+     [
+      3.6,
+      3.2,
+      0
+     ],
+     [
+      3.35,
+      3.35,
+      0
+     ]
+    ],
+    "color": [
+     38,
+     38,
+     44
+    ],
+    "width": 5,
+    "glow": 0
+   }
+  ],
+  "lights": [
+   {
+    "at": [
+     0.6,
+     1.35,
+     1.0
+    ],
+    "color": [
+     120,
+     225,
+     235
+    ],
+    "radius": 120,
+    "power": 0.33
+   }
+  ],
+  "lift": {}
  },
  "neon": {
   "title": "Неон",
@@ -146,6 +536,7 @@
    0.78,
    1.04
   ],
+  "glow": 0.75,
   "wall": [
    {
     "id": "neon_chart",
@@ -172,56 +563,114 @@
   "floor": [
    {
     "id": "rug_rare",
+    "key": "rug_rare",
     "u": 2.0,
     "v": 2.35,
     "flip": false
    },
    {
     "id": "desk_rare",
+    "key": "desk_rare",
     "u": 0.477,
     "v": 1.298,
     "flip": false
    },
    {
     "id": "chair_rare",
+    "key": "chair_rare",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_rare",
+    "key": "bed_rare",
     "u": 3.152,
     "v": 0.976,
     "flip": true
    },
    {
     "id": "shelf_rare",
+    "key": "shelf_rare",
     "u": 0.283,
     "v": 2.975,
     "flip": true
    },
    {
     "id": "stand_rare",
+    "key": "stand_rare",
     "u": 3.432,
     "v": 2.569,
     "flip": false
    },
    {
     "id": "speaker_rare",
+    "key": "speaker_rare",
     "u": 2.257,
     "v": 0.267,
     "flip": false
    },
    {
     "id": "miner_rare",
+    "key": "miner_rare",
     "u": 3.223,
     "v": 3.366,
     "flip": false
    },
    {
     "id": "lamp_rare",
+    "key": "lamp_rare",
     "u": 0.35,
     "v": 0.25,
+    "flip": false
+   },
+   {
+    "id": "trash_neon",
+    "key": "trash_neon",
+    "u": 1.0,
+    "v": 2.8,
+    "flip": false
+   },
+   {
+    "id": "robot_vacuum",
+    "key": "robot_vacuum",
+    "u": 1.45,
+    "v": 3.3,
+    "flip": false
+   },
+   {
+    "id": "hoodie",
+    "key": "hoodie",
+    "u": 2.0,
+    "v": 1.72,
+    "flip": false
+   },
+   {
+    "id": "pizza_box",
+    "key": "pizza_box",
+    "u": 2.1,
+    "v": 2.95,
+    "flip": false
+   },
+   {
+    "id": "strip_neon",
+    "key": "strip_neon",
+    "u": 1.35,
+    "v": 2.25,
+    "flip": false
+   },
+   {
+    "id": "cans_neon",
+    "key": "cans_neon",
+    "u": 2.45,
+    "v": 2.15,
+    "flip": false
+   },
+   {
+    "id": "cans_neon",
+    "key": "cans_neon#2",
+    "u": 2.5,
+    "v": 2.32,
     "flip": false
    }
   ],
@@ -229,9 +678,41 @@
    {
     "on": "desk_rare",
     "id": "mug",
-    "du": 0.12,
-    "dv": 0.58,
+    "du": 0.16,
+    "dv": 0.42,
     "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "desk_rare",
+    "id": "cans_neon",
+    "du": -0.1,
+    "dv": 0.66,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "desk_rare",
+    "id": "cans_neon",
+    "du": 0.12,
+    "dv": 0.7,
+    "z": 0.77,
+    "scale": 1
+   },
+   {
+    "on": "shelf_rare",
+    "id": "headset",
+    "du": -0.05,
+    "dv": -0.4,
+    "z": 0,
+    "scale": 1.05
+   },
+   {
+    "on": "shelf_rare",
+    "id": "gamepad",
+    "du": 0,
+    "dv": 0.1,
+    "z": 0,
     "scale": 1
    },
    {
@@ -241,8 +722,278 @@
     "dv": 0,
     "z": 0,
     "scale": 1.1
+   },
+   {
+    "on": "bed_rare",
+    "id": "cat_neon",
+    "du": 0.12,
+    "dv": 0.35,
+    "z": 0.56,
+    "scale": 1
    }
-  ]
+  ],
+  "cables": [
+   {
+    "after": null,
+    "points": [
+     [
+      0.05,
+      2.2,
+      0
+     ],
+     [
+      0.5,
+      2.18,
+      0
+     ],
+     [
+      1.0,
+      2.22,
+      0
+     ],
+     [
+      1.3,
+      2.24,
+      0
+     ]
+    ],
+    "color": [
+     38,
+     38,
+     44
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": "desk_rare",
+    "points": [
+     [
+      0.86,
+      1.75,
+      0.74
+     ],
+     [
+      0.96,
+      1.8,
+      0.4
+     ],
+     [
+      1.02,
+      1.92,
+      0.02
+     ],
+     [
+      1.2,
+      2.0,
+      0
+     ],
+     [
+      1.32,
+      2.18,
+      0.06
+     ]
+    ],
+    "color": [
+     190,
+     70,
+     255
+    ],
+    "width": 5,
+    "glow": 0.8
+   },
+   {
+    "after": "desk_rare",
+    "points": [
+     [
+      0.86,
+      1.3,
+      0.74
+     ],
+     [
+      0.94,
+      1.42,
+      0.35
+     ],
+     [
+      1.02,
+      1.62,
+      0
+     ],
+     [
+      1.35,
+      1.85,
+      0
+     ],
+     [
+      1.42,
+      2.18,
+      0.06
+     ]
+    ],
+    "color": [
+     50,
+     200,
+     255
+    ],
+    "width": 5,
+    "glow": 0.8
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      1.45,
+      2.35,
+      0
+     ],
+     [
+      1.6,
+      2.9,
+      0
+     ],
+     [
+      2.0,
+      3.4,
+      0
+     ],
+     [
+      2.5,
+      3.6,
+      0
+     ],
+     [
+      3.0,
+      3.5,
+      0
+     ]
+    ],
+    "color": [
+     50,
+     220,
+     255
+    ],
+    "width": 5,
+    "glow": 0.9
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      1.5,
+      2.3,
+      0
+     ],
+     [
+      1.9,
+      2.6,
+      0
+     ],
+     [
+      1.85,
+      3.1,
+      0
+     ],
+     [
+      2.4,
+      3.3,
+      0
+     ],
+     [
+      3.0,
+      3.35,
+      0
+     ]
+    ],
+    "color": [
+     235,
+     60,
+     210
+    ],
+    "width": 5,
+    "glow": 0.9
+   },
+   {
+    "after": null,
+    "points": [
+     [
+      2.4,
+      0.6,
+      0
+     ],
+     [
+      2.0,
+      0.95,
+      0
+     ],
+     [
+      1.75,
+      1.7,
+      0
+     ],
+     [
+      1.45,
+      2.2,
+      0
+     ]
+    ],
+    "color": [
+     38,
+     38,
+     44
+    ],
+    "width": 5,
+    "glow": 0
+   }
+  ],
+  "lights": [
+   {
+    "at": [
+     0.6,
+     1.4,
+     1.0
+    ],
+    "color": [
+     170,
+     90,
+     255
+    ],
+    "radius": 130,
+    "power": 0.3
+   }
+  ],
+  "lift": {
+   "cat_neon": [
+    1.75,
+    1.6,
+    2.0
+   ],
+   "cans_neon": [
+    1.3,
+    1.2,
+    1.45
+   ],
+   "headset": [
+    1.25,
+    1.15,
+    1.4
+   ],
+   "robot_vacuum": [
+    1.3,
+    1.25,
+    1.5
+   ],
+   "gamepad": [
+    1.35,
+    1.25,
+    1.5
+   ],
+   "strip_neon": [
+    1.4,
+    1.3,
+    1.6
+   ]
+  }
  },
  "gold": {
   "title": "Золото",
@@ -253,6 +1004,7 @@
    0.94,
    0.86
   ],
+  "glow": 0,
   "wall": [
    {
     "id": "gold_bull",
@@ -272,56 +1024,107 @@
   "floor": [
    {
     "id": "rug_legendary",
+    "key": "rug_legendary",
     "u": 2.0,
     "v": 2.35,
     "flip": false
    },
    {
     "id": "desk_legendary",
+    "key": "desk_legendary",
     "u": 0.476,
     "v": 1.288,
     "flip": false
    },
    {
     "id": "chair_legendary",
+    "key": "chair_legendary",
     "u": 1.45,
     "v": 1.35,
     "flip": false
    },
    {
     "id": "bed_legendary",
+    "key": "bed_legendary",
     "u": 3.151,
     "v": 0.978,
     "flip": true
    },
    {
     "id": "shelf_legendary",
+    "key": "shelf_legendary",
     "u": 0.316,
     "v": 3.004,
     "flip": true
    },
    {
     "id": "stand_legendary",
+    "key": "stand_legendary",
     "u": 3.43,
     "v": 2.565,
     "flip": false
    },
    {
     "id": "speaker_legendary",
+    "key": "speaker_legendary",
     "u": 2.26,
     "v": 0.267,
     "flip": false
    },
    {
     "id": "miner_legendary",
+    "key": "miner_legendary",
     "u": 3.218,
     "v": 3.352,
     "flip": false
    },
    {
     "id": "lamp_legendary",
+    "key": "lamp_legendary",
     "u": 0.351,
     "v": 0.252,
+    "flip": false
+   },
+   {
+    "id": "cat_gold",
+    "key": "cat_gold",
+    "u": 2.0,
+    "v": 2.3,
+    "flip": false
+   },
+   {
+    "id": "briefcase",
+    "key": "briefcase",
+    "u": 1.4,
+    "v": 3.35,
+    "flip": false
+   },
+   {
+    "id": "coins",
+    "key": "coins",
+    "u": 2.05,
+    "v": 3.4,
+    "flip": false
+   },
+   {
+    "id": "trash_gold",
+    "key": "trash_gold",
+    "u": 1.0,
+    "v": 2.75,
+    "flip": false
+   },
+   {
+    "id": "slippers",
+    "key": "slippers",
+    "u": 2.0,
+    "v": 1.55,
+    "flip": false
+   },
+   {
+    "id": "cash",
+    "key": "cash",
+    "u": 2.445,
+    "v": 3.439,
     "flip": false
    }
   ],
@@ -329,19 +1132,160 @@
    {
     "on": "desk_legendary",
     "id": "mug",
-    "du": 0.12,
-    "dv": 0.58,
+    "du": 0.16,
+    "dv": 0.42,
     "z": 0.77,
     "scale": 1
+   },
+   {
+    "on": "desk_legendary",
+    "id": "cash",
+    "du": 0.02,
+    "dv": 0.66,
+    "z": 0.77,
+    "scale": 0.62
    },
    {
     "on": "shelf_legendary",
     "id": "plant_legendary",
     "du": -0.12,
-    "dv": -0.1,
+    "dv": -0.4,
+    "z": 0,
+    "scale": 0.7
+   },
+   {
+    "on": "shelf_legendary",
+    "id": "champagne",
+    "du": -0.04,
+    "dv": 0.05,
+    "z": 0,
+    "scale": 1
+   },
+   {
+    "on": "shelf_legendary",
+    "id": "coins",
+    "du": -0.14,
+    "dv": 0.5,
     "z": 0,
     "scale": 0.7
    }
-  ]
+  ],
+  "cables": [
+   {
+    "after": null,
+    "points": [
+     [
+      0.05,
+      2.2,
+      0
+     ],
+     [
+      0.5,
+      2.2,
+      0
+     ],
+     [
+      1.0,
+      2.3,
+      0
+     ],
+     [
+      1.35,
+      2.75,
+      0
+     ],
+     [
+      1.8,
+      3.1,
+      0
+     ],
+     [
+      2.4,
+      3.15,
+      0
+     ],
+     [
+      3.0,
+      3.3,
+      0
+     ]
+    ],
+    "color": [
+     200,
+     150,
+     60
+    ],
+    "width": 5,
+    "glow": 0
+   },
+   {
+    "after": "desk_legendary",
+    "points": [
+     [
+      0.86,
+      1.75,
+      0.74
+     ],
+     [
+      0.96,
+      1.8,
+      0.4
+     ],
+     [
+      0.98,
+      1.95,
+      0.02
+     ],
+     [
+      0.8,
+      2.17,
+      0
+     ],
+     [
+      0.4,
+      2.21,
+      0
+     ]
+    ],
+    "color": [
+     200,
+     150,
+     60
+    ],
+    "width": 5,
+    "glow": 0
+   }
+  ],
+  "lights": [
+   {
+    "at": [
+     0.35,
+     0.25,
+     1.75
+    ],
+    "color": [
+     255,
+     225,
+     170
+    ],
+    "radius": 130,
+    "power": 0.3
+   },
+   {
+    "at": [
+     0.6,
+     1.4,
+     1.0
+    ],
+    "color": [
+     255,
+     190,
+     90
+    ],
+    "radius": 110,
+    "power": 0.2
+   }
+  ],
+  "lift": {}
  }
 }

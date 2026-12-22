@@ -99,7 +99,7 @@ def rectify(img: Image.Image, limit: float = .16) -> Image.Image | None:
     return out.crop(out.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
 
 
-ROUND = {"lamp": .1, "plant": .2, "chair": .25}      # доля высоты снизу, по которой меряется круглое основание
+ROUND = {"lamp": .1, "plant": .2, "chair": .25, "prop": .35}      # доля высоты снизу, по которой меряется круглое основание
 
 
 def feet(img: Image.Image, cat: str) -> dict:

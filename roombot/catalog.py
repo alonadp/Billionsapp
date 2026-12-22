@@ -34,7 +34,7 @@ FLOOR = [
     *_family("bed", 338, ("Деревянная кровать", "a simple single wooden bed with a beige blanket and two white pillows"),
              ("Неоновая кровать", "a futuristic matte black single bed with a dark violet quilted blanket, black pillows and glowing violet and cyan light strips along the frame"),
              ("Золотая кровать", "a luxurious black bed with a tufted black velvet headboard in a polished golden frame, black satin blanket with golden trim, black and gold pillows")),
-    *_family("desk", 296, ("Стол с ПК", "a simple brown wooden computer desk with four legs, on it one old light grey plastic CRT monitor, a grey keyboard, a mouse and a small dark grey PC tower"),
+    *_family("desk", 296, ("Стол с ПК", "a simple brown wooden computer desk with four legs, on it one old dark grey plastic CRT monitor with a brightly glowing light cyan screen that is switched on and a few yellow sticky notes on its frame, a black keyboard with soft colorful backlight, a mouse and a black PC tower with colorful glowing fans"),
              ("Неоновый стол с ПК", "a black gaming desk with two modern flat monitors showing glowing violet code, a black backlit keyboard, a mouse and a black PC tower with violet fans, violet and cyan light strips along the desk edges"),
              ("Золотой стол с ПК", "a luxurious dark glass desk with golden legs, three curved monitors with abstract charts and a premium PC with golden lights")),
     *_family("miner", 136, ("Майнинг-ферма", "a compact cube-shaped open metal frame crypto mining rig, as tall as it is wide, with two graphics cards on top, black fans and cables, grey metal"),
@@ -99,6 +99,8 @@ WALL = [
     _w("poster", "Постер From $0 to Billions", COMMON, 120, "an old beige paper poster with bold black block lettering", text="FROM $0 TO BILLIONS"),
     _w("chart_poster", "Постер с графиком", COMMON, 105, "an old beige paper poster with a hand-drawn orange rising chart line and an arrow going up"),
     _w("hustle_poster", "Постер Hustle", COMMON, 95, "a dark worn black paper poster with beige block lettering", text="HUSTLE"),
+    _w("code_poster", "Постер Code 24/7", COMMON, 78, "a dark grey worn paper poster with beige block lettering", text="CODE 24/7"),
+    _w("sticky_notes", "Стикеры", COMMON, 62, "one cluster of overlapping yellow, pink and orange blank sticky notes with tiny scribbles"),
     _w("neon_chart", "Неоновый график", RARE, 150, "a cyan and violet neon tube sign of a rising chart line with an arrow, mounted on a solid black rectangular backing board"),
     _w("gold_bull", "Золотой бык", LEGENDARY, 130, "a square framed picture: a golden bull head relief on black marble in an ornate golden frame"),
     _w("gold_clock", "Золотые часы", LEGENDARY, 110, "a round luxury wall clock with a black marble face, golden hands and a wide golden rim, no digits"),
@@ -126,7 +128,41 @@ WINDOWS = [
     _v("future_city", "Город будущего", LEGENDARY, "a bright futuristic city with flying cars between glass towers"),
 ]
 
-ALL = (*FLOOR, *TABLE, *WALL, *WINDOWS)
+def _p(slug, name, width, prompt, rarity=COMMON, key="green"):
+    return Entry(slug, name, "floor", rarity, prompt, width, key, cat="prop")
+
+
+# мелочи, которые оживляют комнату: можно ставить на пол, на стол или на полку
+PROPS = [
+    _p("cat_tabby", "Спящий кот", 78, "one cute grey-brown tabby cat sleeping curled up into a ball, eyes closed"),
+    _p("trash_bin", "Полная мусорка", 74, "one tall narrow dark grey plastic trash bin, clearly taller than wide, heaped with crumpled paper, a pizza crust and an empty noodle cup sticking out above the rim"),
+    _p("paper_balls", "Скомканная бумага", 48, "one small heap of crumpled white paper balls touching each other"),
+    _p("papers", "Листы бумаги", 66, "one loose messy pile of overlapping white paper sheets with tiny pencil sketches, lying flat on the ground"),
+    _p("cans", "Энергетики", 34, "two energy drink cans standing close together and touching, one black, one blue, plain abstract design"),
+    _p("noodle_open", "Открытая лапша", 36, "one open instant noodle cup with noodles inside and wooden chopsticks"),
+    _p("pizza_box", "Коробка от пиццы", 92, "one open cardboard pizza box lying flat with one leftover pizza slice"),
+    _p("sneakers", "Кроссовки", 56, "one pair of worn white and grey sneakers, the shoes touching each other"),
+    _p("power_strip", "Удлинитель", 66, "one white power strip lying on the ground with three black plugs plugged in, no long cable"),
+    _p("rig_blue", "Ферма на синем ящике", 104, "one open aluminium frame mining rig with three upright graphics cards, standing on top of a blue plastic milk crate"),
+    _p("rig_red", "Ферма на красном ящике", 104, "one open aluminium frame mining rig with three upright graphics cards, standing on top of a dark red plastic milk crate"),
+    _p("cat_neon", "Неоновый котик", 78, "one cute black cat sleeping curled up into a ball, eyes closed, wearing a glowing violet collar", RARE),
+    _p("trash_neon", "Чёрная мусорка", 70, "one round matte black trash bin with a thin glowing violet ring, overflowing with crushed black and violet drink cans", RARE),
+    _p("cans_neon", "Неоновая банка", 20, "one black energy drink can with glowing violet stripes", RARE),
+    _p("headset", "Наушники", 48, "one black gaming headset with glowing violet rings hanging on a small black stand", RARE),
+    _p("gamepad", "Геймпад", 44, "one black gamepad with violet lights lying flat", RARE),
+    _p("robot_vacuum", "Робот-пылесос", 74, "one round flat matte black robot vacuum cleaner with a glowing cyan ring on top", RARE),
+    _p("hoodie", "Брошенное худи", 82, "one crumpled black and violet hoodie lying in a heap on the ground", RARE),
+    _p("strip_neon", "Чёрный удлинитель", 66, "one black power strip lying on the ground with glowing violet switches and three black plugs plugged in, no long cable", RARE),
+    _p("cat_gold", "Царский кот", 96, "one fluffy white persian cat with a golden collar sleeping curled up on a round black velvet cushion with golden trim", LEGENDARY),
+    _p("cash", "Пачки денег", 74, "one messy pile of fictional banknote bundles with golden paper bands, abstract notes without portraits", LEGENDARY),
+    _p("coins", "Горка монет", 60, "one small heap of shiny golden coins", LEGENDARY),
+    _p("champagne", "Шампанское", 48, "one black champagne bottle with golden foil and blank label standing in a golden ice bucket", LEGENDARY),
+    _p("briefcase", "Чемодан с деньгами", 100, "one open black leather briefcase with golden corners full of fictional banknote bundles, abstract notes without portraits", LEGENDARY),
+    _p("trash_gold", "Золотая мусорка", 66, "one round golden waste basket overflowing with crumpled banknotes and golden ribbons", LEGENDARY),
+    _p("slippers", "Бархатные тапочки", 54, "one pair of black velvet slippers with golden embroidery, touching each other", LEGENDARY),
+]
+
+ALL = (*FLOOR, *PROPS, *TABLE, *WALL, *WINDOWS)
 BY_SLUG = {e.slug: e for e in ALL}
 
 # партии для команды /pack
@@ -135,6 +171,7 @@ PACKS = {
     "rare": ("Редкая мебель", [e for e in FLOOR if e.rarity == RARE]),
     "legendary": ("Легендарная мебель", [e for e in FLOOR if e.rarity == LEGENDARY]),
     "table": ("Вещи на стол", TABLE),
+    "props": ("Живые детали", PROPS),
     "wall": ("Декор на стену", WALL),
     "windows": ("Виды из окна", WINDOWS),
 }

@@ -37,7 +37,8 @@
   "shadow": {
    "image": "bed_common_shadow.webp",
    "pad": 0.1248
-  }
+  },
+  "category": "bed"
  },
  {
   "n": 2,
@@ -77,7 +78,8 @@
   "shadow": {
    "image": "bed_rare_shadow.webp",
    "pad": 0.1245
-  }
+  },
+  "category": "bed"
  },
  {
   "n": 3,
@@ -117,7 +119,8 @@
   "shadow": {
    "image": "bed_legendary_shadow.webp",
    "pad": 0.1247
-  }
+  },
+  "category": "bed"
  },
  {
   "n": 4,
@@ -133,31 +136,32 @@
    "shape": "box",
    "foot": [
     0.4992,
-    0.7235
+    0.7234
    ],
    "corners": [
     [
-     0.6677,
-     0.4485
+     0.6667,
+     0.4482
     ],
     [
-     0.9985,
-     0.6309
+     0.9969,
+     0.6303
     ],
     [
-     0.3308,
+     0.3318,
      0.9986
     ],
     [
-     0.0,
-     0.8162
+     0.0015,
+     0.8165
     ]
    ]
   },
   "shadow": {
    "image": "desk_common_shadow.webp",
-   "pad": 0.1262
-  }
+   "pad": 0.126
+  },
+  "category": "desk"
  },
  {
   "n": 5,
@@ -197,7 +201,8 @@
   "shadow": {
    "image": "desk_rare_shadow.webp",
    "pad": 0.1263
-  }
+  },
+  "category": "desk"
  },
  {
   "n": 6,
@@ -237,7 +242,8 @@
   "shadow": {
    "image": "desk_legendary_shadow.webp",
    "pad": 0.1254
-  }
+  },
+  "category": "desk"
  },
  {
   "n": 7,
@@ -277,7 +283,8 @@
   "shadow": {
    "image": "miner_common_shadow.webp",
    "pad": 0.1262
-  }
+  },
+  "category": "miner"
  },
  {
   "n": 8,
@@ -317,7 +324,8 @@
   "shadow": {
    "image": "miner_rare_shadow.webp",
    "pad": 0.1268
-  }
+  },
+  "category": "miner"
  },
  {
   "n": 9,
@@ -357,7 +365,8 @@
   "shadow": {
    "image": "miner_legendary_shadow.webp",
    "pad": 0.1261
-  }
+  },
+  "category": "miner"
  },
  {
   "n": 10,
@@ -380,7 +389,8 @@
   "shadow": {
    "image": "chair_common_shadow.webp",
    "pad": 0.5472
-  }
+  },
+  "category": "chair"
  },
  {
   "n": 11,
@@ -403,7 +413,8 @@
   "shadow": {
    "image": "chair_rare_shadow.webp",
    "pad": 0.5635
-  }
+  },
+  "category": "chair"
  },
  {
   "n": 12,
@@ -426,7 +437,8 @@
   "shadow": {
    "image": "chair_legendary_shadow.webp",
    "pad": 0.5361
-  }
+  },
+  "category": "chair"
  },
  {
   "n": 13,
@@ -466,7 +478,8 @@
   "shadow": {
    "image": "sofa_common_shadow.webp",
    "pad": 0.125
-  }
+  },
+  "category": "sofa"
  },
  {
   "n": 14,
@@ -506,7 +519,8 @@
   "shadow": {
    "image": "sofa_rare_shadow.webp",
    "pad": 0.1253
-  }
+  },
+  "category": "sofa"
  },
  {
   "n": 15,
@@ -546,7 +560,8 @@
   "shadow": {
    "image": "sofa_legendary_shadow.webp",
    "pad": 0.1247
-  }
+  },
+  "category": "sofa"
  },
  {
   "n": 16,
@@ -586,7 +601,8 @@
   "shadow": {
    "image": "coffee_table_common_shadow.webp",
    "pad": 0.1247
-  }
+  },
+  "category": "coffee_table"
  },
  {
   "n": 17,
@@ -626,7 +642,8 @@
   "shadow": {
    "image": "coffee_table_rare_shadow.webp",
    "pad": 0.1248
-  }
+  },
+  "category": "coffee_table"
  },
  {
   "n": 18,
@@ -666,7 +683,8 @@
   "shadow": {
    "image": "coffee_table_legendary_shadow.webp",
    "pad": 0.1248
-  }
+  },
+  "category": "coffee_table"
  },
  {
   "n": 19,
@@ -706,7 +724,8 @@
   "shadow": {
    "image": "shelf_common_shadow.webp",
    "pad": 0.1262
-  }
+  },
+  "category": "shelf"
  },
  {
   "n": 20,
@@ -746,7 +765,8 @@
   "shadow": {
    "image": "shelf_rare_shadow.webp",
    "pad": 0.1263
-  }
+  },
+  "category": "shelf"
  },
  {
   "n": 21,
@@ -786,7 +806,8 @@
   "shadow": {
    "image": "shelf_legendary_shadow.webp",
    "pad": 0.1261
-  }
+  },
+  "category": "shelf"
  },
  {
   "n": 22,
@@ -826,7 +847,8 @@
   "shadow": {
    "image": "stand_common_shadow.webp",
    "pad": 0.1254
-  }
+  },
+  "category": "stand"
  },
  {
   "n": 23,
@@ -866,7 +888,8 @@
   "shadow": {
    "image": "stand_rare_shadow.webp",
    "pad": 0.1254
-  }
+  },
+  "category": "stand"
  },
  {
   "n": 24,
@@ -906,7 +929,8 @@
   "shadow": {
    "image": "stand_legendary_shadow.webp",
    "pad": 0.126
-  }
+  },
+  "category": "stand"
  },
  {
   "n": 25,
@@ -928,7 +952,8 @@
   "shadow": {
    "image": "rug_common_shadow.webp",
    "pad": 0.124
-  }
+  },
+  "category": "rug"
  },
  {
   "n": 26,
@@ -950,7 +975,8 @@
   "shadow": {
    "image": "rug_rare_shadow.webp",
    "pad": 0.1257
-  }
+  },
+  "category": "rug"
  },
  {
   "n": 27,
@@ -972,7 +998,8 @@
   "shadow": {
    "image": "rug_legendary_shadow.webp",
    "pad": 0.1252
-  }
+  },
+  "category": "rug"
  },
  {
   "n": 28,
@@ -995,7 +1022,8 @@
   "shadow": {
    "image": "lamp_common_shadow.webp",
    "pad": 0.5892
-  }
+  },
+  "category": "lamp"
  },
  {
   "n": 29,
@@ -1018,7 +1046,8 @@
   "shadow": {
    "image": "lamp_rare_shadow.webp",
    "pad": 0.5893
-  }
+  },
+  "category": "lamp"
  },
  {
   "n": 30,
@@ -1041,7 +1070,8 @@
   "shadow": {
    "image": "lamp_legendary_shadow.webp",
    "pad": 0.485
-  }
+  },
+  "category": "lamp"
  },
  {
   "n": 31,
@@ -1064,7 +1094,8 @@
   "shadow": {
    "image": "plant_common_shadow.webp",
    "pad": 0.3072
-  }
+  },
+  "category": "plant"
  },
  {
   "n": 32,
@@ -1087,7 +1118,8 @@
   "shadow": {
    "image": "plant_rare_shadow.webp",
    "pad": 0.3482
-  }
+  },
+  "category": "plant"
  },
  {
   "n": 33,
@@ -1110,7 +1142,8 @@
   "shadow": {
    "image": "plant_legendary_shadow.webp",
    "pad": 0.3515
-  }
+  },
+  "category": "plant"
  },
  {
   "n": 34,
@@ -1150,7 +1183,8 @@
   "shadow": {
    "image": "speaker_common_shadow.webp",
    "pad": 0.1331
-  }
+  },
+  "category": "speaker"
  },
  {
   "n": 35,
@@ -1190,7 +1224,8 @@
   "shadow": {
    "image": "speaker_rare_shadow.webp",
    "pad": 0.1315
-  }
+  },
+  "category": "speaker"
  },
  {
   "n": 36,
@@ -1230,7 +1265,8 @@
   "shadow": {
    "image": "speaker_legendary_shadow.webp",
    "pad": 0.1307
-  }
+  },
+  "category": "speaker"
  },
  {
   "n": 37,
@@ -1270,7 +1306,8 @@
   "shadow": {
    "image": "arcade_common_shadow.webp",
    "pad": 0.1291
-  }
+  },
+  "category": "arcade"
  },
  {
   "n": 38,
@@ -1310,7 +1347,8 @@
   "shadow": {
    "image": "arcade_rare_shadow.webp",
    "pad": 0.1278
-  }
+  },
+  "category": "arcade"
  },
  {
   "n": 39,
@@ -1350,7 +1388,8 @@
   "shadow": {
    "image": "arcade_legendary_shadow.webp",
    "pad": 0.1271
-  }
+  },
+  "category": "arcade"
  },
  {
   "n": 40,
@@ -1361,7 +1400,20 @@
   "key": "green",
   "flat": false,
   "room_width": 80,
-  "image": "pc_tower.webp"
+  "image": "pc_tower.webp",
+  "category": "pc_tower",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5051,
+    0.7677
+   ],
+   "base": 0.9188
+  },
+  "shadow": {
+   "image": "pc_tower_shadow.webp",
+   "pad": 0.5398
+  }
  },
  {
   "n": 41,
@@ -1372,7 +1424,20 @@
   "key": "green",
   "flat": false,
   "room_width": 120,
-  "image": "keyboard.webp"
+  "image": "keyboard.webp",
+  "category": "keyboard",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5972,
+    0.6227
+   ],
+   "base": 0.7171
+  },
+  "shadow": {
+   "image": "keyboard_shadow.webp",
+   "pad": 0.4477
+  }
  },
  {
   "n": 42,
@@ -1383,7 +1448,20 @@
   "key": "green",
   "flat": false,
   "room_width": 55,
-  "image": "router.webp"
+  "image": "router.webp",
+  "category": "router",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.499,
+    0.7149
+   ],
+   "base": 0.9981
+  },
+  "shadow": {
+   "image": "router_shadow.webp",
+   "pad": 0.576
+  }
  },
  {
   "n": 43,
@@ -1394,7 +1472,20 @@
   "key": "green",
   "flat": false,
   "room_width": 50,
-  "image": "kettle.webp"
+  "image": "kettle.webp",
+  "category": "kettle",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4585,
+    0.771
+   ],
+   "base": 0.9046
+  },
+  "shadow": {
+   "image": "kettle_shadow.webp",
+   "pad": 0.5353
+  }
  },
  {
   "n": 44,
@@ -1405,7 +1496,20 @@
   "key": "green",
   "flat": false,
   "room_width": 34,
-  "image": "mug.webp"
+  "image": "mug.webp",
+  "category": "mug",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5133,
+    0.7152
+   ],
+   "base": 0.9543
+  },
+  "shadow": {
+   "image": "mug_shadow.webp",
+   "pad": 0.5562
+  }
  },
  {
   "n": 45,
@@ -1416,7 +1520,20 @@
   "key": "green",
   "flat": false,
   "room_width": 42,
-  "image": "noodles.webp"
+  "image": "noodles.webp",
+  "category": "noodles",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5,
+    0.8133
+   ],
+   "base": 0.8534
+  },
+  "shadow": {
+   "image": "noodles_shadow.webp",
+   "pad": 0.5129
+  }
  },
  {
   "n": 46,
@@ -1427,7 +1544,20 @@
   "key": "green",
   "flat": false,
   "room_width": 70,
-  "image": "books.webp"
+  "image": "books.webp",
+  "category": "books",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5137,
+    0.6703
+   ],
+   "base": 0.9535
+  },
+  "shadow": {
+   "image": "books_shadow.webp",
+   "pad": 0.554
+  }
  },
  {
   "n": 47,
@@ -1438,7 +1568,20 @@
   "key": "green",
   "flat": false,
   "room_width": 90,
-  "image": "backpack.webp"
+  "image": "backpack.webp",
+  "category": "backpack",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.501,
+    0.779
+   ],
+   "base": 0.9897
+  },
+  "shadow": {
+   "image": "backpack_shadow.webp",
+   "pad": 0.5741
+  }
  },
  {
   "n": 48,
@@ -1449,7 +1592,8 @@
   "key": "green",
   "flat": true,
   "room_width": 130,
-  "image": "neon_bitcoin.webp"
+  "image": "neon_bitcoin.webp",
+  "category": "neon_bitcoin"
  },
  {
   "n": 49,
@@ -1460,7 +1604,8 @@
   "key": "green",
   "flat": true,
   "room_width": 130,
-  "image": "neon_cat.webp"
+  "image": "neon_cat.webp",
+  "category": "neon_cat"
  },
  {
   "n": 50,
@@ -1471,7 +1616,8 @@
   "key": "green",
   "flat": true,
   "room_width": 190,
-  "image": "hex_panels.webp"
+  "image": "hex_panels.webp",
+  "category": "hex_panels"
  },
  {
   "n": 51,
@@ -1482,7 +1628,8 @@
   "key": "green",
   "flat": true,
   "room_width": 300,
-  "image": "garland.webp"
+  "image": "garland.webp",
+  "category": "garland"
  },
  {
   "n": 52,
@@ -1493,7 +1640,8 @@
   "key": "magenta",
   "flat": true,
   "room_width": 170,
-  "image": "ivy.webp"
+  "image": "ivy.webp",
+  "category": "ivy"
  },
  {
   "n": 53,
@@ -1504,7 +1652,8 @@
   "key": "green",
   "flat": true,
   "room_width": 120,
-  "image": "poster.webp"
+  "image": "poster.webp",
+  "category": "poster"
  },
  {
   "n": 54,
@@ -1515,7 +1664,8 @@
   "key": "green",
   "flat": true,
   "room_width": 180,
-  "image": "whiteboard.webp"
+  "image": "whiteboard.webp",
+  "category": "whiteboard"
  },
  {
   "n": 55,
@@ -1526,7 +1676,8 @@
   "key": "green",
   "flat": false,
   "room_width": 200,
-  "image": "wall_shelf.webp"
+  "image": "wall_shelf.webp",
+  "category": "wall_shelf"
  },
  {
   "n": 56,
@@ -1698,7 +1849,8 @@
   "shadow": {
    "image": "bed_purple_shadow.webp",
    "pad": 0.1245
-  }
+  },
+  "category": "bed"
  },
  {
   "n": 69,
@@ -1738,7 +1890,8 @@
   "shadow": {
    "image": "shelf_loft_shadow.webp",
    "pad": 0.1267
-  }
+  },
+  "category": "shelf"
  },
  {
   "n": 70,
@@ -1778,7 +1931,8 @@
   "shadow": {
    "image": "stand_wood_shadow.webp",
    "pad": 0.127
-  }
+  },
+  "category": "stand"
  },
  {
   "n": 71,
@@ -1800,7 +1954,8 @@
   "shadow": {
    "image": "rug_geo_shadow.webp",
    "pad": 0.1247
-  }
+  },
+  "category": "rug"
  },
  {
   "n": 72,
@@ -1811,7 +1966,8 @@
   "key": "green",
   "flat": true,
   "room_width": 105,
-  "image": "chart_poster.webp"
+  "image": "chart_poster.webp",
+  "category": "chart_poster"
  },
  {
   "n": 73,
@@ -1822,7 +1978,8 @@
   "key": "green",
   "flat": true,
   "room_width": 95,
-  "image": "hustle_poster.webp"
+  "image": "hustle_poster.webp",
+  "category": "hustle_poster"
  },
  {
   "n": 74,
@@ -1833,7 +1990,8 @@
   "key": "green",
   "flat": true,
   "room_width": 150,
-  "image": "neon_chart.webp"
+  "image": "neon_chart.webp",
+  "category": "neon_chart"
  },
  {
   "n": 75,
@@ -1844,7 +2002,8 @@
   "key": "green",
   "flat": true,
   "room_width": 130,
-  "image": "gold_bull.webp"
+  "image": "gold_bull.webp",
+  "category": "gold_bull"
  },
  {
   "n": 76,
@@ -1855,6 +2014,655 @@
   "key": "green",
   "flat": true,
   "room_width": 110,
-  "image": "gold_clock.webp"
+  "image": "gold_clock.webp",
+  "category": "gold_clock"
+ },
+ {
+  "n": 77,
+  "id": "cat_tabby",
+  "name": "Спящий кот",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 78,
+  "image": "cat_tabby.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4945,
+    0.5346
+   ],
+   "base": 0.989
+  },
+  "shadow": {
+   "image": "cat_tabby_shadow.webp",
+   "pad": 0.5712
+  }
+ },
+ {
+  "n": 78,
+  "id": "trash_bin",
+  "name": "Полная мусорка",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 74,
+  "image": "trash_bin.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4981,
+    0.8475
+   ],
+   "base": 0.7359
+  },
+  "shadow": {
+   "image": "trash_bin_shadow.webp",
+   "pad": 0.4583
+  }
+ },
+ {
+  "n": 79,
+  "id": "paper_balls",
+  "name": "Скомканная бумага",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 48,
+  "image": "paper_balls.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5355,
+    0.64
+   ],
+   "base": 0.8491
+  },
+  "shadow": {
+   "image": "paper_balls_shadow.webp",
+   "pad": 0.5074
+  }
+ },
+ {
+  "n": 80,
+  "id": "papers",
+  "name": "Листы бумаги",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 66,
+  "image": "papers.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4807,
+    0.5441
+   ],
+   "base": 0.891
+  },
+  "shadow": {
+   "image": "papers_shadow.webp",
+   "pad": 0.5252
+  }
+ },
+ {
+  "n": 81,
+  "id": "cans",
+  "name": "Энергетики",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 34,
+  "image": "cans.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5,
+    0.7669
+   ],
+   "base": 0.9809
+  },
+  "shadow": {
+   "image": "cans_shadow.webp",
+   "pad": 0.5718
+  }
+ },
+ {
+  "n": 82,
+  "id": "noodle_open",
+  "name": "Открытая лапша",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 36,
+  "image": "noodle_open.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.3653,
+    0.7971
+   ],
+   "base": 0.6314
+  },
+  "shadow": {
+   "image": "noodle_open_shadow.webp",
+   "pad": 0.4088
+  }
+ },
+ {
+  "n": 83,
+  "id": "pizza_box",
+  "name": "Коробка от пиццы",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 92,
+  "image": "pizza_box.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4152,
+    0.725
+   ],
+   "base": 0.8304
+  },
+  "shadow": {
+   "image": "pizza_box_shadow.webp",
+   "pad": 0.4987
+  }
+ },
+ {
+  "n": 84,
+  "id": "sneakers",
+  "name": "Кроссовки",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 56,
+  "image": "sneakers.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5402,
+    0.6068
+   ],
+   "base": 0.9142
+  },
+  "shadow": {
+   "image": "sneakers_shadow.webp",
+   "pad": 0.5369
+  }
+ },
+ {
+  "n": 85,
+  "id": "power_strip",
+  "name": "Удлинитель",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 66,
+  "image": "power_strip.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.3798,
+    0.6681
+   ],
+   "base": 0.7596
+  },
+  "shadow": {
+   "image": "power_strip_shadow.webp",
+   "pad": 0.4676
+  }
+ },
+ {
+  "n": 86,
+  "id": "rig_blue",
+  "name": "Ферма на синем ящике",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 104,
+  "image": "rig_blue.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4985,
+    0.7427
+   ],
+   "base": 0.9883
+  },
+  "shadow": {
+   "image": "rig_blue_shadow.webp",
+   "pad": 0.5702
+  }
+ },
+ {
+  "n": 87,
+  "id": "rig_red",
+  "name": "Ферма на красном ящике",
+  "slot": "floor",
+  "rarity": "common",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 104,
+  "image": "rig_red.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4981,
+    0.7807
+   ],
+   "base": 0.9962
+  },
+  "shadow": {
+   "image": "rig_red_shadow.webp",
+   "pad": 0.575
+  }
+ },
+ {
+  "n": 88,
+  "id": "cat_neon",
+  "name": "Неоновый котик",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 78,
+  "image": "cat_neon.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4529,
+    0.5741
+   ],
+   "base": 0.8922
+  },
+  "shadow": {
+   "image": "cat_neon_shadow.webp",
+   "pad": 0.5266
+  }
+ },
+ {
+  "n": 89,
+  "id": "trash_neon",
+  "name": "Чёрная мусорка",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 70,
+  "image": "trash_neon.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5,
+    0.8233
+   ],
+   "base": 0.7748
+  },
+  "shadow": {
+   "image": "trash_neon_shadow.webp",
+   "pad": 0.4775
+  }
+ },
+ {
+  "n": 90,
+  "id": "cans_neon",
+  "name": "Неоновая банка",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 20,
+  "image": "cans_neon.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5034,
+    0.8621
+   ],
+   "base": 0.9863
+  },
+  "shadow": {
+   "image": "cans_neon_shadow.webp",
+   "pad": 0.5773
+  }
+ },
+ {
+  "n": 91,
+  "id": "headset",
+  "name": "Наушники",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 48,
+  "image": "headset.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5152,
+    0.7937
+   ],
+   "base": 0.8768
+  },
+  "shadow": {
+   "image": "headset_shadow.webp",
+   "pad": 0.5232
+  }
+ },
+ {
+  "n": 92,
+  "id": "gamepad",
+  "name": "Геймпад",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 44,
+  "image": "gamepad.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.2018,
+    0.8743
+   ],
+   "base": 0.299
+  },
+  "shadow": {
+   "image": "gamepad_shadow.webp",
+   "pad": 0.2601
+  }
+ },
+ {
+  "n": 93,
+  "id": "robot_vacuum",
+  "name": "Робот-пылесос",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 74,
+  "image": "robot_vacuum.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5029,
+    0.5559
+   ],
+   "base": 0.9715
+  },
+  "shadow": {
+   "image": "robot_vacuum_shadow.webp",
+   "pad": 0.5646
+  }
+ },
+ {
+  "n": 94,
+  "id": "hoodie",
+  "name": "Брошенное худи",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 82,
+  "image": "hoodie.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.568,
+    0.6799
+   ],
+   "base": 0.7
+  },
+  "shadow": {
+   "image": "hoodie_shadow.webp",
+   "pad": 0.4393
+  }
+ },
+ {
+  "n": 95,
+  "id": "strip_neon",
+  "name": "Чёрный удлинитель",
+  "slot": "floor",
+  "rarity": "rare",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 66,
+  "image": "strip_neon.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.3011,
+    0.7441
+   ],
+   "base": 0.6022
+  },
+  "shadow": {
+   "image": "strip_neon_shadow.webp",
+   "pad": 0.3964
+  }
+ },
+ {
+  "n": 96,
+  "id": "cat_gold",
+  "name": "Царский кот",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 96,
+  "image": "cat_gold.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4987,
+    0.5665
+   ],
+   "base": 0.982
+  },
+  "shadow": {
+   "image": "cat_gold_shadow.webp",
+   "pad": 0.5668
+  }
+ },
+ {
+  "n": 97,
+  "id": "cash",
+  "name": "Пачки денег",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 74,
+  "image": "cash.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4949,
+    0.6338
+   ],
+   "base": 0.9871
+  },
+  "shadow": {
+   "image": "cash_shadow.webp",
+   "pad": 0.5689
+  }
+ },
+ {
+  "n": 98,
+  "id": "coins",
+  "name": "Горка монет",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 60,
+  "image": "coins.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4723,
+    0.5289
+   ],
+   "base": 0.8971
+  },
+  "shadow": {
+   "image": "coins_shadow.webp",
+   "pad": 0.529
+  }
+ },
+ {
+  "n": 99,
+  "id": "champagne",
+  "name": "Шампанское",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 48,
+  "image": "champagne.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.509,
+    0.7744
+   ],
+   "base": 0.9394
+  },
+  "shadow": {
+   "image": "champagne_shadow.webp",
+   "pad": 0.5499
+  }
+ },
+ {
+  "n": 100,
+  "id": "briefcase",
+  "name": "Чемодан с деньгами",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 100,
+  "image": "briefcase.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4586,
+    0.7294
+   ],
+   "base": 0.9032
+  },
+  "shadow": {
+   "image": "briefcase_shadow.webp",
+   "pad": 0.5309
+  }
+ },
+ {
+  "n": 101,
+  "id": "trash_gold",
+  "name": "Золотая мусорка",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 66,
+  "image": "trash_gold.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.5017,
+    0.7515
+   ],
+   "base": 0.7864
+  },
+  "shadow": {
+   "image": "trash_gold_shadow.webp",
+   "pad": 0.4814
+  }
+ },
+ {
+  "n": 102,
+  "id": "slippers",
+  "name": "Бархатные тапочки",
+  "slot": "floor",
+  "rarity": "legendary",
+  "key": "green",
+  "flat": false,
+  "category": "prop",
+  "room_width": 54,
+  "image": "slippers.webp",
+  "ground": {
+   "shape": "round",
+   "foot": [
+    0.4562,
+    0.6209
+   ],
+   "base": 0.9024
+  },
+  "shadow": {
+   "image": "slippers_shadow.webp",
+   "pad": 0.532
+  }
+ },
+ {
+  "n": 103,
+  "id": "code_poster",
+  "name": "Постер Code 24/7",
+  "slot": "wall",
+  "rarity": "common",
+  "key": "green",
+  "flat": true,
+  "category": "code_poster",
+  "room_width": 78,
+  "image": "code_poster.webp"
+ },
+ {
+  "n": 104,
+  "id": "sticky_notes",
+  "name": "Стикеры",
+  "slot": "wall",
+  "rarity": "common",
+  "key": "green",
+  "flat": true,
+  "category": "sticky_notes",
+  "room_width": 62,
+  "image": "sticky_notes.webp"
  }
 ]
