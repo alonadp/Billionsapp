@@ -1,27 +1,15 @@
 [
  {
-  "file": "coder.jpg",
-  "caption": "Комната «Кодер»"
+  "file": "studio.jpg",
+  "caption": "Студия: большая комната с кухней и гостиной"
  },
  {
-  "file": "coder_close.jpg",
-  "caption": "«Кодер» крупно: провода и мелочи"
+  "file": "studio_neon.jpg",
+  "caption": "Та же студия в неоновом стиле"
  },
  {
-  "file": "neon.jpg",
-  "caption": "Комната «Неон»"
- },
- {
-  "file": "neon_close.jpg",
-  "caption": "«Неон» крупно: провода и мелочи"
- },
- {
-  "file": "gold.jpg",
-  "caption": "Комната «Золото»"
- },
- {
-  "file": "gold_close.jpg",
-  "caption": "«Золото» крупно: провода и мелочи"
+  "file": "studio_gold.jpg",
+  "caption": "Та же студия в золоте"
  },
  {
   "file": "garage.jpg",

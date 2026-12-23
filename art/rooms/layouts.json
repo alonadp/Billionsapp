@@ -36,7 +36,9 @@
    "shadow": {
     "image": "layers/bed_common_shadow.webp",
     "pad": 0.1891
-   }
+   },
+   "kind": "bed",
+   "stars": 15
   },
   {
    "id": "bed_rare",
@@ -74,7 +76,9 @@
    "shadow": {
     "image": "layers/bed_rare_shadow.webp",
     "pad": 0.1908
-   }
+   },
+   "kind": "bed",
+   "stars": 100
   },
   {
    "id": "bed_legendary",
@@ -112,7 +116,9 @@
    "shadow": {
     "image": "layers/bed_legendary_shadow.webp",
     "pad": 0.1913
-   }
+   },
+   "kind": "bed",
+   "stars": 350
   },
   {
    "id": "desk_common",
@@ -150,7 +156,9 @@
    "shadow": {
     "image": "layers/desk_common_shadow.webp",
     "pad": 0.1945
-   }
+   },
+   "kind": "desk",
+   "stars": 15
   },
   {
    "id": "desk_rare",
@@ -188,7 +196,9 @@
    "shadow": {
     "image": "layers/desk_rare_shadow.webp",
     "pad": 0.1977
-   }
+   },
+   "kind": "desk",
+   "stars": 120
   },
   {
    "id": "desk_legendary",
@@ -226,7 +236,9 @@
    "shadow": {
     "image": "layers/desk_legendary_shadow.webp",
     "pad": 0.198
-   }
+   },
+   "kind": "desk",
+   "stars": 400
   },
   {
    "id": "miner_rare",
@@ -323,7 +335,9 @@
    "shadow": {
     "image": "layers/chair_common_shadow.webp",
     "pad": 0.5486
-   }
+   },
+   "kind": "chair",
+   "stars": 8
   },
   {
    "id": "chair_rare",
@@ -344,7 +358,9 @@
    "shadow": {
     "image": "layers/chair_rare_shadow.webp",
     "pad": 0.558
-   }
+   },
+   "kind": "chair",
+   "stars": 60
   },
   {
    "id": "chair_legendary",
@@ -365,7 +381,9 @@
    "shadow": {
     "image": "layers/chair_legendary_shadow.webp",
     "pad": 0.5319
-   }
+   },
+   "kind": "chair",
+   "stars": 220
   },
   {
    "id": "shelf_common",
@@ -403,7 +421,9 @@
    "shadow": {
     "image": "layers/shelf_common_shadow.webp",
     "pad": 0.1994
-   }
+   },
+   "kind": "shelf",
+   "stars": 10
   },
   {
    "id": "shelf_rare",
@@ -441,7 +461,9 @@
    "shadow": {
     "image": "layers/shelf_rare_shadow.webp",
     "pad": 0.1994
-   }
+   },
+   "kind": "shelf",
+   "stars": 70
   },
   {
    "id": "shelf_legendary",
@@ -479,7 +501,9 @@
    "shadow": {
     "image": "layers/shelf_legendary_shadow.webp",
     "pad": 0.1988
-   }
+   },
+   "kind": "shelf",
+   "stars": 240
   },
   {
    "id": "stand_common",
@@ -517,7 +541,9 @@
    "shadow": {
     "image": "layers/stand_common_shadow.webp",
     "pad": 0.2012
-   }
+   },
+   "kind": "stand",
+   "stars": 5
   },
   {
    "id": "stand_rare",
@@ -555,7 +581,9 @@
    "shadow": {
     "image": "layers/stand_rare_shadow.webp",
     "pad": 0.2009
-   }
+   },
+   "kind": "stand",
+   "stars": 40
   },
   {
    "id": "stand_legendary",
@@ -593,7 +621,9 @@
    "shadow": {
     "image": "layers/stand_legendary_shadow.webp",
     "pad": 0.2024
-   }
+   },
+   "kind": "stand",
+   "stars": 150
   },
   {
    "id": "rug_rare",
@@ -613,7 +643,9 @@
    "shadow": {
     "image": "layers/rug_rare_shadow.webp",
     "pad": 0.1248
-   }
+   },
+   "kind": "rug",
+   "stars": 60
   },
   {
    "id": "rug_legendary",
@@ -633,7 +665,9 @@
    "shadow": {
     "image": "layers/rug_legendary_shadow.webp",
     "pad": 0.1252
-   }
+   },
+   "kind": "rug",
+   "stars": 200
   },
   {
    "id": "lamp_rare",
@@ -654,7 +688,9 @@
    "shadow": {
     "image": "layers/lamp_rare_shadow.webp",
     "pad": 0.5852
-   }
+   },
+   "kind": "lamp",
+   "stars": 40
   },
   {
    "id": "lamp_legendary",
@@ -675,7 +711,9 @@
    "shadow": {
     "image": "layers/lamp_legendary_shadow.webp",
     "pad": 0.4861
-   }
+   },
+   "kind": "lamp",
+   "stars": 140
   },
   {
    "id": "plant_common",
@@ -696,7 +734,9 @@
    "shadow": {
     "image": "layers/plant_common_shadow.webp",
     "pad": 0.3086
-   }
+   },
+   "kind": "plant",
+   "stars": 6
   },
   {
    "id": "plant_legendary",
@@ -717,7 +757,9 @@
    "shadow": {
     "image": "layers/plant_legendary_shadow.webp",
     "pad": 0.3515
-   }
+   },
+   "kind": "plant",
+   "stars": 120
   },
   {
    "id": "speaker_rare",
@@ -755,7 +797,9 @@
    "shadow": {
     "image": "layers/speaker_rare_shadow.webp",
     "pad": 0.2814
-   }
+   },
+   "kind": "speaker",
+   "stars": 60
   },
   {
    "id": "speaker_legendary",
@@ -793,7 +837,9 @@
    "shadow": {
     "image": "layers/speaker_legendary_shadow.webp",
     "pad": 0.2831
-   }
+   },
+   "kind": "speaker",
+   "stars": 200
   },
   {
    "id": "cat_tabby",
@@ -814,7 +860,9 @@
    "shadow": {
     "image": "layers/cat_tabby_shadow.webp",
     "pad": 0.5696
-   }
+   },
+   "kind": "cat",
+   "stars": 15
   },
   {
    "id": "trash_bin",
@@ -852,7 +900,9 @@
    "shadow": {
     "image": "layers/trash_bin_shadow.webp",
     "pad": 0.2246
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "paper_balls",
@@ -873,7 +923,9 @@
    "shadow": {
     "image": "layers/paper_balls_shadow.webp",
     "pad": 0.5072
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "papers",
@@ -894,7 +946,9 @@
    "shadow": {
     "image": "layers/papers_shadow.webp",
     "pad": 0.5258
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "cans",
@@ -915,7 +969,9 @@
    "shadow": {
     "image": "layers/cans_shadow.webp",
     "pad": 0.5681
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "noodle_open",
@@ -936,7 +992,9 @@
    "shadow": {
     "image": "layers/noodle_open_shadow.webp",
     "pad": 0.4946
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "pizza_box",
@@ -974,7 +1032,9 @@
    "shadow": {
     "image": "layers/pizza_box_shadow.webp",
     "pad": 0.1908
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "sneakers",
@@ -995,7 +1055,9 @@
    "shadow": {
     "image": "layers/sneakers_shadow.webp",
     "pad": 0.536
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "power_strip",
@@ -1130,7 +1192,9 @@
    "shadow": {
     "image": "layers/cat_neon_shadow.webp",
     "pad": 0.5218
-   }
+   },
+   "kind": "cat",
+   "stars": 60
   },
   {
    "id": "trash_neon",
@@ -1151,7 +1215,9 @@
    "shadow": {
     "image": "layers/trash_neon_shadow.webp",
     "pad": 0.4749
-   }
+   },
+   "kind": "small",
+   "stars": 15
   },
   {
    "id": "cans_neon",
@@ -1172,7 +1238,9 @@
    "shadow": {
     "image": "layers/cans_neon_shadow.webp",
     "pad": 0.5758
-   }
+   },
+   "kind": "small",
+   "stars": 15
   },
   {
    "id": "headset",
@@ -1193,7 +1261,9 @@
    "shadow": {
     "image": "layers/headset_shadow.webp",
     "pad": 0.5205
-   }
+   },
+   "kind": "small",
+   "stars": 15
   },
   {
    "id": "gamepad",
@@ -1214,7 +1284,9 @@
    "shadow": {
     "image": "layers/gamepad_shadow.webp",
     "pad": 0.2619
-   }
+   },
+   "kind": "small",
+   "stars": 15
   },
   {
    "id": "robot_vacuum",
@@ -1235,7 +1307,9 @@
    "shadow": {
     "image": "layers/robot_vacuum_shadow.webp",
     "pad": 0.5584
-   }
+   },
+   "kind": "fun",
+   "stars": 110
   },
   {
    "id": "hoodie",
@@ -1256,7 +1330,9 @@
    "shadow": {
     "image": "layers/hoodie_shadow.webp",
     "pad": 0.4334
-   }
+   },
+   "kind": "small",
+   "stars": 15
   },
   {
    "id": "strip_neon",
@@ -1315,7 +1391,9 @@
    "shadow": {
     "image": "layers/cat_gold_shadow.webp",
     "pad": 0.5632
-   }
+   },
+   "kind": "cat",
+   "stars": 250
   },
   {
    "id": "cash",
@@ -1336,7 +1414,9 @@
    "shadow": {
     "image": "layers/cash_shadow.webp",
     "pad": 0.5676
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "coins",
@@ -1357,7 +1437,9 @@
    "shadow": {
     "image": "layers/coins_shadow.webp",
     "pad": 0.5292
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "champagne",
@@ -1378,7 +1460,9 @@
    "shadow": {
     "image": "layers/champagne_shadow.webp",
     "pad": 0.5499
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "briefcase",
@@ -1416,7 +1500,9 @@
    "shadow": {
     "image": "layers/briefcase_shadow.webp",
     "pad": 0.1895
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "trash_gold",
@@ -1437,7 +1523,9 @@
    "shadow": {
     "image": "layers/trash_gold_shadow.webp",
     "pad": 0.4803
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "slippers",
@@ -1458,7 +1546,9 @@
    "shadow": {
     "image": "layers/slippers_shadow.webp",
     "pad": 0.5359
-   }
+   },
+   "kind": "small",
+   "stars": 40
   },
   {
    "id": "router",
@@ -1563,7 +1653,9 @@
    "shadow": {
     "image": "layers/books_shadow.webp",
     "pad": 0.5576
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "backpack",
@@ -1584,7 +1676,9 @@
    "shadow": {
     "image": "layers/backpack_shadow.webp",
     "pad": 0.5748
-   }
+   },
+   "kind": "small",
+   "stars": 3
   },
   {
    "id": "neon_cat",
@@ -1593,7 +1687,9 @@
    "rarity": "rare",
    "category": "neon_cat",
    "width": 131,
-   "image": "layers/neon_cat.webp"
+   "image": "layers/neon_cat.webp",
+   "kind": "poster",
+   "stars": 35
   },
   {
    "id": "hex_panels",
@@ -1602,7 +1698,9 @@
    "rarity": "rare",
    "category": "hex_panels",
    "width": 201,
-   "image": "layers/hex_panels.webp"
+   "image": "layers/hex_panels.webp",
+   "kind": "poster",
+   "stars": 35
   },
   {
    "id": "poster",
@@ -1611,7 +1709,9 @@
    "rarity": "common",
    "category": "poster",
    "width": 129,
-   "image": "layers/poster.webp"
+   "image": "layers/poster.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "chart_poster",
@@ -1620,7 +1720,9 @@
    "rarity": "common",
    "category": "chart_poster",
    "width": 110,
-   "image": "layers/chart_poster.webp"
+   "image": "layers/chart_poster.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "hustle_poster",
@@ -1629,7 +1731,9 @@
    "rarity": "common",
    "category": "hustle_poster",
    "width": 99,
-   "image": "layers/hustle_poster.webp"
+   "image": "layers/hustle_poster.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "code_poster",
@@ -1638,7 +1742,9 @@
    "rarity": "common",
    "category": "code_poster",
    "width": 84,
-   "image": "layers/code_poster.webp"
+   "image": "layers/code_poster.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "sticky_notes",
@@ -1647,7 +1753,9 @@
    "rarity": "common",
    "category": "sticky_notes",
    "width": 65,
-   "image": "layers/sticky_notes.webp"
+   "image": "layers/sticky_notes.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "wall_socket",
@@ -1665,7 +1773,9 @@
    "rarity": "rare",
    "category": "neon_chart",
    "width": 151,
-   "image": "layers/neon_chart.webp"
+   "image": "layers/neon_chart.webp",
+   "kind": "poster",
+   "stars": 35
   },
   {
    "id": "gold_bull",
@@ -1674,7 +1784,9 @@
    "rarity": "legendary",
    "category": "gold_bull",
    "width": 132,
-   "image": "layers/gold_bull.webp"
+   "image": "layers/gold_bull.webp",
+   "kind": "poster",
+   "stars": 120
   },
   {
    "id": "gold_clock",
@@ -1683,7 +1795,9 @@
    "rarity": "legendary",
    "category": "gold_clock",
    "width": 114,
-   "image": "layers/gold_clock.webp"
+   "image": "layers/gold_clock.webp",
+   "kind": "poster",
+   "stars": 120
   },
   {
    "id": "whiteboard",
@@ -1692,7 +1806,9 @@
    "rarity": "common",
    "category": "whiteboard",
    "width": 182,
-   "image": "layers/whiteboard.webp"
+   "image": "layers/whiteboard.webp",
+   "kind": "poster",
+   "stars": 5
   },
   {
    "id": "car_old",
@@ -1941,7 +2057,9 @@
    "shadow": {
     "image": "layers/desk_garage_shadow.webp",
     "pad": 0.221
-   }
+   },
+   "kind": "desk",
+   "stars": 15
   },
   {
    "id": "chair_garage",
@@ -2203,7 +2321,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 58,
-   "iso": true,
+   "iso": "left",
    "image": "layers/power_panel.webp"
   },
   {
@@ -2213,7 +2331,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 30,
-   "iso": true,
+   "iso": "left",
    "image": "layers/switch_box.webp"
   },
   {
@@ -2223,7 +2341,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 43,
-   "iso": true,
+   "iso": "left",
    "image": "layers/meter.webp"
   },
   {
@@ -2233,7 +2351,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 104,
-   "iso": true,
+   "iso": "left",
    "image": "layers/pegboard.webp"
   },
   {
@@ -2243,7 +2361,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 116,
-   "iso": true,
+   "iso": "left",
    "image": "layers/wall_shelf.webp"
   },
   {
@@ -2253,7 +2371,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 34,
-   "iso": true,
+   "iso": "right",
    "image": "layers/wall_clock.webp"
   },
   {
@@ -2263,7 +2381,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 21,
-   "iso": true,
+   "iso": "right",
    "image": "layers/extinguisher.webp"
   },
   {
@@ -2273,7 +2391,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 114,
-   "iso": true,
+   "iso": "right",
    "image": "layers/plan_board.webp"
   },
   {
@@ -2283,7 +2401,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 54,
-   "iso": true,
+   "iso": "right",
    "image": "layers/notes.webp"
   },
   {
@@ -2293,7 +2411,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 46,
-   "iso": true,
+   "iso": "right",
    "image": "layers/vent_fan.webp"
   },
   {
@@ -2303,7 +2421,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 76,
-   "iso": true,
+   "iso": "right",
    "image": "layers/tube_lamp.webp"
   },
   {
@@ -2313,7 +2431,7 @@
    "rarity": "common",
    "category": "wall",
    "width": 42,
-   "iso": true,
+   "iso": "left",
    "image": "layers/pendant.webp"
   },
   {
@@ -2461,7 +2579,7 @@
    "slot": "floor",
    "rarity": "common",
    "category": "box",
-   "width": 128,
+   "width": 165,
    "image": "layers/bay.webp",
    "ground": {
     "shape": "box",
@@ -2492,513 +2610,1510 @@
     "image": "layers/bay_shadow.webp",
     "pad": 0.2255
    }
+  },
+  {
+   "id": "sofa_common",
+   "name": "Старый диван",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 324,
+   "image": "layers/sofa_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4987,
+     0.6703
+    ],
+    "corners": [
+     [
+      0.665,
+      0.3436
+     ],
+     [
+      0.967,
+      0.5526
+     ],
+     [
+      0.3325,
+      0.9971
+     ],
+     [
+      0.0305,
+      0.788
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/sofa_common_shadow.webp",
+    "pad": 0.1891
+   },
+   "kind": "sofa",
+   "stars": 15
+  },
+  {
+   "id": "sofa_neon2",
+   "name": "Геймерский диван",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 324,
+   "image": "layers/sofa_neon2.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4987,
+     0.663
+    ],
+    "corners": [
+     [
+      0.6903,
+      0.329
+     ],
+     [
+      0.9948,
+      0.5333
+     ],
+     [
+      0.3071,
+      0.9971
+     ],
+     [
+      0.0026,
+      0.7928
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/sofa_neon2_shadow.webp",
+    "pad": 0.1903
+   },
+   "kind": "sofa",
+   "stars": 90
+  },
+  {
+   "id": "sofa_legendary",
+   "name": "Диван «Честер»",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 324,
+   "image": "layers/sofa_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5189,
+     0.6773
+    ],
+    "corners": [
+     [
+      0.6776,
+      0.3589
+     ],
+     [
+      0.9684,
+      0.5631
+     ],
+     [
+      0.3601,
+      0.9957
+     ],
+     [
+      0.0693,
+      0.7915
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/sofa_legendary_shadow.webp",
+    "pad": 0.1861
+   },
+   "kind": "sofa",
+   "stars": 350
+  },
+  {
+   "id": "tv_common",
+   "name": "Телевизор с приставкой",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 202,
+   "image": "layers/tv_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4992,
+     0.7397
+    ],
+    "corners": [
+     [
+      0.7079,
+      0.4809
+     ],
+     [
+      0.995,
+      0.6298
+     ],
+     [
+      0.2904,
+      0.9986
+     ],
+     [
+      0.0033,
+      0.8496
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/tv_common_shadow.webp",
+    "pad": 0.2096
+   },
+   "kind": "tv",
+   "stars": 15
+  },
+  {
+   "id": "tv_rare",
+   "name": "Неоновый телевизор",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 235,
+   "image": "layers/tv_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4984,
+     0.749
+    ],
+    "corners": [
+     [
+      0.8042,
+      0.502
+     ],
+     [
+      0.9903,
+      0.5955
+     ],
+     [
+      0.1926,
+      0.996
+     ],
+     [
+      0.0065,
+      0.9025
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/tv_rare_shadow.webp",
+    "pad": 0.2071
+   },
+   "kind": "tv",
+   "stars": 120
+  },
+  {
+   "id": "tv_legendary",
+   "name": "Телевизор в золоте",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 235,
+   "image": "layers/tv_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4992,
+     0.749
+    ],
+    "corners": [
+     [
+      0.8081,
+      0.5007
+     ],
+     [
+      0.9952,
+      0.5939
+     ],
+     [
+      0.1903,
+      0.9973
+     ],
+     [
+      0.0032,
+      0.9041
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/tv_legendary_shadow.webp",
+    "pad": 0.2065
+   },
+   "kind": "tv",
+   "stars": 400
+  },
+  {
+   "id": "kitchen_common",
+   "name": "Старая кухня",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 293,
+   "image": "layers/kitchen_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4921,
+     0.6809
+    ],
+    "corners": [
+     [
+      0.7484,
+      0.3633
+     ],
+     [
+      0.9829,
+      0.5147
+     ],
+     [
+      0.2358,
+      0.9986
+     ],
+     [
+      0.0013,
+      0.8471
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/kitchen_common_shadow.webp",
+    "pad": 0.191
+   },
+   "kind": "kitchen",
+   "stars": 20
+  },
+  {
+   "id": "kitchen_rare",
+   "name": "Неоновая кухня",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 293,
+   "image": "layers/kitchen_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4934,
+     0.7073
+    ],
+    "corners": [
+     [
+      0.7523,
+      0.4172
+     ],
+     [
+      0.9842,
+      0.5546
+     ],
+     [
+      0.2345,
+      0.9974
+     ],
+     [
+      0.0026,
+      0.8601
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/kitchen_rare_shadow.webp",
+    "pad": 0.191
+   },
+   "kind": "kitchen",
+   "stars": 140
+  },
+  {
+   "id": "kitchen_legendary",
+   "name": "Кухня из мрамора",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 293,
+   "image": "layers/kitchen_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.498,
+     0.6996
+    ],
+    "corners": [
+     [
+      0.752,
+      0.4031
+     ],
+     [
+      0.9868,
+      0.5458
+     ],
+     [
+      0.2441,
+      0.9961
+     ],
+     [
+      0.0092,
+      0.8534
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/kitchen_legendary_shadow.webp",
+    "pad": 0.1913
+   },
+   "kind": "kitchen",
+   "stars": 450
+  },
+  {
+   "id": "fridge_common",
+   "name": "Старый холодильник",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 144,
+   "image": "layers/fridge_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5064,
+     0.8554
+    ],
+    "corners": [
+     [
+      0.5459,
+      0.7145
+     ],
+     [
+      0.9847,
+      0.8467
+     ],
+     [
+      0.4668,
+      0.9963
+     ],
+     [
+      0.0281,
+      0.864
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/fridge_common_shadow.webp",
+    "pad": 0.2577
+   },
+   "kind": "fridge",
+   "stars": 12
+  },
+  {
+   "id": "fridge_rare",
+   "name": "Холодильник с энергетиками",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 144,
+   "image": "layers/fridge_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4932,
+     0.846
+    ],
+    "corners": [
+     [
+      0.5095,
+      0.6949
+     ],
+     [
+      0.9728,
+      0.839
+     ],
+     [
+      0.4768,
+      0.9972
+     ],
+     [
+      0.0136,
+      0.8531
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/fridge_rare_shadow.webp",
+    "pad": 0.267
+   },
+   "kind": "fridge",
+   "stars": 90
+  },
+  {
+   "id": "fridge_legendary",
+   "name": "Мраморный холодильник",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 144,
+   "image": "layers/fridge_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.496,
+     0.8503
+    ],
+    "corners": [
+     [
+      0.4947,
+      0.7033
+     ],
+     [
+      0.9868,
+      0.851
+     ],
+     [
+      0.4974,
+      0.9974
+     ],
+     [
+      0.0053,
+      0.8497
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/fridge_legendary_shadow.webp",
+    "pad": 0.2619
+   },
+   "kind": "fridge",
+   "stars": 300
+  },
+  {
+   "id": "dining_common",
+   "name": "Обеденный стол",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 223,
+   "image": "layers/dining_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4985,
+     0.7302
+    ],
+    "corners": [
+     [
+      0.4723,
+      0.465
+     ],
+     [
+      0.9178,
+      0.7465
+     ],
+     [
+      0.5247,
+      0.9953
+     ],
+     [
+      0.0792,
+      0.7138
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/dining_common_shadow.webp",
+    "pad": 0.2003
+   },
+   "kind": "dining",
+   "stars": 8
+  },
+  {
+   "id": "dining_rare",
+   "name": "Неоновый стол",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 223,
+   "image": "layers/dining_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5015,
+     0.7258
+    ],
+    "corners": [
+     [
+      0.4843,
+      0.4564
+     ],
+     [
+      0.9208,
+      0.7401
+     ],
+     [
+      0.5187,
+      0.9952
+     ],
+     [
+      0.0822,
+      0.7116
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/dining_rare_shadow.webp",
+    "pad": 0.2003
+   },
+   "kind": "dining",
+   "stars": 45
+  },
+  {
+   "id": "dining_legendary",
+   "name": "Мраморный стол",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 223,
+   "image": "layers/dining_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5,
+     0.7293
+    ],
+    "corners": [
+     [
+      0.4783,
+      0.4618
+     ],
+     [
+      0.9133,
+      0.7452
+     ],
+     [
+      0.5217,
+      0.9968
+     ],
+     [
+      0.0867,
+      0.7134
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/dining_legendary_shadow.webp",
+    "pad": 0.2003
+   },
+   "kind": "dining",
+   "stars": 180
+  },
+  {
+   "id": "coffee_common",
+   "name": "Столик с пиццей",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 170,
+   "image": "layers/coffee_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4971,
+     0.6597
+    ],
+    "corners": [
+     [
+      0.6196,
+      0.3217
+     ],
+     [
+      0.9941,
+      0.5777
+     ],
+     [
+      0.3745,
+      0.9978
+     ],
+     [
+      0.0,
+      0.7418
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/coffee_common_shadow.webp",
+    "pad": 0.2255
+   },
+   "kind": "coffee",
+   "stars": 8
+  },
+  {
+   "id": "coffee_rare",
+   "name": "Стеклянный столик",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 170,
+   "image": "layers/coffee_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.499,
+     0.6619
+    ],
+    "corners": [
+     [
+      0.6275,
+      0.3282
+     ],
+     [
+      0.9902,
+      0.5755
+     ],
+     [
+      0.3706,
+      0.9956
+     ],
+     [
+      0.0078,
+      0.7484
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/coffee_rare_shadow.webp",
+    "pad": 0.2255
+   },
+   "kind": "coffee",
+   "stars": 40
+  },
+  {
+   "id": "coffee_legendary",
+   "name": "Столик с шахматами",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 170,
+   "image": "layers/coffee_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5,
+     0.6586
+    ],
+    "corners": [
+     [
+      0.6255,
+      0.3217
+     ],
+     [
+      0.9961,
+      0.5711
+     ],
+     [
+      0.3745,
+      0.9956
+     ],
+     [
+      0.0039,
+      0.7462
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/coffee_legendary_shadow.webp",
+    "pad": 0.2255
+   },
+   "kind": "coffee",
+   "stars": 160
+  },
+  {
+   "id": "cabinets_common",
+   "name": "Кухонные шкафчики",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 261,
+   "iso": "left",
+   "image": "layers/cabinets_common.webp",
+   "kind": "cabinets",
+   "stars": 10
+  },
+  {
+   "id": "cabinets_rare",
+   "name": "Неоновые шкафчики",
+   "slot": "wall",
+   "rarity": "rare",
+   "category": "wall",
+   "width": 261,
+   "iso": "left",
+   "image": "layers/cabinets_rare.webp",
+   "kind": "cabinets",
+   "stars": 60
+  },
+  {
+   "id": "cabinets_legendary",
+   "name": "Мраморные шкафчики",
+   "slot": "wall",
+   "rarity": "legendary",
+   "category": "wall",
+   "width": 261,
+   "iso": "left",
+   "image": "layers/cabinets_legendary.webp",
+   "kind": "cabinets",
+   "stars": 200
+  },
+  {
+   "id": "armchair_common",
+   "name": "Жёлтое кресло",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 196,
+   "image": "layers/armchair_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5026,
+     0.7236
+    ],
+    "corners": [
+     [
+      0.517,
+      0.4504
+     ],
+     [
+      0.9881,
+      0.715
+     ],
+     [
+      0.4881,
+      0.9969
+     ],
+     [
+      0.017,
+      0.7323
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/armchair_common_shadow.webp",
+    "pad": 0.2126
+   },
+   "kind": "armchair",
+   "stars": 10
+  },
+  {
+   "id": "armchair_rare",
+   "name": "Неоновое кресло",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 196,
+   "image": "layers/armchair_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.494,
+     0.7399
+    ],
+    "corners": [
+     [
+      0.5017,
+      0.4813
+     ],
+     [
+      0.9779,
+      0.7391
+     ],
+     [
+      0.4864,
+      0.9985
+     ],
+     [
+      0.0102,
+      0.7406
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/armchair_rare_shadow.webp",
+    "pad": 0.2126
+   },
+   "kind": "armchair",
+   "stars": 60
+  },
+  {
+   "id": "armchair_legendary",
+   "name": "Кресло «Честер»",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 196,
+   "image": "layers/armchair_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4974,
+     0.7455
+    ],
+    "corners": [
+     [
+      0.5068,
+      0.4955
+     ],
+     [
+      0.9592,
+      0.7402
+     ],
+     [
+      0.4881,
+      0.9955
+     ],
+     [
+      0.0357,
+      0.7508
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/armchair_legendary_shadow.webp",
+    "pad": 0.2126
+   },
+   "kind": "armchair",
+   "stars": 220
+  },
+  {
+   "id": "arcade_rare",
+   "name": "Игровой автомат",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 161,
+   "image": "layers/arcade_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4975,
+     0.8391
+    ],
+    "corners": [
+     [
+      0.461,
+      0.6822
+     ],
+     [
+      0.9899,
+      0.8511
+     ],
+     [
+      0.534,
+      0.996
+     ],
+     [
+      0.005,
+      0.8271
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/arcade_rare_shadow.webp",
+    "pad": 0.2569
+   },
+   "kind": "fun",
+   "stars": 110
+  },
+  {
+   "id": "aquarium_rare",
+   "name": "Аквариум",
+   "slot": "floor",
+   "rarity": "rare",
+   "category": "box",
+   "width": 175,
+   "image": "layers/aquarium_rare.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.499,
+     0.7747
+    ],
+    "corners": [
+     [
+      0.72,
+      0.5523
+     ],
+     [
+      0.9886,
+      0.6737
+     ],
+     [
+      0.2781,
+      0.9972
+     ],
+     [
+      0.0095,
+      0.8757
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/aquarium_rare_shadow.webp",
+    "pad": 0.2229
+   },
+   "kind": "fun",
+   "stars": 110
+  },
+  {
+   "id": "wardrobe_common",
+   "name": "Старый шкаф",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 202,
+   "image": "layers/wardrobe_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4977,
+     0.8265
+    ],
+    "corners": [
+     [
+      0.6554,
+      0.6543
+     ],
+     [
+      0.9775,
+      0.7699
+     ],
+     [
+      0.3401,
+      0.9987
+     ],
+     [
+      0.018,
+      0.883
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/wardrobe_common_shadow.webp",
+    "pad": 0.241
+   },
+   "kind": "wardrobe",
+   "stars": 12
+  },
+  {
+   "id": "wardrobe_legendary",
+   "name": "Чёрный шкаф",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "box",
+   "width": 202,
+   "image": "layers/wardrobe_legendary.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5011,
+     0.8162
+    ],
+    "corners": [
+     [
+      0.672,
+      0.6351
+     ],
+     [
+      0.9908,
+      0.7521
+     ],
+     [
+      0.3303,
+      0.9972
+     ],
+     [
+      0.0115,
+      0.8802
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/wardrobe_legendary_shadow.webp",
+    "pad": 0.2431
+   },
+   "kind": "wardrobe",
+   "stars": 260
+  },
+  {
+   "id": "washer_common",
+   "name": "Стиральная машина",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 129,
+   "image": "layers/washer_common.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4987,
+     0.7704
+    ],
+    "corners": [
+     [
+      0.5116,
+      0.5447
+     ],
+     [
+      0.9922,
+      0.7626
+     ],
+     [
+      0.4858,
+      0.9961
+     ],
+     [
+      0.0052,
+      0.7782
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/washer_common_shadow.webp",
+    "pad": 0.2584
+   },
+   "kind": "fun",
+   "stars": 10
+  },
+  {
+   "id": "rug_common",
+   "name": "Плетёный ковёр",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "rug",
+   "width": 380,
+   "image": "layers/rug_common.webp",
+   "ground": {
+    "shape": "flat",
+    "foot": [
+     0.5,
+     0.5
+    ]
+   },
+   "shadow": {
+    "image": "layers/rug_common_shadow.webp",
+    "pad": 0.1237
+   },
+   "kind": "rug",
+   "stars": 10
+  },
+  {
+   "id": "window_city",
+   "name": "Окно: неоновый город",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 164,
+   "iso": "right",
+   "image": "layers/window_city.webp",
+   "kind": "window",
+   "stars": 10
+  },
+  {
+   "id": "window_sunset",
+   "name": "Окно: закат",
+   "slot": "wall",
+   "rarity": "rare",
+   "category": "wall",
+   "width": 164,
+   "iso": "right",
+   "image": "layers/window_sunset.webp",
+   "kind": "window",
+   "stars": 60
+  },
+  {
+   "id": "window_sea",
+   "name": "Окно: море",
+   "slot": "wall",
+   "rarity": "legendary",
+   "category": "wall",
+   "width": 164,
+   "iso": "right",
+   "image": "layers/window_sea.webp",
+   "kind": "window",
+   "stars": 150
+  },
+  {
+   "id": "radiator",
+   "name": "Батарея",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 132,
+   "iso": "right",
+   "image": "layers/radiator.webp",
+   "kind": "fun",
+   "stars": 10
   }
  ],
  "rooms": {
-  "coder": {
-   "title": "Кодер",
-   "empty": "coder_empty.webp",
+  "studio": {
+   "title": "Студия",
+   "scale": 0.6667,
+   "outline": [
+    [
+     540,
+     928
+    ],
+    [
+     974,
+     1192
+    ],
+    [
+     540,
+     1456
+    ],
+    [
+     106,
+     1192
+    ]
+   ],
+   "shell": {
+    "wall": "warm",
+    "floor": "warm"
+   },
+   "wallh": 2.2,
    "light": [
-    0.97,
-    0.93,
-    0.9
+    1,
+    1,
+    1
    ],
    "glow": 0,
    "wall": [
     {
-     "id": "hustle_poster",
+     "id": "window_sunset",
+     "key": "window1",
      "side": "left",
-     "along": 0.52,
-     "height": 2.45,
-     "scale": 0.9
+     "along": 1.3,
+     "height": 1.367,
+     "scale": 1.1
+    },
+    {
+     "id": "cabinets_common",
+     "key": "cabinets",
+     "side": "left",
+     "along": 3.333,
+     "height": 1.4,
+     "scale": 1
     },
     {
      "id": "chart_poster",
      "side": "left",
-     "along": 1.62,
-     "height": 2.35,
+     "along": 2.2,
+     "height": 1.613,
+     "scale": 0.85
+    },
+    {
+     "id": "hustle_poster",
+     "side": "left",
+     "along": 0.48,
+     "height": 1.533,
      "scale": 1
     },
     {
      "id": "poster",
-     "side": "left",
-     "along": 2.85,
-     "height": 2.35,
-     "scale": 1
+     "side": "right",
+     "along": 0.967,
+     "height": 1.5,
+     "scale": 1.05
     },
     {
-     "id": "sticky_notes",
-     "side": "left",
-     "along": 1.72,
-     "height": 1.68,
-     "scale": 0.8
+     "id": "window_city",
+     "key": "window2",
+     "side": "right",
+     "along": 2.4,
+     "height": 1.367,
+     "scale": 1.1
+    },
+    {
+     "id": "neon_cat",
+     "side": "right",
+     "along": 3.6,
+     "height": 1.433,
+     "scale": 0.9
     },
     {
      "id": "code_poster",
      "side": "right",
-     "along": 0.34,
-     "height": 2.55,
-     "scale": 0.72
-    },
-    {
-     "id": "whiteboard",
-     "side": "right",
-     "along": 3.12,
-     "height": 1.95,
-     "scale": 0.9
+     "along": 1.667,
+     "height": 1.567,
+     "scale": 0.85
     },
     {
      "id": "wall_socket",
      "side": "right",
-     "along": 2.42,
-     "height": 0.66,
+     "along": 2.987,
+     "height": 0.28,
      "scale": 0.8
     }
    ],
    "floor": [
     {
-     "id": "desk_common",
-     "key": "desk_common",
-     "u": 0.475,
-     "v": 1.312,
+     "id": "rug_common",
+     "key": "rug",
+     "u": 1.433,
+     "v": 1.433,
      "flip": false
     },
     {
+     "id": "sofa_common",
+     "key": "sofa",
+     "u": 0.367,
+     "v": 1.4,
+     "flip": false
+    },
+    {
+     "id": "coffee_common",
+     "key": "coffee",
+     "u": 1.3,
+     "v": 1.4,
+     "flip": false
+    },
+    {
+     "id": "tv_common",
+     "key": "tv",
+     "u": 1.304,
+     "v": 0.209,
+     "flip": true
+    },
+    {
+     "id": "plant_common",
+     "key": "plant",
+     "u": 0.233,
+     "v": 0.233,
+     "flip": false
+    },
+    {
+     "id": "speaker_rare",
+     "key": "speaker",
+     "u": 0.653,
+     "v": 0.2,
+     "flip": false
+    },
+    {
+     "id": "desk_common",
+     "key": "desk",
+     "u": 2.4,
+     "v": 0.32,
+     "flip": true
+    },
+    {
      "id": "chair_common",
-     "key": "chair_common",
-     "u": 1.45,
-     "v": 1.35,
+     "key": "chair",
+     "u": 2.4,
+     "v": 0.933,
+     "flip": true
+    },
+    {
+     "id": "stand_common",
+     "key": "stand",
+     "u": 3.068,
+     "v": 0.216,
      "flip": false
     },
     {
      "id": "bed_common",
-     "key": "bed_common",
-     "u": 3.129,
-     "v": 1.005,
+     "key": "bed",
+     "u": 3.6,
+     "v": 0.767,
      "flip": true
     },
     {
-     "id": "shelf_common",
-     "key": "shelf_common",
-     "u": 0.3,
-     "v": 2.988,
-     "flip": true
-    },
-    {
-     "id": "stand_common",
-     "key": "stand_common",
-     "u": 3.423,
-     "v": 2.563,
+     "id": "fridge_common",
+     "key": "fridge",
+     "u": 0.253,
+     "v": 2.413,
      "flip": false
     },
     {
-     "id": "backpack",
-     "key": "backpack",
-     "u": 2.25,
-     "v": 0.4,
+     "id": "kitchen_common",
+     "key": "kitchen",
+     "u": 0.243,
+     "v": 3.34,
      "flip": false
     },
     {
-     "id": "plant_common",
-     "key": "plant_common",
-     "u": 0.35,
-     "v": 0.25,
-     "flip": false
-    },
-    {
-     "id": "rig_blue",
-     "key": "rig_blue",
-     "u": 2.38,
-     "v": 3.33,
-     "flip": false
-    },
-    {
-     "id": "rig_red",
-     "key": "rig_red",
-     "u": 3.1,
-     "v": 3.32,
-     "flip": false
-    },
-    {
-     "id": "stand_common",
-     "key": "stand_common#2",
-     "u": 1.307,
-     "v": 3.38,
+     "id": "dining_common",
+     "key": "dining",
+     "u": 1.367,
+     "v": 2.967,
      "flip": false
     },
     {
      "id": "trash_bin",
      "key": "trash_bin",
-     "u": 1.0,
-     "v": 2.72,
+     "u": 0.7,
+     "v": 2.5,
      "flip": false
     },
     {
-     "id": "paper_balls",
-     "key": "paper_balls",
-     "u": 0.85,
-     "v": 2.2,
+     "id": "bay_room",
+     "key": "slot1",
+     "u": 3.533,
+     "v": 2.067,
      "flip": false
     },
     {
-     "id": "papers",
-     "key": "papers",
-     "u": 1.95,
-     "v": 0.95,
+     "id": "bay_room",
+     "key": "slot2",
+     "u": 3.533,
+     "v": 2.813,
      "flip": false
     },
     {
-     "id": "sneakers",
-     "key": "sneakers",
-     "u": 1.95,
-     "v": 1.6,
+     "id": "bay_room",
+     "key": "slot3",
+     "u": 3.533,
+     "v": 3.56,
+     "flip": false
+    },
+    {
+     "id": "power_strip",
+     "key": "strip",
+     "u": 2.9,
+     "v": 1.167,
      "flip": false
     },
     {
      "id": "pizza_box",
      "key": "pizza_box",
-     "u": 1.85,
-     "v": 2.1,
+     "u": 1.8,
+     "v": 2.333,
      "flip": false
     },
     {
-     "id": "power_strip",
-     "key": "power_strip",
-     "u": 1.4,
-     "v": 2.3,
+     "id": "paper_balls",
+     "key": "paper_balls",
+     "u": 1.9,
+     "v": 0.9,
      "flip": false
     },
     {
-     "id": "power_strip",
-     "key": "power_strip#2",
-     "u": 3.61,
-     "v": 3.089,
+     "id": "papers",
+     "key": "papers",
+     "u": 2.8,
+     "v": 1.833,
+     "flip": false
+    },
+    {
+     "id": "sneakers",
+     "key": "sneakers",
+     "u": 3.033,
+     "v": 1.567,
+     "flip": false
+    },
+    {
+     "id": "backpack",
+     "key": "backpack",
+     "u": 2.3,
+     "v": 3.6,
      "flip": false
     },
     {
      "id": "cans",
      "key": "cans",
-     "u": 2.4,
-     "v": 2.05,
+     "u": 2.067,
+     "v": 2.667,
      "flip": false
     },
     {
-     "id": "bay_room",
-     "key": "bay_room",
-     "u": 2.85,
-     "v": 2.42,
+     "id": "hoodie",
+     "key": "hoodie",
+     "u": 2.6,
+     "v": 2.9,
      "flip": false
     }
    ],
    "top": [
     {
-     "on": "desk_common",
+     "on": "desk",
      "id": "mug",
-     "du": -0.12,
-     "dv": 0.55,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "desk_common",
-     "id": "noodle_open",
-     "du": 0.0,
-     "dv": 0.72,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "desk_common",
-     "id": "cans",
-     "du": 0.27,
-     "dv": 0.62,
-     "z": 0.77,
-     "scale": 0.85
-    },
-    {
-     "on": "shelf_common",
-     "id": "kettle",
-     "du": -0.06,
-     "dv": -0.5,
-     "z": 0,
-     "scale": 1
-    },
-    {
-     "on": "shelf_common",
-     "id": "noodles",
-     "du": -0.06,
-     "dv": -0.12,
-     "z": 0,
-     "scale": 1
-    },
-    {
-     "on": "shelf_common",
-     "id": "noodle_open",
-     "du": 0.08,
+     "du": 0.55,
      "dv": 0.12,
-     "z": 0,
-     "scale": 0.9
+     "z": 0.77,
+     "scale": 1
     },
     {
-     "on": "shelf_common",
-     "id": "books",
-     "du": -0.08,
-     "dv": 0.42,
-     "z": 0,
-     "scale": 0.8
-    },
-    {
-     "on": "stand_common",
-     "id": "router",
+     "on": "stand",
+     "id": "lamp_rare",
      "du": 0,
      "dv": 0,
      "z": 0,
-     "scale": 1.1
+     "scale": 0.55
     },
     {
-     "on": "stand_common#2",
+     "on": "sofa",
      "id": "cat_tabby",
-     "du": 0,
-     "dv": 0,
-     "z": 0,
-     "scale": 1.02
+     "du": 0.12,
+     "dv": 0.55,
+     "z": 0.42,
+     "scale": 1
     }
    ],
+   "rig": [
+    "rig_blue",
+    "rig_red"
+   ],
+   "rig_scale": 1,
+   "starter": "slot1",
    "cables": [
     {
      "from": "wall_socket",
-     "to": "power_strip#2",
+     "to": "strip",
      "color": [
       38,
       38,
       44
      ],
-     "width": 2.5,
+     "width": 2,
      "glow": 0,
      "line": [
       [
-       2.33,
-       0.01,
-       0.62
+       2.987,
+       0.013,
+       0.28
       ],
       [
-       2.35,
-       0.05,
-       0.5
+       2.973,
+       0.04,
+       0.133
       ],
       [
-       2.36,
-       0.1,
-       0.12
+       2.947,
+       0.093,
+       0.013
       ],
       [
-       2.42,
-       0.2,
+       2.867,
+       0.4,
        0.0
       ],
       [
-       2.7,
-       0.6,
+       2.853,
+       0.8,
        0.0
       ],
       [
-       3.2,
-       1.3,
-       0.0
-      ],
-      [
-       3.6,
-       1.9,
-       0.0
-      ],
-      [
-       3.74,
-       2.3,
-       0.0
-      ],
-      [
-       3.77,
-       2.6,
-       0.0
-      ],
-      [
-       3.76,
-       2.8,
-       0.0
-      ],
-      [
-       3.677,
-       2.857,
-       0.02
+       2.867,
+       1.054,
+       0.04
       ]
      ],
      "behind": [],
      "plugs": [
       true,
-      false
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "power_strip#2",
-     "to": "power_strip",
-     "color": [
-      92,
-      92,
-      100
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       3.616,
-       3.164,
-       0.07
-      ],
-      [
-       3.62,
-       3.2,
-       0.09
-      ],
-      [
-       3.52,
-       3.05,
-       0.01
-      ],
-      [
-       3.36,
-       2.9,
-       0.0
-      ],
-      [
-       2.95,
-       2.86,
-       0.0
-      ],
-      [
-       2.5,
-       2.78,
-       0.0
-      ],
-      [
-       2.1,
-       2.84,
-       0.0
-      ],
-      [
-       1.75,
-       2.82,
-       0.0
-      ],
-      [
-       1.5,
-       2.74,
-       0.0
-      ],
-      [
-       1.357,
-       2.549,
-       0.02
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      "S",
-      false
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "desk_common",
-     "to": "power_strip",
-     "color": [
-      92,
-      92,
-      100
-     ],
-     "width": 2.6,
-     "glow": 0,
-     "line": [
-      [
-       0.073,
-       1.532,
-       0.785
-      ],
-      [
-       0.3,
-       1.6,
-       0.785
-      ],
-      [
-       0.45,
-       1.69,
-       0.785
-      ],
-      [
-       0.62,
-       1.66,
-       0.785
-      ],
-      [
-       0.8,
-       1.7,
-       0.785
-      ],
-      [
-       0.895,
-       1.72,
-       0.76
-      ],
-      [
-       0.915,
-       1.73,
-       0.6
-      ],
-      [
-       0.925,
-       1.72,
-       0.3
-      ],
-      [
-       0.95,
-       1.73,
-       0.06
-      ],
-      [
-       1.03,
-       1.78,
-       0.0
-      ],
-      [
-       1.2,
-       1.8,
-       0.0
-      ],
-      [
-       1.36,
-       1.88,
-       0.01
-      ],
-      [
-       1.42,
-       1.98,
-       0.07
-      ],
-      [
-       1.415,
-       2.127,
-       0.07
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      false,
       "S"
      ],
      "jacks": [
@@ -3007,330 +4122,47 @@
      ]
     },
     {
-     "from": "desk_common",
-     "to": "power_strip",
+     "from": "desk",
+     "to": "strip",
      "color": [
       176,
       134,
       58
      ],
-     "width": 2.5,
+     "width": 2,
      "glow": 0,
      "line": [
       [
-       0.06,
-       0.8,
-       0.5
-      ],
-      [
-       0.07,
-       0.9,
-       0.05
-      ],
-      [
-       0.2,
-       1.2,
-       0.0
-      ],
-      [
-       0.45,
-       1.5,
-       0.0
-      ],
-      [
-       0.62,
-       1.85,
-       0.0
-      ],
-      [
-       0.85,
-       2.0,
-       0.0
-      ],
-      [
-       1.02,
-       2.2,
-       0.0
-      ],
-      [
-       1.2,
-       2.27,
-       0.02
-      ],
-      [
-       1.3,
-       2.28,
-       0.08
-      ],
-      [
-       1.41,
-       2.293,
-       0.07
-      ]
-     ],
-     "behind": [
-      "desk_common"
-     ],
-     "plugs": [
-      false,
-      "S"
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "power_strip",
-     "to": "rig_blue",
-     "color": [
-      112,
-      102,
-      150
-     ],
-     "width": 2.6,
-     "glow": 0,
-     "line": [
-      [
-       1.407,
-       2.375,
-       0.07
-      ],
-      [
-       1.52,
-       2.5,
-       0.08
-      ],
-      [
-       1.6,
-       2.62,
-       0.01
-      ],
-      [
-       1.62,
-       2.8,
-       0.0
-      ],
-      [
-       1.56,
-       3.0,
-       0.0
-      ],
-      [
-       1.62,
-       3.24,
-       0.0
-      ],
-      [
-       1.84,
-       3.42,
-       0.0
-      ],
-      [
-       2.0,
-       3.6,
-       0.0
-      ],
-      [
-       2.14,
-       3.72,
-       0.08
-      ],
-      [
-       2.172,
-       3.61,
-       0.269
-      ],
-      [
-       2.281,
-       3.61,
-       0.424
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      "S",
-      true
-     ],
-     "jacks": [
-      false,
-      "L"
-     ]
-    },
-    {
-     "from": "rig_blue",
-     "to": "rig_red",
-     "color": [
-      70,
-      225,
-      185
-     ],
-     "width": 2.6,
-     "glow": 0.7,
-     "line": [
-      [
-       2.555,
-       3.61,
-       0.504
-      ],
-      [
-       2.522,
-       3.61,
-       0.349
-      ],
-      [
-       2.3,
-       3.69,
-       0.06
-      ],
-      [
-       2.34,
-       3.76,
-       0.0
-      ],
-      [
-       2.5,
-       3.82,
-       0.0
-      ],
-      [
-       2.7,
-       3.79,
-       0.0
-      ],
-      [
-       2.83,
-       3.73,
-       0.06
-      ],
-      [
-       2.903,
-       3.6,
-       0.275
-      ],
-      [
-       3.001,
-       3.6,
-       0.424
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      "L",
-      "L"
-     ]
-    },
-    {
-     "from": "power_strip#2",
-     "to": "rig_red",
-     "color": [
-      38,
-      38,
-      44
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       3.619,
-       3.081,
-       0.07
-      ],
-      [
-       3.68,
-       3.12,
-       0.12
-      ],
-      [
-       3.56,
-       3.16,
+       2.733,
+       0.333,
        0.2
       ],
       [
-       3.355,
-       3.068,
-       0.314
-      ],
-      [
-       3.355,
-       3.177,
-       0.469
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      "S",
-      true
-     ],
-     "jacks": [
-      false,
-      "R"
-     ]
-    },
-    {
-     "from": "router",
-     "to": "power_strip#2",
-     "color": [
-      38,
-      38,
-      44
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       3.553,
-       2.463,
-       0.545
-      ],
-      [
-       3.623,
-       2.393,
-       0.535
-      ],
-      [
-       3.683,
-       2.293,
-       0.465
-      ],
-      [
-       3.76,
-       2.2,
-       0.1
-      ],
-      [
-       3.8,
-       2.3,
-       0.0
-      ],
-      [
-       3.825,
-       2.52,
-       0.0
-      ],
-      [
-       3.82,
        2.76,
+       0.413,
+       0.033
+      ],
+      [
+       2.773,
+       0.667,
        0.0
       ],
       [
-       3.8,
-       2.9,
-       0.05
+       2.733,
+       1.0,
+       0.0
       ],
       [
-       3.625,
-       2.916,
-       0.07
+       2.807,
+       1.154,
+       0.047
       ]
      ],
-     "behind": [],
+     "behind": [
+      "desk"
+     ],
      "plugs": [
-      true,
+      false,
       "S"
      ],
      "jacks": [
@@ -3339,35 +4171,114 @@
      ]
     },
     {
-     "from": "bay_room",
-     "to": "rig_red",
+     "from": "strip",
+     "to": "slot1",
      "color": [
       92,
       92,
       100
      ],
-     "width": 2.5,
+     "width": 2,
      "glow": 0,
      "line": [
       [
-       2.85,
-       2.69,
+       2.933,
+       1.267,
+       0.047
+      ],
+      [
+       2.953,
+       1.434,
+       0.007
+      ],
+      [
+       2.933,
+       1.8,
+       0.0
+      ],
+      [
+       3.1,
+       2.034,
+       0.0
+      ],
+      [
+       3.266,
+       2.067,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      "S",
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "slot1",
+     "to": "slot2",
+     "color": [
+      92,
+      92,
+      100
+     ],
+     "width": 2,
+     "glow": 0,
+     "line": [
+      [
+       3.5,
+       2.334,
        0.03
       ],
       [
-       2.87,
-       2.81,
-       0
+       3.453,
+       2.4,
+       0.007
       ],
       [
-       2.98,
-       2.9,
-       0
+       3.5,
+       2.546,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "slot2",
+     "to": "slot3",
+     "color": [
+      92,
+      92,
+      100
+     ],
+     "width": 2,
+     "glow": 0,
+     "line": [
+      [
+       3.5,
+       3.08,
+       0.03
       ],
       [
-       3.05,
-       3.02,
-       0.06
+       3.453,
+       3.146,
+       0.007
+      ],
+      [
+       3.5,
+       3.293,
+       0.03
       ]
      ],
      "behind": [],
@@ -3384,8 +4295,22 @@
    "lights": [
     {
      "at": [
-      1.35,
-      0.75,
+      3.067,
+      0.213,
+      0.533
+     ],
+     "color": [
+      190,
+      110,
+      255
+     ],
+     "radius": 70,
+     "power": 0.25
+    },
+    {
+     "at": [
+      2.4,
+      0.6,
       0
      ],
      "color": [
@@ -3393,1300 +4318,11 @@
       90,
       255
      ],
-     "radius": 110,
-     "power": 0.22
-    }
-   ],
-   "lift": {
-    "code_poster": [
-     1.35,
-     1.3,
-     1.2
-    ]
-   },
-   "rig": [
-    "rig_blue"
-   ],
-   "rig_scale": 0.8
-  },
-  "neon": {
-   "title": "Неон",
-   "empty": "neon_empty.webp",
-   "light": [
-    0.86,
-    0.78,
-    1.04
-   ],
-   "glow": 0.75,
-   "wall": [
-    {
-     "id": "neon_chart",
-     "side": "left",
-     "along": 1.35,
-     "height": 2.15,
-     "scale": 0.95
-    },
-    {
-     "id": "hex_panels",
-     "side": "left",
-     "along": 2.75,
-     "height": 2.25,
-     "scale": 0.8
-    },
-    {
-     "id": "neon_cat",
-     "side": "right",
-     "along": 3.1,
-     "height": 2.0,
-     "scale": 1
-    },
-    {
-     "id": "wall_socket",
-     "side": "left",
-     "along": 1.86,
-     "height": 1.15,
-     "scale": 0.8
-    }
-   ],
-   "floor": [
-    {
-     "id": "rug_rare",
-     "key": "rug_rare",
-     "u": 2.0,
-     "v": 2.35,
-     "flip": false
-    },
-    {
-     "id": "desk_rare",
-     "key": "desk_rare",
-     "u": 0.476,
-     "v": 1.292,
-     "flip": false
-    },
-    {
-     "id": "chair_rare",
-     "key": "chair_rare",
-     "u": 1.45,
-     "v": 1.35,
-     "flip": false
-    },
-    {
-     "id": "bed_rare",
-     "key": "bed_rare",
-     "u": 3.161,
-     "v": 0.999,
-     "flip": true
-    },
-    {
-     "id": "shelf_rare",
-     "key": "shelf_rare",
-     "u": 0.275,
-     "v": 2.963,
-     "flip": true
-    },
-    {
-     "id": "stand_rare",
-     "key": "stand_rare",
-     "u": 3.419,
-     "v": 2.576,
-     "flip": false
-    },
-    {
-     "id": "speaker_rare",
-     "key": "speaker_rare",
-     "u": 2.256,
-     "v": 0.262,
-     "flip": false
-    },
-    {
-     "id": "miner_rare",
-     "key": "miner_rare",
-     "u": 3.227,
-     "v": 3.359,
-     "flip": false
-    },
-    {
-     "id": "lamp_rare",
-     "key": "lamp_rare",
-     "u": 0.35,
-     "v": 0.25,
-     "flip": false
-    },
-    {
-     "id": "trash_neon",
-     "key": "trash_neon",
-     "u": 1.0,
-     "v": 2.8,
-     "flip": false
-    },
-    {
-     "id": "robot_vacuum",
-     "key": "robot_vacuum",
-     "u": 1.45,
-     "v": 3.3,
-     "flip": false
-    },
-    {
-     "id": "hoodie",
-     "key": "hoodie",
-     "u": 2.0,
-     "v": 1.72,
-     "flip": false
-    },
-    {
-     "id": "pizza_box",
-     "key": "pizza_box",
-     "u": 2.1,
-     "v": 2.95,
-     "flip": false
-    },
-    {
-     "id": "strip_neon",
-     "key": "strip_neon",
-     "u": 1.35,
-     "v": 2.25,
-     "flip": true
-    },
-    {
-     "id": "cans_neon",
-     "key": "cans_neon",
-     "u": 2.45,
-     "v": 2.15,
-     "flip": false
-    },
-    {
-     "id": "cans_neon",
-     "key": "cans_neon#2",
-     "u": 2.5,
-     "v": 2.32,
-     "flip": false
-    },
-    {
-     "id": "bay_room",
-     "key": "bay_room",
-     "u": 2.85,
-     "v": 2.45,
-     "flip": false
-    },
-    {
-     "id": "bay_room",
-     "key": "bay_room#2",
-     "u": 2.53,
-     "v": 3.42,
-     "flip": false
-    }
-   ],
-   "top": [
-    {
-     "on": "desk_rare",
-     "id": "mug",
-     "du": 0.0,
-     "dv": 0.62,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "desk_rare",
-     "id": "cans_neon",
-     "du": 0.27,
-     "dv": 0.6,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "desk_rare",
-     "id": "cans_neon",
-     "du": 0.22,
-     "dv": 0.72,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "shelf_rare",
-     "id": "headset",
-     "du": -0.05,
-     "dv": -0.4,
-     "z": 0,
-     "scale": 1.05
-    },
-    {
-     "on": "shelf_rare",
-     "id": "gamepad",
-     "du": 0,
-     "dv": 0.1,
-     "z": 0,
-     "scale": 1
-    },
-    {
-     "on": "stand_rare",
-     "id": "router",
-     "du": 0,
-     "dv": 0,
-     "z": 0,
-     "scale": 1.1
-    },
-    {
-     "on": "bed_rare",
-     "id": "cat_neon",
-     "du": 0.12,
-     "dv": 0.35,
-     "z": 0.56,
-     "scale": 1
-    }
-   ],
-   "cables": [
-    {
-     "from": "wall_socket",
-     "to": "strip_neon",
-     "color": [
-      38,
-      38,
-      44
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       0.01,
-       1.9,
-       1.12
-      ],
-      [
-       0.03,
-       1.9,
-       0.95
-      ],
-      [
-       0.05,
-       1.92,
-       0.2
-      ],
-      [
-       0.14,
-       1.98,
-       0.0
-      ],
-      [
-       0.6,
-       2.16,
-       0.0
-      ],
-      [
-       0.95,
-       2.42,
-       0.0
-      ],
-      [
-       1.15,
-       2.68,
-       0.0
-      ],
-      [
-       1.285,
-       2.481,
-       0.02
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      false
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "desk_rare",
-     "to": "strip_neon",
-     "color": [
-      96,
-      88,
-      122
-     ],
-     "width": 2.6,
-     "glow": 0,
-     "line": [
-      [
-       0.117,
-       1.658,
-       0.785
-      ],
-      [
-       0.32,
-       1.62,
-       0.785
-      ],
-      [
-       0.5,
-       1.67,
-       0.785
-      ],
-      [
-       0.68,
-       1.64,
-       0.785
-      ],
-      [
-       0.82,
-       1.68,
-       0.785
-      ],
-      [
-       0.895,
-       1.7,
-       0.76
-      ],
-      [
-       0.915,
-       1.71,
-       0.6
-      ],
-      [
-       0.925,
-       1.7,
-       0.3
-      ],
-      [
-       0.95,
-       1.72,
-       0.06
-      ],
-      [
-       1.03,
-       1.78,
-       0.0
-      ],
-      [
-       1.12,
-       1.95,
-       0.0
-      ],
-      [
-       1.22,
-       2.06,
-       0.06
-      ],
-      [
-       1.367,
-       2.288,
-       0.07
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      false,
-      "S"
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "desk_rare",
-     "to": "strip_neon",
-     "color": [
-      78,
-      92,
-      140
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       0.06,
-       0.8,
-       0.5
-      ],
-      [
-       0.07,
-       0.9,
-       0.05
-      ],
-      [
-       0.2,
-       1.2,
-       0.0
-      ],
-      [
-       0.45,
-       1.6,
-       0.0
-      ],
-      [
-       0.65,
-       1.95,
-       0.0
-      ],
-      [
-       0.88,
-       2.1,
-       0.0
-      ],
-      [
-       1.05,
-       2.26,
-       0.0
-      ],
-      [
-       1.2,
-       2.27,
-       0.06
-      ],
-      [
-       1.355,
-       2.364,
-       0.07
-      ]
-     ],
-     "behind": [
-      "desk_rare"
-     ],
-     "plugs": [
-      false,
-      "S"
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "strip_neon",
-     "to": "miner_rare",
-     "color": [
-      50,
-      220,
-      255
-     ],
-     "width": 2.8,
-     "glow": 0.7,
-     "line": [
-      [
-       1.342,
-       2.436,
-       0.07
-      ],
-      [
-       1.47,
-       2.45,
-       0.08
-      ],
-      [
-       1.55,
-       2.58,
-       0.01
-      ],
-      [
-       1.58,
-       2.82,
-       0.0
-      ],
-      [
-       1.78,
-       3.1,
-       0.0
-      ],
-      [
-       1.84,
-       3.42,
-       0.0
-      ],
-      [
-       2.1,
-       3.66,
-       0.0
-      ],
-      [
-       2.45,
-       3.68,
-       0.0
-      ],
-      [
-       2.7,
-       3.72,
-       0.0
-      ],
-      [
-       2.84,
-       3.78,
-       0.08
-      ],
-      [
-       2.896,
-       3.658,
-       -0.008
-      ],
-      [
-       2.972,
-       3.658,
-       0.071
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      "S",
-      true
-     ],
-     "jacks": [
-      false,
-      "L"
-     ]
-    },
-    {
-     "from": "speaker_rare",
-     "to": "strip_neon",
-     "color": [
-      120,
-      78,
-      116
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       2.12,
-       0.2,
-       0.2
-      ],
-      [
-       2.06,
-       0.3,
-       0.04
-      ],
-      [
-       1.95,
-       0.5,
-       0.0
-      ],
-      [
-       1.72,
-       0.75,
-       0.0
-      ],
-      [
-       1.62,
-       1.1,
-       0.0
-      ],
-      [
-       1.6,
-       1.45,
-       0.0
-      ],
-      [
-       1.4,
-       1.7,
-       0.0
-      ],
-      [
-       1.27,
-       1.88,
-       0.03
-      ],
-      [
-       1.382,
-       2.208,
-       0.07
-      ]
-     ],
-     "behind": [
-      "speaker_rare"
-     ],
-     "plugs": [
-      false,
-      "S"
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "router",
-     "to": "miner_rare",
-     "color": [
-      38,
-      38,
-      44
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       3.519,
-       2.746,
-       0.575
-      ],
-      [
-       3.579,
-       2.816,
-       0.565
-      ],
-      [
-       3.599,
-       2.861,
-       0.515
-      ],
-      [
-       3.66,
-       2.9,
-       0.2
-      ],
-      [
-       3.7,
-       2.98,
-       0.02
-      ],
-      [
-       3.77,
-       3.14,
-       0.0
-      ],
-      [
-       3.74,
-       3.32,
-       0.06
-      ],
-      [
-       3.546,
-       3.078,
-       0.17
-      ],
-      [
-       3.546,
-       3.128,
-       0.249
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      "R"
-     ]
-    },
-    {
-     "from": "bay_room",
-     "to": "miner_rare",
-     "color": [
-      70,
-      62,
-      96
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       2.85,
-       2.72,
-       0.03
-      ],
-      [
-       2.87,
-       2.84,
-       0
-      ],
-      [
-       3.107,
-       2.939,
-       0
-      ],
-      [
-       3.177,
-       3.059,
-       0.06
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "bay_room#2",
-     "to": "miner_rare",
-     "color": [
-      70,
-      62,
-      96
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       2.8,
-       3.36,
-       0.03
-      ],
-      [
-       2.85,
-       3.34,
-       0.02
-      ],
-      [
-       2.897,
-       3.329,
-       0.05
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    }
-   ],
-   "lights": [
-    {
-     "at": [
-      0.6,
-      1.4,
-      1.0
-     ],
-     "color": [
-      170,
-      90,
-      255
-     ],
-     "radius": 130,
-     "power": 0.3
-    }
-   ],
-   "lift": {
-    "desk_rare": [
-     0.62,
-     0.54,
-     0.86
-    ],
-    "chair_rare": [
-     0.68,
-     0.6,
-     0.9
-    ],
-    "bed_rare": [
-     0.85,
-     0.78,
-     1.05
-    ],
-    "shelf_rare": [
-     0.8,
-     0.72,
-     1.0
-    ],
-    "wall_socket": [
-     0.42,
-     0.38,
-     0.6
-    ],
-    "cat_neon": [
-     1.75,
-     1.6,
-     2.0
-    ],
-    "cans_neon": [
-     1.3,
-     1.2,
-     1.45
-    ],
-    "headset": [
-     1.25,
-     1.15,
-     1.4
-    ],
-    "robot_vacuum": [
-     1.3,
-     1.25,
-     1.5
-    ],
-    "gamepad": [
-     1.35,
-     1.25,
-     1.5
-    ],
-    "strip_neon": [
-     1.4,
-     1.3,
-     1.6
-    ]
-   },
-   "rig": [
-    "miner_rare"
-   ],
-   "rig_scale": 0.8
-  },
-  "gold": {
-   "title": "Золото",
-   "empty": "gold_empty.webp",
-   "light": [
-    1.0,
-    0.94,
-    0.86
-   ],
-   "glow": 0,
-   "wall": [
-    {
-     "id": "gold_bull",
-     "side": "left",
-     "along": 1.4,
-     "height": 2.35,
-     "scale": 1
-    },
-    {
-     "id": "gold_clock",
-     "side": "right",
-     "along": 3.1,
-     "height": 2.05,
-     "scale": 1
-    },
-    {
-     "id": "wall_socket",
-     "side": "left",
-     "along": 1.86,
-     "height": 1.15,
-     "scale": 0.8
-    }
-   ],
-   "floor": [
-    {
-     "id": "rug_legendary",
-     "key": "rug_legendary",
-     "u": 2.0,
-     "v": 2.35,
-     "flip": false
-    },
-    {
-     "id": "desk_legendary",
-     "key": "desk_legendary",
-     "u": 0.489,
-     "v": 1.303,
-     "flip": false
-    },
-    {
-     "id": "chair_legendary",
-     "key": "chair_legendary",
-     "u": 1.45,
-     "v": 1.35,
-     "flip": false
-    },
-    {
-     "id": "bed_legendary",
-     "key": "bed_legendary",
-     "u": 3.139,
-     "v": 0.978,
-     "flip": true
-    },
-    {
-     "id": "shelf_legendary",
-     "key": "shelf_legendary",
-     "u": 0.304,
-     "v": 2.989,
-     "flip": true
-    },
-    {
-     "id": "stand_legendary",
-     "key": "stand_legendary",
-     "u": 3.413,
-     "v": 2.559,
-     "flip": false
-    },
-    {
-     "id": "speaker_legendary",
-     "key": "speaker_legendary",
-     "u": 2.265,
-     "v": 0.269,
-     "flip": false
-    },
-    {
-     "id": "miner_legendary",
-     "key": "miner_legendary",
-     "u": 3.221,
-     "v": 3.353,
-     "flip": false
-    },
-    {
-     "id": "lamp_legendary",
-     "key": "lamp_legendary",
-     "u": 0.36,
-     "v": 0.271,
-     "flip": false
-    },
-    {
-     "id": "cat_gold",
-     "key": "cat_gold",
-     "u": 2.0,
-     "v": 2.3,
-     "flip": false
-    },
-    {
-     "id": "briefcase",
-     "key": "briefcase",
-     "u": 1.4,
-     "v": 3.35,
-     "flip": false
-    },
-    {
-     "id": "coins",
-     "key": "coins",
-     "u": 1.605,
-     "v": 3.5,
-     "flip": false
-    },
-    {
-     "id": "trash_gold",
-     "key": "trash_gold",
-     "u": 1.0,
-     "v": 2.75,
-     "flip": false
-    },
-    {
-     "id": "slippers",
-     "key": "slippers",
-     "u": 2.0,
-     "v": 1.55,
-     "flip": false
-    },
-    {
-     "id": "cash",
-     "key": "cash",
-     "u": 1.996,
-     "v": 3.44,
-     "flip": false
-    },
-    {
-     "id": "bay_room",
-     "key": "bay_room",
-     "u": 2.72,
-     "v": 2.5,
-     "flip": false
-    },
-    {
-     "id": "bay_room",
-     "key": "bay_room#2",
-     "u": 2.53,
-     "v": 3.3,
-     "flip": false
-    }
-   ],
-   "top": [
-    {
-     "on": "desk_legendary",
-     "id": "mug",
-     "du": 0.16,
-     "dv": 0.42,
-     "z": 0.77,
-     "scale": 1
-    },
-    {
-     "on": "desk_legendary",
-     "id": "cash",
-     "du": 0.02,
-     "dv": 0.66,
-     "z": 0.77,
-     "scale": 0.62
-    },
-    {
-     "on": "shelf_legendary",
-     "id": "plant_legendary",
-     "du": -0.12,
-     "dv": -0.4,
-     "z": 0,
-     "scale": 0.7
-    },
-    {
-     "on": "shelf_legendary",
-     "id": "champagne",
-     "du": -0.04,
-     "dv": 0.05,
-     "z": 0,
-     "scale": 1
-    },
-    {
-     "on": "shelf_legendary",
-     "id": "coins",
-     "du": -0.14,
-     "dv": 0.5,
-     "z": 0,
-     "scale": 0.7
-    }
-   ],
-   "cables": [
-    {
-     "from": "wall_socket",
-     "to": "miner_legendary",
-     "color": [
-      150,
-      112,
-      52
-     ],
-     "width": 2.6,
-     "glow": 0,
-     "line": [
-      [
-       0.01,
-       1.9,
-       1.12
-      ],
-      [
-       0.03,
-       1.9,
-       0.95
-      ],
-      [
-       0.05,
-       1.92,
-       0.2
-      ],
-      [
-       0.14,
-       1.98,
-       0.0
-      ],
-      [
-       0.6,
-       2.2,
-       0.0
-      ],
-      [
-       1.05,
-       2.32,
-       0.0
-      ],
-      [
-       1.35,
-       2.6,
-       0.0
-      ],
-      [
-       1.6,
-       2.95,
-       0.0
-      ],
-      [
-       2.0,
-       3.12,
-       0.0
-      ],
-      [
-       2.45,
-       3.22,
-       0.0
-      ],
-      [
-       2.74,
-       3.5,
-       0.0
-      ],
-      [
-       2.85,
-       3.84,
-       0.05
-      ],
-      [
-       2.892,
-       3.658,
-       -0.073
-      ],
-      [
-       2.956,
-       3.658,
-       0.063
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      "L"
-     ]
-    },
-    {
-     "from": "desk_legendary",
-     "to": "wall_socket",
-     "color": [
-      150,
-      112,
-      52
-     ],
-     "width": 2.6,
-     "glow": 0,
-     "line": [
-      [
-       0.1,
-       1.3,
-       0.85
-      ],
-      [
-       0.07,
-       1.5,
-       0.82
-      ],
-      [
-       0.05,
-       1.68,
-       0.86
-      ],
-      [
-       0.03,
-       1.77,
-       1.0
-      ],
-      [
-       0.01,
-       1.78,
-       1.12
-      ]
-     ],
-     "behind": [
-      "desk_legendary"
-     ],
-     "plugs": [
-      false,
-      true
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "bay_room",
-     "to": "miner_legendary",
-     "color": [
-      92,
-      74,
-      40
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       2.72,
-       2.77,
-       0.03
-      ],
-      [
-       2.74,
-       2.89,
-       0
-      ],
-      [
-       3.101,
-       2.933,
-       0
-      ],
-      [
-       3.171,
-       3.053,
-       0.06
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    },
-    {
-     "from": "bay_room#2",
-     "to": "miner_legendary",
-     "color": [
-      92,
-      74,
-      40
-     ],
-     "width": 2.5,
-     "glow": 0,
-     "line": [
-      [
-       2.8,
-       3.24,
-       0.03
-      ],
-      [
-       2.85,
-       3.22,
-       0.02
-      ],
-      [
-       2.891,
-       3.323,
-       0.05
-      ]
-     ],
-     "behind": [],
-     "plugs": [
-      true,
-      true
-     ],
-     "jacks": [
-      false,
-      false
-     ]
-    }
-   ],
-   "lights": [
-    {
-     "at": [
-      0.35,
-      0.25,
-      1.75
-     ],
-     "color": [
-      255,
-      225,
-      170
-     ],
-     "radius": 130,
-     "power": 0.3
-    },
-    {
-     "at": [
-      0.6,
-      1.4,
-      1.0
-     ],
-     "color": [
-      255,
-      190,
-      90
-     ],
-     "radius": 110,
+     "radius": 80,
      "power": 0.2
     }
    ],
-   "lift": {
-    "wall_socket": [
-     1.0,
-     0.78,
-     0.42
-    ]
-   },
-   "rig": [
-    "miner_legendary"
-   ],
-   "rig_scale": 0.8
+   "lift": {}
   },
   "garage": {
    "title": "Гараж",
@@ -5573,7 +5209,180 @@
      "power": 0.26
     }
    ],
-   "lift": {}
+   "lift": {},
+   "wallh": 2.47
   }
+ },
+ "kinds": [
+  {
+   "id": "sofa",
+   "title": "Диваны"
+  },
+  {
+   "id": "armchair",
+   "title": "Кресла"
+  },
+  {
+   "id": "coffee",
+   "title": "Столики"
+  },
+  {
+   "id": "tv",
+   "title": "Телевизоры"
+  },
+  {
+   "id": "kitchen",
+   "title": "Кухни"
+  },
+  {
+   "id": "cabinets",
+   "title": "Кухонные шкафчики"
+  },
+  {
+   "id": "fridge",
+   "title": "Холодильники"
+  },
+  {
+   "id": "dining",
+   "title": "Обеденные столы"
+  },
+  {
+   "id": "bed",
+   "title": "Кровати"
+  },
+  {
+   "id": "desk",
+   "title": "Столы с ПК"
+  },
+  {
+   "id": "chair",
+   "title": "Рабочие кресла"
+  },
+  {
+   "id": "shelf",
+   "title": "Стеллажи"
+  },
+  {
+   "id": "wardrobe",
+   "title": "Шкафы"
+  },
+  {
+   "id": "stand",
+   "title": "Тумбы"
+  },
+  {
+   "id": "rug",
+   "title": "Ковры"
+  },
+  {
+   "id": "lamp",
+   "title": "Лампы"
+  },
+  {
+   "id": "plant",
+   "title": "Растения"
+  },
+  {
+   "id": "speaker",
+   "title": "Колонки"
+  },
+  {
+   "id": "fun",
+   "title": "Развлечения и техника"
+  },
+  {
+   "id": "window",
+   "title": "Окна"
+  },
+  {
+   "id": "poster",
+   "title": "На стену"
+  },
+  {
+   "id": "cat",
+   "title": "Коты"
+  },
+  {
+   "id": "small",
+   "title": "Мелочи"
+  }
+ ],
+ "looks": {
+  "wall": [
+   {
+    "id": "warm",
+    "name": "Светлая штукатурка",
+    "stars": 0,
+    "image": "shell/wall_warm.webp"
+   },
+   {
+    "id": "white",
+    "name": "Белая краска",
+    "stars": 25,
+    "image": "shell/wall_white.webp"
+   },
+   {
+    "id": "loft",
+    "name": "Кирпич",
+    "stars": 60,
+    "image": "shell/wall_loft.webp"
+   },
+   {
+    "id": "sage",
+    "name": "Зелёная с панелями",
+    "stars": 80,
+    "image": "shell/wall_sage.webp"
+   },
+   {
+    "id": "neon",
+    "name": "Неоновая",
+    "stars": 150,
+    "image": "shell/wall_neon.webp"
+   },
+   {
+    "id": "gold",
+    "name": "Чёрный мрамор",
+    "stars": 350,
+    "image": "shell/wall_gold.webp"
+   }
+  ],
+  "floor": [
+   {
+    "id": "warm",
+    "name": "Тёплый орех",
+    "stars": 0,
+    "image": "shell/floor_warm.webp"
+   },
+   {
+    "id": "white",
+    "name": "Шахматная плитка",
+    "stars": 40,
+    "image": "shell/floor_white.webp"
+   },
+   {
+    "id": "loft",
+    "name": "Бетон",
+    "stars": 45,
+    "image": "shell/floor_loft.webp"
+   },
+   {
+    "id": "sage",
+    "name": "Паркет ёлочкой",
+    "stars": 90,
+    "image": "shell/floor_sage.webp"
+   },
+   {
+    "id": "neon",
+    "name": "Фиолетовые доски",
+    "stars": 120,
+    "image": "shell/floor_neon.webp"
+   },
+   {
+    "id": "gold",
+    "name": "Мрамор с золотом",
+    "stars": 300,
+    "image": "shell/floor_gold.webp"
+   }
+  ]
  }
 }

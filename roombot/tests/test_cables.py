@@ -9,6 +9,7 @@ from roombot import cables as K, ground as G
 
 ROOMS = Path(__file__).resolve().parents[2] / "art" / "rooms"
 DATA = json.loads((ROOMS / "layouts.json").read_text("utf-8")); ITEMS = {i["id"]: i for i in DATA["items"]}
+wide = lambda it, st: it["width"] * (2 / 3 if it.get("kind") else st.get("scale", 1))      # как в js/isoroom.js
 
 
 def test_unproject_is_inverse_of_project():
@@ -44,7 +45,7 @@ def test_no_thing_sticks_out_of_the_room(room):
     spots = {f["key"]: f for f in st["floor"]}
     for f in st["floor"]:
         it = ITEMS[f["id"]]; im = Image.open(ROOMS / it["image"]).convert("RGBA"); im = im.transpose(Image.FLIP_LEFT_RIGHT) if f["flip"] else im
-        w = it["width"]; im = im.resize((w, round(im.height * w / im.width))); ft = G.feet(im, "prop" if it["slot"] == "table" else it["category"])["foot"]; x, y = G.project(f["u"], f["v"])
+        w = round(wide(it, st)); im = im.resize((w, round(im.height * w / im.width))); ft = G.feet(im, "prop" if it["slot"] == "table" else it["category"])["foot"]; x, y = G.project(f["u"], f["v"])
         m = Image.new("L", out.size); m.paste(im.getchannel("A"), (round(x - ft[0] * w), round(y - ft[1] * im.height)))
         assert (np.asarray(ImageChops.multiply(m, out)) > 128).sum() == 0, f["key"]
     assert all(t["on"] in spots for t in st["top"])

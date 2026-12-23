@@ -17,22 +17,16 @@
       <svg viewBox="0 0 20 20" class="svg"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.5v7M7.8 8.2h3.4a1.3 1.3 0 010 2.6H8.3"/></svg>
       <b id="v-balance">0</b>
     </div>
-    <div class="chip" id="chip-attempts">
-      <span class="lbl">Попытки</span><span id="pips"></span><small id="v-timer"></small><b id="v-attempts" hidden></b>
-    </div>
-    <div class="chip" id="chip-sat">
-      <span class="lbl">Сытость</span><div class="bar"><i id="b-sat"></i></div><b id="v-sat">0%</b>
-    </div>
+    <div class="chip" id="chip-income"><span class="lbl">Доход</span><b id="v-income"></b></div>
     <button id="btn-menu" aria-label="Меню"><svg viewBox="0 0 20 20" class="svg"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
   </header>
-  <div id="warn" hidden>Голод — попытки восстанавливаются медленнее. Покормите персонажа.</div>
-
   <div id="load"><b>SteelRock</b><div class="bar"><i id="load-bar"></i></div><small id="load-text">Загружаю комнату</small></div>
 
   <nav id="bar">
-    <div id="rooms"></div>
+    <div id="places"><div id="rooms"></div><button id="btn-shop">Магазин</button></div>
     <div id="arrange-tools" hidden>
       <button id="btn-rotate">Повернуть</button>
+      <button id="btn-swap">Заменить</button>
       <button id="btn-away">Убрать</button>
       <button id="btn-store">Склад</button>
     </div>
@@ -40,7 +34,7 @@
       <button data-mode="play" class="on">Игра</button>
       <button data-mode="arrange">Расстановка</button>
     </div>
-    <div id="hint">Тапни по предмету. Свайпом двигай камеру.</div>
+    <div id="hint"></div>
   </nav>
 
   <div id="sheet-root"></div>

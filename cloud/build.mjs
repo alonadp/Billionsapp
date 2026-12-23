@@ -20,6 +20,7 @@ const copy = f => { const to = path.join(dist, f); fs.mkdirSync(path.dirname(to)
 fs.readdirSync(path.join(root, 'js/minigames')).filter(f => f.endsWith('.js')).forEach(f => copy('js/minigames/' + f));
 const data = JSON.parse(fs.readFileSync(path.join(root, 'art/rooms/layouts.json'), 'utf8'));
 copy('art/rooms/layouts.json');
-Object.values(data.rooms).forEach(r => { copy('art/rooms/' + r.empty); if (r.front) copy('art/rooms/' + r.front); });
+Object.values(data.rooms).forEach(r => { if (r.empty) copy('art/rooms/' + r.empty); if (r.front) copy('art/rooms/' + r.front); });
+[...data.looks.wall, ...data.looks.floor].forEach(l => copy('art/rooms/' + l.image));
 data.items.forEach(i => { copy('art/rooms/' + i.image); if (i.shadow) copy('art/rooms/' + i.shadow.image); });
 console.log('Собрано для https://' + app + '.tgcloud.ai/');
