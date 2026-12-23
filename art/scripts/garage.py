@@ -1,5 +1,7 @@
-import math  # каркас гаража и промпт раскраски; масштаб 100 точек на метр
+"""Каркас гаража и промпт раскраски. Контур как у комнат, масштаб 100 точек на метр."""
+import math
 from PIL import Image,ImageDraw,ImageFilter
+M=100; SL=264/434; AX=math.sqrt(.5); AY=AX*SL; AZ=math.sqrt(1-SL*SL); C=(540,928)
 N=434/(AX*M); H=3.7
 P=lambda u,v,z=0:(C[0]+(u-v)*AX*M,C[1]+(u+v)*AY*M-z*AZ*M)
 def guide():
