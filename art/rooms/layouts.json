@@ -1693,6 +1693,805 @@
    "category": "whiteboard",
    "width": 182,
    "image": "layers/whiteboard.webp"
+  },
+  {
+   "id": "car_old",
+   "name": "Старая машина",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "car",
+   "width": 222,
+   "image": "layers/car_old.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5,
+     0.6174
+    ],
+    "corners": [
+     [
+      0.58,
+      0.2498
+     ],
+     [
+      0.97,
+      0.5548
+     ],
+     [
+      0.42,
+      0.985
+     ],
+     [
+      0.03,
+      0.68
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/car_old_shadow.webp",
+    "pad": 0.2012
+   }
+  },
+  {
+   "id": "car_sport",
+   "name": "Спорткар «Искра»",
+   "slot": "floor",
+   "rarity": "legendary",
+   "category": "car",
+   "width": 246,
+   "image": "layers/car_sport.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5,
+     0.5596
+    ],
+    "corners": [
+     [
+      0.58,
+      0.1342
+     ],
+     [
+      0.97,
+      0.4872
+     ],
+     [
+      0.42,
+      0.985
+     ],
+     [
+      0.03,
+      0.632
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/car_sport_shadow.webp",
+    "pad": 0.1938
+   }
+  },
+  {
+   "id": "workbench",
+   "name": "Верстак",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "desk",
+   "width": 178,
+   "image": "layers/workbench.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5028,
+     0.71
+    ],
+    "corners": [
+     [
+      0.6966,
+      0.4219
+     ],
+     [
+      0.9588,
+      0.5879
+     ],
+     [
+      0.309,
+      0.998
+     ],
+     [
+      0.0468,
+      0.832
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/workbench_shadow.webp",
+    "pad": 0.221
+   }
+  },
+  {
+   "id": "tires",
+   "name": "Шины",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 90,
+   "image": "layers/tires.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.4296,
+     0.701
+    ],
+    "base": 0.8593
+   },
+   "shadow": {
+    "image": "layers/tires_shadow.webp",
+    "pad": 0.5222
+   }
+  },
+  {
+   "id": "boxes",
+   "name": "Коробки",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 88,
+   "image": "layers/boxes.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4962,
+     0.7377
+    ],
+    "corners": [
+     [
+      0.6591,
+      0.482
+     ],
+     [
+      0.9848,
+      0.6557
+     ],
+     [
+      0.3333,
+      0.9934
+     ],
+     [
+      0.0076,
+      0.8197
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/boxes_shadow.webp",
+    "pad": 0.3258
+   }
+  },
+  {
+   "id": "bike",
+   "name": "Велосипед",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "bike",
+   "width": 106,
+   "image": "layers/bike.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.44,
+     0.7518
+    ],
+    "corners": [
+     [
+      0.08,
+      0.5286
+     ],
+     [
+      0.18,
+      0.5906
+     ],
+     [
+      0.8,
+      0.975
+     ],
+     [
+      0.7,
+      0.913
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/bike_shadow.webp",
+    "pad": 0.2893
+   }
+  },
+  {
+   "id": "desk_garage",
+   "name": "Стол с двумя экранами",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 178,
+   "image": "layers/desk_garage.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5047,
+     0.7775
+    ],
+    "corners": [
+     [
+      0.3464,
+      0.5585
+     ],
+     [
+      0.97,
+      0.8812
+     ],
+     [
+      0.6629,
+      0.9965
+     ],
+     [
+      0.0393,
+      0.6738
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/desk_garage_shadow.webp",
+    "pad": 0.221
+   }
+  },
+  {
+   "id": "chair_garage",
+   "name": "Кресло",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "chair",
+   "width": 58,
+   "image": "layers/chair_garage.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.5229,
+     0.8336
+    ],
+    "base": 0.8958
+   },
+   "shadow": {
+    "image": "layers/chair_garage_shadow.webp",
+    "pad": 0.5417
+   }
+  },
+  {
+   "id": "box_parts",
+   "name": "Коробка с деталями",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 72,
+   "image": "layers/box_parts.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.5146,
+     0.7511
+    ],
+    "corners": [
+     [
+      0.5042,
+      0.5066
+     ],
+     [
+      0.8917,
+      0.7577
+     ],
+     [
+      0.525,
+      0.9956
+     ],
+     [
+      0.1375,
+      0.7445
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/box_parts_shadow.webp",
+    "pad": 0.3458
+   }
+  },
+  {
+   "id": "gas_tank",
+   "name": "Баллон",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 29,
+   "image": "layers/gas_tank.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.4979,
+     0.8422
+    ],
+    "base": 0.9792
+   },
+   "shadow": {
+    "image": "layers/gas_tank_shadow.webp",
+    "pad": 0.5792
+   }
+  },
+  {
+   "id": "can_red",
+   "name": "Красная канистра",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 36,
+   "image": "layers/can_red.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4896,
+     0.8309
+    ],
+    "corners": [
+     [
+      0.7083,
+      0.6667
+     ],
+     [
+      0.9542,
+      0.7591
+     ],
+     [
+      0.2708,
+      0.9951
+     ],
+     [
+      0.025,
+      0.9027
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/can_red_shadow.webp",
+    "pad": 0.3458
+   }
+  },
+  {
+   "id": "oil_bottle",
+   "name": "Масло",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 27,
+   "image": "layers/oil_bottle.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.4979,
+     0.8216
+    ],
+    "base": 0.9875
+   },
+   "shadow": {
+    "image": "layers/oil_bottle_shadow.webp",
+    "pad": 0.5792
+   }
+  },
+  {
+   "id": "can_green",
+   "name": "Старая канистра",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 37,
+   "image": "layers/can_green.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4917,
+     0.836
+    ],
+    "corners": [
+     [
+      0.6625,
+      0.6743
+     ],
+     [
+      0.9708,
+      0.7798
+     ],
+     [
+      0.3208,
+      0.9977
+     ],
+     [
+      0.0125,
+      0.8922
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/can_green_shadow.webp",
+    "pad": 0.3458
+   }
+  },
+  {
+   "id": "battery",
+   "name": "Зарядка для аккумулятора",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 54,
+   "image": "layers/battery.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4979,
+     0.7025
+    ],
+    "corners": [
+     [
+      0.5083,
+      0.4091
+     ],
+     [
+      0.9833,
+      0.6942
+     ],
+     [
+      0.4875,
+      0.9959
+     ],
+     [
+      0.0125,
+      0.7107
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/battery_shadow.webp",
+    "pad": 0.3458
+   }
+  },
+  {
+   "id": "bay",
+   "name": "Место под ферму",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 170,
+   "image": "layers/bay.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.499,
+     0.4902
+    ],
+    "corners": [
+     [
+      0.5059,
+      -0.013
+     ],
+     [
+      0.998,
+      0.4853
+     ],
+     [
+      0.4922,
+      0.9935
+     ],
+     [
+      0.0,
+      0.4951
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/bay_shadow.webp",
+    "pad": 0.2255
+   }
+  },
+  {
+   "id": "power_panel",
+   "name": "Электрощит",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 58,
+   "iso": true,
+   "image": "layers/power_panel.webp"
+  },
+  {
+   "id": "switch_box",
+   "name": "Рубильник",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 30,
+   "iso": true,
+   "image": "layers/switch_box.webp"
+  },
+  {
+   "id": "meter",
+   "name": "Счётчик",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 43,
+   "iso": true,
+   "image": "layers/meter.webp"
+  },
+  {
+   "id": "pegboard",
+   "name": "Инструменты",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 104,
+   "iso": true,
+   "image": "layers/pegboard.webp"
+  },
+  {
+   "id": "wall_shelf",
+   "name": "Полка с канистрами",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 116,
+   "iso": true,
+   "image": "layers/wall_shelf.webp"
+  },
+  {
+   "id": "wall_clock",
+   "name": "Часы",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 34,
+   "iso": true,
+   "image": "layers/wall_clock.webp"
+  },
+  {
+   "id": "extinguisher",
+   "name": "Огнетушитель",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 21,
+   "iso": true,
+   "image": "layers/extinguisher.webp"
+  },
+  {
+   "id": "plan_board",
+   "name": "Доска с планом",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 114,
+   "iso": true,
+   "image": "layers/plan_board.webp"
+  },
+  {
+   "id": "notes",
+   "name": "Записки",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 54,
+   "iso": true,
+   "image": "layers/notes.webp"
+  },
+  {
+   "id": "vent_fan",
+   "name": "Вентилятор",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 46,
+   "iso": true,
+   "image": "layers/vent_fan.webp"
+  },
+  {
+   "id": "tube_lamp",
+   "name": "Лампа",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 76,
+   "iso": true,
+   "image": "layers/tube_lamp.webp"
+  },
+  {
+   "id": "pendant",
+   "name": "Подвесная лампа",
+   "slot": "wall",
+   "rarity": "common",
+   "category": "wall",
+   "width": 42,
+   "iso": true,
+   "image": "layers/pendant.webp"
+  },
+  {
+   "id": "rig_g_blue",
+   "name": "Ферма на синем ящике",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 98,
+   "image": "layers/rig_blue.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4964,
+     0.7877
+    ],
+    "corners": [
+     [
+      0.5196,
+      0.5767
+     ],
+     [
+      0.9821,
+      0.7769
+     ],
+     [
+      0.4732,
+      0.9987
+     ],
+     [
+      0.0107,
+      0.7985
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/rig_blue_shadow.webp",
+    "pad": 0.2161
+   }
+  },
+  {
+   "id": "rig_g_red",
+   "name": "Ферма на красном ящике",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 98,
+   "image": "layers/rig_red.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.4964,
+     0.7877
+    ],
+    "corners": [
+     [
+      0.5196,
+      0.5767
+     ],
+     [
+      0.9821,
+      0.7769
+     ],
+     [
+      0.4732,
+      0.9987
+     ],
+     [
+      0.0107,
+      0.7985
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/rig_red_shadow.webp",
+    "pad": 0.2161
+   }
+  },
+  {
+   "id": "cat_garage",
+   "name": "Спящий кот",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 40,
+   "image": "layers/cat_tabby.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.4941,
+     0.5392
+    ],
+    "base": 0.9882
+   },
+   "shadow": {
+    "image": "layers/cat_tabby_shadow.webp",
+    "pad": 0.5696
+   }
+  },
+  {
+   "id": "cans_g",
+   "name": "Энергетики",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 25,
+   "image": "layers/cans.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.5,
+     0.7682
+    ],
+    "base": 0.9798
+   },
+   "shadow": {
+    "image": "layers/cans_shadow.webp",
+    "pad": 0.5681
+   }
+  },
+  {
+   "id": "paper_g",
+   "name": "Скомканная бумага",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "prop",
+   "width": 36,
+   "image": "layers/paper_balls.webp",
+   "ground": {
+    "shape": "round",
+    "foot": [
+     0.5367,
+     0.6389
+    ],
+    "base": 0.848
+   },
+   "shadow": {
+    "image": "layers/paper_balls_shadow.webp",
+    "pad": 0.5072
+   }
+  },
+  {
+   "id": "bay_room",
+   "name": "Место под ферму",
+   "slot": "floor",
+   "rarity": "common",
+   "category": "box",
+   "width": 128,
+   "image": "layers/bay.webp",
+   "ground": {
+    "shape": "box",
+    "foot": [
+     0.499,
+     0.4902
+    ],
+    "corners": [
+     [
+      0.5059,
+      -0.013
+     ],
+     [
+      0.998,
+      0.4853
+     ],
+     [
+      0.4922,
+      0.9935
+     ],
+     [
+      0.0,
+      0.4951
+     ]
+    ]
+   },
+   "shadow": {
+    "image": "layers/bay_shadow.webp",
+    "pad": 0.2255
+   }
   }
  ],
  "rooms": {
@@ -1881,6 +2680,13 @@
      "key": "cans",
      "u": 2.4,
      "v": 2.05,
+     "flip": false
+    },
+    {
+     "id": "bay_room",
+     "key": "bay_room",
+     "u": 2.85,
+     "v": 2.42,
      "flip": false
     }
    ],
@@ -2531,6 +3337,48 @@
       false,
       false
      ]
+    },
+    {
+     "from": "bay_room",
+     "to": "rig_red",
+     "color": [
+      92,
+      92,
+      100
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       2.85,
+       2.69,
+       0.03
+      ],
+      [
+       2.87,
+       2.81,
+       0
+      ],
+      [
+       2.98,
+       2.9,
+       0
+      ],
+      [
+       3.05,
+       3.02,
+       0.06
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
     }
    ],
    "lights": [
@@ -2555,7 +3403,11 @@
      1.3,
      1.2
     ]
-   }
+   },
+   "rig": [
+    "rig_blue"
+   ],
+   "rig_scale": 0.8
   },
   "neon": {
    "title": "Неон",
@@ -2707,6 +3559,20 @@
      "key": "cans_neon#2",
      "u": 2.5,
      "v": 2.32,
+     "flip": false
+    },
+    {
+     "id": "bay_room",
+     "key": "bay_room",
+     "u": 2.85,
+     "v": 2.45,
+     "flip": false
+    },
+    {
+     "id": "bay_room",
+     "key": "bay_room#2",
+     "u": 2.53,
+     "v": 3.42,
      "flip": false
     }
    ],
@@ -3204,6 +4070,85 @@
       false,
       "R"
      ]
+    },
+    {
+     "from": "bay_room",
+     "to": "miner_rare",
+     "color": [
+      70,
+      62,
+      96
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       2.85,
+       2.72,
+       0.03
+      ],
+      [
+       2.87,
+       2.84,
+       0
+      ],
+      [
+       3.107,
+       2.939,
+       0
+      ],
+      [
+       3.177,
+       3.059,
+       0.06
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay_room#2",
+     "to": "miner_rare",
+     "color": [
+      70,
+      62,
+      96
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       2.8,
+       3.36,
+       0.03
+      ],
+      [
+       2.85,
+       3.34,
+       0.02
+      ],
+      [
+       2.897,
+       3.329,
+       0.05
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
     }
    ],
    "lights": [
@@ -3278,7 +4223,11 @@
      1.3,
      1.6
     ]
-   }
+   },
+   "rig": [
+    "miner_rare"
+   ],
+   "rig_scale": 0.8
   },
   "gold": {
    "title": "Золото",
@@ -3416,6 +4365,20 @@
      "key": "cash",
      "u": 1.996,
      "v": 3.44,
+     "flip": false
+    },
+    {
+     "id": "bay_room",
+     "key": "bay_room",
+     "u": 2.72,
+     "v": 2.5,
+     "flip": false
+    },
+    {
+     "id": "bay_room",
+     "key": "bay_room#2",
+     "u": 2.53,
+     "v": 3.3,
      "flip": false
     }
    ],
@@ -3602,6 +4565,85 @@
       false,
       false
      ]
+    },
+    {
+     "from": "bay_room",
+     "to": "miner_legendary",
+     "color": [
+      92,
+      74,
+      40
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       2.72,
+       2.77,
+       0.03
+      ],
+      [
+       2.74,
+       2.89,
+       0
+      ],
+      [
+       3.101,
+       2.933,
+       0
+      ],
+      [
+       3.171,
+       3.053,
+       0.06
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay_room#2",
+     "to": "miner_legendary",
+     "color": [
+      92,
+      74,
+      40
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       2.8,
+       3.24,
+       0.03
+      ],
+      [
+       2.85,
+       3.22,
+       0.02
+      ],
+      [
+       2.891,
+       3.323,
+       0.05
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
     }
    ],
    "lights": [
@@ -3640,7 +4682,898 @@
      0.78,
      0.42
     ]
-   }
+   },
+   "rig": [
+    "miner_legendary"
+   ],
+   "rig_scale": 0.8
+  },
+  "garage": {
+   "title": "Гараж",
+   "empty": "garage_empty.webp",
+   "front": "garage_front.webp",
+   "outline": [
+    [
+     540,
+     928
+    ],
+    [
+     974,
+     1192
+    ],
+    [
+     540,
+     1456
+    ],
+    [
+     106,
+     1192
+    ]
+   ],
+   "light": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0,
+   "wall": [
+    {
+     "id": "power_panel",
+     "side": "left",
+     "along": 3.465,
+     "height": 1.196,
+     "scale": 1
+    },
+    {
+     "id": "switch_box",
+     "side": "left",
+     "along": 3.816,
+     "height": 1.132,
+     "scale": 1
+    },
+    {
+     "id": "meter",
+     "side": "left",
+     "along": 2.719,
+     "height": 0.988,
+     "scale": 1
+    },
+    {
+     "id": "pegboard",
+     "side": "left",
+     "along": 2.039,
+     "height": 1.226,
+     "scale": 1
+    },
+    {
+     "id": "wall_shelf",
+     "side": "left",
+     "along": 1.996,
+     "height": 1.789,
+     "scale": 1
+    },
+    {
+     "id": "pendant",
+     "side": "left",
+     "along": 0.702,
+     "height": 0.99,
+     "scale": 1
+    },
+    {
+     "id": "vent_fan",
+     "side": "right",
+     "along": 1.042,
+     "height": 2.289,
+     "scale": 1
+    },
+    {
+     "id": "wall_clock",
+     "side": "right",
+     "along": 2.39,
+     "height": 1.759,
+     "scale": 1
+    },
+    {
+     "id": "extinguisher",
+     "side": "right",
+     "along": 2.237,
+     "height": 0.893,
+     "scale": 1
+    },
+    {
+     "id": "plan_board",
+     "side": "right",
+     "along": 2.939,
+     "height": 1.205,
+     "scale": 1
+    },
+    {
+     "id": "notes",
+     "side": "right",
+     "along": 3.772,
+     "height": 1.343,
+     "scale": 1
+    },
+    {
+     "id": "tube_lamp",
+     "side": "right",
+     "along": 2.939,
+     "height": 1.792,
+     "scale": 1
+    }
+   ],
+   "floor": [
+    {
+     "id": "car_old",
+     "key": "car_old",
+     "u": 0.984,
+     "v": 0.603,
+     "flip": false
+    },
+    {
+     "id": "workbench",
+     "key": "workbench",
+     "u": 0.248,
+     "v": 1.889,
+     "flip": false
+    },
+    {
+     "id": "tires",
+     "key": "tires",
+     "u": 0.285,
+     "v": 0.943,
+     "flip": false
+    },
+    {
+     "id": "boxes",
+     "key": "boxes",
+     "u": 0.165,
+     "v": 0.332,
+     "flip": false
+    },
+    {
+     "id": "bike",
+     "key": "bike",
+     "u": 2.251,
+     "v": 0.027,
+     "flip": false
+    },
+    {
+     "id": "desk_garage",
+     "key": "desk_garage",
+     "u": 3.487,
+     "v": 0.267,
+     "flip": false
+    },
+    {
+     "id": "chair_garage",
+     "key": "chair_garage",
+     "u": 3.473,
+     "v": 0.491,
+     "flip": false
+    },
+    {
+     "id": "box_parts",
+     "key": "box_parts",
+     "u": 3.896,
+     "v": 1.065,
+     "flip": false
+    },
+    {
+     "id": "gas_tank",
+     "key": "gas_tank",
+     "u": 3.934,
+     "v": 0.603,
+     "flip": false
+    },
+    {
+     "id": "can_red",
+     "key": "can_red",
+     "u": 3.984,
+     "v": 2.648,
+     "flip": false
+    },
+    {
+     "id": "oil_bottle",
+     "key": "oil_bottle",
+     "u": 3.939,
+     "v": 2.859,
+     "flip": false
+    },
+    {
+     "id": "can_green",
+     "key": "can_green",
+     "u": 0.082,
+     "v": 3.571,
+     "flip": false
+    },
+    {
+     "id": "battery",
+     "key": "battery",
+     "u": 0.148,
+     "v": 2.503,
+     "flip": false
+    },
+    {
+     "id": "cans_g",
+     "key": "cans_g",
+     "u": 3.303,
+     "v": 1.022,
+     "flip": false
+    },
+    {
+     "id": "paper_g",
+     "key": "paper_g",
+     "u": 2.732,
+     "v": 2.315,
+     "flip": false
+    },
+    {
+     "id": "bay",
+     "key": "bay",
+     "u": 0.867,
+     "v": 3.533,
+     "flip": false
+    },
+    {
+     "id": "bay",
+     "key": "bay#2",
+     "u": 0.867,
+     "v": 2.573,
+     "flip": false
+    },
+    {
+     "id": "bay",
+     "key": "bay#3",
+     "u": 2.267,
+     "v": 0.793,
+     "flip": false
+    },
+    {
+     "id": "bay",
+     "key": "bay#4",
+     "u": 3.413,
+     "v": 2.067,
+     "flip": false
+    },
+    {
+     "id": "bay",
+     "key": "bay#5",
+     "u": 3.333,
+     "v": 3.333,
+     "flip": false
+    }
+   ],
+   "top": [
+    {
+     "on": "boxes",
+     "id": "cat_garage",
+     "du": 0.1,
+     "dv": 0.17,
+     "z": 0.32,
+     "scale": 1
+    }
+   ],
+   "rig": [
+    "rig_g_blue",
+    "rig_g_red"
+   ],
+   "cables": [
+    {
+     "from": "power_panel",
+     "to": "bay",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       0.109,
+       3.643,
+       0.03
+      ],
+      [
+       0.229,
+       3.613,
+       0
+      ],
+      [
+       0.396,
+       3.503,
+       0
+      ],
+      [
+       0.496,
+       3.503,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "power_panel",
+     "to": "bay",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       0.109,
+       3.703,
+       0.03
+      ],
+      [
+       0.229,
+       3.733,
+       0
+      ],
+      [
+       0.396,
+       3.563,
+       0
+      ],
+      [
+       0.496,
+       3.563,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay",
+     "to": "bay#2",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       0.837,
+       3.163,
+       0.03
+      ],
+      [
+       0.887,
+       3.053,
+       0
+      ],
+      [
+       0.837,
+       2.944,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay",
+     "to": "bay#2",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       0.897,
+       3.163,
+       0.03
+      ],
+      [
+       0.947,
+       3.053,
+       0
+      ],
+      [
+       0.897,
+       2.944,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay",
+     "to": "bay#5",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       1.237,
+       3.503,
+       0.03
+      ],
+      [
+       1.487,
+       3.533,
+       0
+      ],
+      [
+       1.987,
+       3.353,
+       0
+      ],
+      [
+       2.437,
+       3.563,
+       0
+      ],
+      [
+       2.763,
+       3.323,
+       0
+      ],
+      [
+       2.963,
+       3.303,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay",
+     "to": "bay#5",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       1.237,
+       3.563,
+       0.03
+      ],
+      [
+       1.487,
+       3.593,
+       0
+      ],
+      [
+       1.987,
+       3.473,
+       0
+      ],
+      [
+       2.437,
+       3.543,
+       0
+      ],
+      [
+       2.763,
+       3.383,
+       0
+      ],
+      [
+       2.963,
+       3.363,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#2",
+     "to": "bay#3",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       1.216,
+       2.552,
+       0.03
+      ],
+      [
+       1.436,
+       2.572,
+       0
+      ],
+      [
+       1.836,
+       2.342,
+       0
+      ],
+      [
+       2.126,
+       1.823,
+       0
+      ],
+      [
+       2.266,
+       1.363,
+       0
+      ],
+      [
+       2.246,
+       1.143,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#2",
+     "to": "bay#3",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       1.258,
+       2.594,
+       0.03
+      ],
+      [
+       1.478,
+       2.614,
+       0
+      ],
+      [
+       1.878,
+       2.444,
+       0
+      ],
+      [
+       2.168,
+       1.865,
+       0
+      ],
+      [
+       2.308,
+       1.405,
+       0
+      ],
+      [
+       2.288,
+       1.185,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#3",
+     "to": "bay#4",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       2.616,
+       0.814,
+       0.03
+      ],
+      [
+       2.776,
+       0.844,
+       0
+      ],
+      [
+       3.192,
+       1.084,
+       0
+      ],
+      [
+       3.372,
+       1.477,
+       0
+      ],
+      [
+       3.392,
+       1.717,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#3",
+     "to": "bay#4",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       2.658,
+       0.772,
+       0.03
+      ],
+      [
+       2.818,
+       0.802,
+       0
+      ],
+      [
+       3.234,
+       1.102,
+       0
+      ],
+      [
+       3.414,
+       1.435,
+       0
+      ],
+      [
+       3.434,
+       1.675,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#4",
+     "to": "bay#5",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       3.383,
+       2.437,
+       0.03
+      ],
+      [
+       3.393,
+       2.7,
+       0
+      ],
+      [
+       3.303,
+       2.963,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "bay#4",
+     "to": "bay#5",
+     "color": [
+      122,
+      44,
+      40
+     ],
+     "width": 2.7,
+     "glow": 0,
+     "line": [
+      [
+       3.443,
+       2.437,
+       0.03
+      ],
+      [
+       3.453,
+       2.7,
+       0
+      ],
+      [
+       3.363,
+       2.963,
+       0.03
+      ]
+     ],
+     "behind": [],
+     "plugs": [
+      true,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    },
+    {
+     "from": "desk_garage",
+     "to": "bay#3",
+     "color": [
+      44,
+      43,
+      48
+     ],
+     "width": 2.5,
+     "glow": 0,
+     "line": [
+      [
+       3.387,
+       0.167,
+       0.05
+      ],
+      [
+       3.237,
+       0.387,
+       0
+      ],
+      [
+       3.257,
+       0.813,
+       0
+      ],
+      [
+       2.887,
+       0.673,
+       0
+      ],
+      [
+       2.637,
+       0.693,
+       0.03
+      ]
+     ],
+     "behind": [
+      "desk_garage"
+     ],
+     "plugs": [
+      false,
+      true
+     ],
+     "jacks": [
+      false,
+      false
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "at": [
+      -0.67,
+      0.032,
+      0
+     ],
+     "color": [
+      255,
+      196,
+      120
+     ],
+     "radius": 95,
+     "power": 0.3
+    },
+    {
+     "at": [
+      1.432,
+      -1.529,
+      0
+     ],
+     "color": [
+      255,
+      232,
+      190
+     ],
+     "radius": 95,
+     "power": 0.26
+    }
+   ],
+   "lift": {}
   }
  }
 }

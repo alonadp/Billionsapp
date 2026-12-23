@@ -4,7 +4,7 @@ import * as L from './logic.js';
 import { createRoom } from './roomfactory.js';
 import { GAMES } from './minigames/index.js';
 import { openMinigame } from './minigames/runner.js';
-import { openItemSheet } from './sheets.js';
+import { openItemSheet, openSlotSheet, openCarSheet } from './sheets.js';
 import { $, h, fmt, fmtTime, toast, haptic, openSheet, closeSheet, updateSheet, sheetOpen } from './ui.js';
 
 // ---- Telegram Mini App ----
@@ -55,10 +55,12 @@ function renderHud() {
 const ctx = {
   state,
   changed() { persist(); renderHud(); updateSheet(); },
-  startGame,
+  startGame, closeSheet,
 };
 
 function bubble(id) {
+  if (id === 'slot') { const c = L.slotCost(state); return { l1: `+ ${fmt(c)} ◎`, l2: ' ', hot: state.balance >= c }; }
+  if (id === 'car') return { l1: 'Машина', l2: 'Сменить' };
   const l = state.levels[id], it = CONFIG.items[id], maxed = l >= it.maxLevel;
   const canUp = !maxed && state.balance >= L.upgradeCost(id, l);
   const l1 = maxed ? `Ур. ${l} · MAX` : canUp ? `Ур. ${l} ↑` : `Ур. ${l}`;
@@ -72,7 +74,7 @@ function bubble(id) {
 
 let room;
 try { room = await createRoom($('#scene'), state, {
-  onTap(id) { haptic('light'); if (id === 'cat') toast('Мур-р-р'); else openItemSheet(id, ctx); },
+  onTap(id, key) { haptic('light'); if (id === 'cat') toast('Мур-р-р'); else if (id === 'slot') openSlotSheet(ctx, room, key); else if (id === 'car') openCarSheet(); else openItemSheet(id, ctx); },
   onLoad(p) { el('load').hidden = p >= 1; el('load-bar').style.width = p * 100 + '%'; },
   bubble,
   onLayout() { persist(); updateArrangeButtons(); },
@@ -116,7 +118,7 @@ function openStorage() {
       list.replaceChildren(...(all.length ? all.map(it => {
         const pic = h('canvas', { width: 96, height: 96 }), k = Math.min(96 / it.img.width, 96 / it.img.height); pic.getContext('2d').drawImage(it.img, 48 - it.img.width * k / 2, 48 - it.img.height * k / 2, it.img.width * k, it.img.height * k);
         return h('div', { class: 'store-row' }, pic, h('span', {}, it.name),
-          it.role && h('button', { class: 'btn', onclick: () => openItemSheet(it.role, ctx) }, 'Открыть'),
+          it.role && h('button', { class: 'btn', onclick: () => (it.role === 'car' ? openCarSheet() : openItemSheet(it.role, ctx)) }, 'Открыть'),
           h('button', { class: 'btn primary', onclick: () => { if (room.takeOut(it.key)) { haptic('light'); toast('Вещь снова в комнате', 'ok'); draw(); } else toast('Нет свободного места', 'bad'); } }, 'Поставить'));
       }) : [h('p', { class: 'desc' }, 'Склад пуст. Выберите вещь в комнате и нажмите «Убрать».')]));
     };
@@ -127,7 +129,6 @@ function openStorage() {
 // ---- Комнаты ----
 const tabs = el('rooms');
 for (const r of room.rooms) tabs.append(h('button', { 'data-room': r.id, onclick: () => goRoom(r.id) }, r.title));
-tabs.append(h('button', { class: 'soon', onclick: () => toast('Гараж скоро откроется') }, 'Гараж'));
 const markRoom = id => tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.room === id));
 async function goRoom(id) {
   if (id === room.name) return;

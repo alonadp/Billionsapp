@@ -128,13 +128,13 @@ def outline(ft: dict, width: float, height: float, at) -> list[tuple[float, floa
     return [(at[0] + a * math.cos(t * math.pi / 8), at[1] + b * math.sin(t * math.pi / 8)) for t in range(16)]
 
 
-def keep_inside(points, margin: float = 24, back: float = 5) -> tuple[float, float]:
+def keep_inside(points, margin: float = 24, back: float = 5, floor=FLOOR) -> tuple[float, float]:
     """Наименьший сдвиг (dx, dy), после которого вся опора лежит на полу. margin — отступ от открытых краёв, back — от стен."""
     dx = dy = 0.0
     for _ in range(60):
         moved = False
         for i in range(4):
-            (x0, y0), (x1, y1) = FLOOR[i], FLOOR[(i + 1) % 4]; n = math.hypot(x1 - x0, y1 - y0)
+            (x0, y0), (x1, y1) = floor[i], floor[(i + 1) % 4]; n = math.hypot(x1 - x0, y1 - y0)
             nx, ny = -(y1 - y0) / n, (x1 - x0) / n                 # нормаль внутрь пола
             gap = min((x + dx - x0) * nx + (y + dy - y0) * ny for x, y in points) - (margin if i in (1, 2) else back)
             if gap < -.05:

@@ -20,6 +20,7 @@ export function createState() {
     levels: { ...S.levels },
     layout: defaultLayout(),
     room: 'coder',              // открытая комната
+    rigs: {},                   // фермы, поставленные в слоты {комната:{слот:1}}
     stored: {},                 // склад {комната:{вещь:1}}
     places: {},                 // расстановка {комната:{вещь:{u,v,flip}}}, метры по полу
     pendingReward: 0,           // награда мини-игры, ещё не забранная
@@ -66,6 +67,7 @@ export function loadState() {
     }
     if (!layoutValid(base.layout)) base.layout = defaultLayout();
     if (typeof s.room === 'string') base.room = s.room;
+    if (s.rigs && typeof s.rigs === 'object') for (const [room, all] of Object.entries(s.rigs)) if (all && typeof all === 'object') base.rigs[room] = Object.fromEntries(Object.keys(all).filter(k => all[k]).map(k => [k, 1]));
     if (s.stored && typeof s.stored === 'object') for (const [room, all] of Object.entries(s.stored)) if (all && typeof all === 'object') base.stored[room] = Object.fromEntries(Object.keys(all).filter(k => all[k]).map(k => [k, 1]));
     if (s.places && typeof s.places === 'object') for (const [room, all] of Object.entries(s.places)) {
       if (!all || typeof all !== 'object') continue;

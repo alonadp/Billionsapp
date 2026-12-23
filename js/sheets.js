@@ -37,8 +37,8 @@ function minerSheet(ctx, body) {
     const r = L.collect(state); toast(r.msg, r.ok ? 'ok' : 'bad'); haptic(r.ok ? 'success' : 'error'); changed();
   } });
   const up = upgradeBlock(ctx, 'miner', [
-    { label: 'Доход в буфер', f: l => `${fmt1(I.miner.incomePerHour(l))} ◎/ч` },
-    { label: 'Вместимость буфера', f: l => `${fmt(I.miner.bufferCap(l))} ◎` },
+    { label: 'Доход в буфер', f: l => `${fmt1(I.miner.incomePerHour(l) * L.derive(state).boost)} ◎/ч` },
+    { label: 'Вместимость буфера', f: l => `${fmt(Math.round(I.miner.bufferCap(l) * L.derive(state).boost))} ◎` },
   ]);
   body.append(h('p', { class: 'desc' }, I.miner.desc), h('div', { class: 'block' }, txt, bar.el, collectBtn), up.el);
   return () => {
@@ -122,6 +122,32 @@ function pcSheet(ctx, body) {
 }
 
 const BUILDERS = { miner: minerSheet, bed: bedSheet, kitchen: kitchenSheet, pc: pcSheet };
+
+/** Пустой слот: поставить ещё одну ферму. */
+export function openSlotSheet(ctx, room, key) {
+  const { state } = ctx;
+  openSheet({ title: `Слот ${room.slots.indexOf(key) + 1}`, icon: '', build: body => {
+    const now = statRow('Доход сейчас'), then = statRow('Станет'), btn = h('button', { class: 'btn primary', onclick: () => {
+      const r = L.installRig(state, room.name, key); toast(r.msg, r.ok ? 'ok' : 'bad'); haptic(r.ok ? 'success' : 'error');
+      if (r.ok) { room.syncItems(); ctx.closeSheet(); } ctx.changed();
+    } });
+    body.append(h('p', { class: 'desc' }, 'Место под ферму. Каждая новая ферма прибавляет к доходу и вместимости буфера.'), h('div', { class: 'block' }, now.row, then.row, btn));
+    return () => {
+      const d = L.derive(state), base = d.incomePerHour / d.boost, cost = L.slotCost(state);
+      now.set(`${fmt1(d.incomePerHour)} ◎/ч`); then.set(`${fmt1(base * (d.boost + CONFIG.slots.boost))} ◎/ч`);
+      btn.textContent = state.balance < cost ? `Нужно ${fmt(cost)} ◎` : `Поставить ферму · ${fmt(cost)} ◎`; btn.disabled = state.balance < cost;
+    };
+  } });
+}
+
+/** Машина: сейчас старая, крутая откроется вместе с оплатой Stars. */
+export function openCarSheet() {
+  const card = (img, name, text, btn) => h('div', { class: 'card car' }, h('img', { src: `art/rooms/layers/${img}.webp`, alt: '' }), h('b', {}, name), h('p', {}, text), btn);
+  openSheet({ title: 'Машина', icon: '', build: body => {
+    body.append(card('car_old', 'Старая машина', 'Возит коробки, иногда заводится.', h('button', { class: 'btn', disabled: true }, 'Стоит в гараже')),
+      card('car_sport', 'Спорткар «Искра»', 'Легендарная машина для твоего гаража.', h('button', { class: 'btn primary', disabled: true }, 'Скоро за Telegram Stars')));
+  } });
+}
 
 export function openItemSheet(id, ctx) {
   const it = I[id];

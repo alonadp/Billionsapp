@@ -3,14 +3,18 @@ import { CONFIG } from './config.js';
 
 const I = CONFIG.items;
 
+/** Сколько ферм докуплено в слоты во всех комнатах. */
+export const rigCount = s => Object.values(s.rigs || {}).reduce((n, r) => n + Object.keys(r).length, 0);
+export const slotCost = s => Math.round(CONFIG.slots.base * Math.pow(CONFIG.slots.growth, rigCount(s)));
+
 export function derive(s) {
   const L = s.levels;
-  const incomePerHour = I.miner.incomePerHour(L.miner);
+  const boost = 1 + CONFIG.slots.boost * rigCount(s), incomePerHour = I.miner.incomePerHour(L.miner) * boost;
   const satietyHours = I.kitchen.satietyHours(L.kitchen);
   return {
     incomePerHour,
     incomePerSec: incomePerHour / 3600,
-    bufferCap: I.miner.bufferCap(L.miner),
+    bufferCap: Math.round(I.miner.bufferCap(L.miner) * boost), boost,
     cooldownSec: CONFIG.attempts.baseCooldownMin * 60 * I.bed.cooldownMult(L.bed),
     maxAttempts: CONFIG.attempts.baseMax + I.bed.extraAttempts(L.bed),
     satietyDrain: 100 / (satietyHours * 3600),          // % в секунду
@@ -88,6 +92,15 @@ export function upgrade(s, id) {
   s.levels[id] = lvl + 1;
   advance(s, 0);
   return { ok: true, msg: `${I[id].name}: уровень ${lvl + 1}` };
+}
+
+/** Поставить ферму в пустой слот. */
+export function installRig(s, room, key) {
+  const all = s.rigs[room] || (s.rigs[room] = {}), cost = slotCost(s);
+  if (all[key]) return { ok: false, msg: 'Слот уже занят' };
+  if (s.balance < cost) return { ok: false, msg: `Не хватает ${cost - Math.floor(s.balance)} ◎` };
+  s.balance -= cost; all[key] = 1;
+  return { ok: true, msg: 'Ферма установлена' };
 }
 
 export function feed(s) {

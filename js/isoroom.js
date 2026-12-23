@@ -11,12 +11,12 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('нет файла ' + src)); i.src = src; });
 
 /** Наименьший сдвиг, после которого вся опора лежит на полу. */
-export function keepInside(pts, margin = 24, back = 5) {
+export function keepInside(pts, margin = 24, back = 5, floor = FLOOR) {
   let dx = 0, dy = 0;
   for (let n = 0; n < 60; n++) {
     let moved = false;
     for (let i = 0; i < 4; i++) {
-      const [x0, y0] = FLOOR[i], [x1, y1] = FLOOR[(i + 1) % 4], l = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / l, ny = (x1 - x0) / l;
+      const [x0, y0] = floor[i], [x1, y1] = floor[(i + 1) % 4], l = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / l, ny = (x1 - x0) / l;
       const gap = Math.min(...pts.map(([x, y]) => (x + dx - x0) * nx + (y + dy - y0) * ny)) - (i === 1 || i === 2 ? margin : back);
       if (gap < -0.05) { dx -= gap * nx; dy -= gap * ny; moved = true; }
     }
@@ -70,7 +70,7 @@ function blurred(src, small, pad, r, pixel) {
 const drawPad = (g, s, x, y, w, h) => g.drawImage(s.img, x - s.pad * w, y - s.pad * w, w * (1 + 2 * s.pad), h + 2 * s.pad * w);
 
 /** Что делает вещь при тапе. */
-export const roleOf = id => /^desk_/.test(id) ? 'pc' : /^bed_/.test(id) ? 'bed' : /^(rig|miner)_/.test(id) ? 'miner' : /^shelf_/.test(id) ? 'kitchen' : /^cat_/.test(id) ? 'cat' : null;
+export const roleOf = id => /^desk_/.test(id) ? 'pc' : /^bay/.test(id) ? 'slot' : /^car_/.test(id) ? 'car' : /^(power_panel|meter)$/.test(id) ? 'miner' : /^bed_/.test(id) ? 'bed' : /^(rig|miner)_/.test(id) ? 'miner' : /^shelf_/.test(id) ? 'kitchen' : /^cat_/.test(id) ? 'cat' : null;
 
 export class IsoRoom {
   /** hooks: { onTap(role), bubble(role)->{l1,l2,hot}, onLayout(), onSelect(key), onBlocked(), onLoad(доля 0..1) } */
@@ -85,7 +85,7 @@ export class IsoRoom {
   constructor(cv, state, hooks, base, data) {
     Object.assign(this, { cv, g: cv.getContext('2d'), state, hooks, base, data, mode: 'play', selected: null, active: true, zoom: 1.12, cam: [CX, 990], ptrs: new Map(), ptr: null, bubbles: {}, dirty: true, last: 0, n: 0 });
     this.items = Object.fromEntries(data.items.map(i => [i.id, i]));
-    this.back = canvas(SIDE * K, SIDE * K); this.front = canvas(SIDE * K, SIDE * K); this.wires = canvas(SIDE * K, SIDE * K); this.tmp = canvas(512, 512);      // провод рисуем кусочками: маленький холст в разы быстрее
+    this.back = canvas(SIDE * K, SIDE * K); this.front = canvas(SIDE * K, SIDE * K); this.wires = canvas(SIDE * K, SIDE * K); this.holos = canvas(SIDE * K, SIDE * K); this.tmp = canvas(512, 512);      // провод рисуем кусочками: маленький холст в разы быстрее
      this.tiny = canvas(108, 108);
   }
 
@@ -93,12 +93,12 @@ export class IsoRoom {
 
   // ---------- загрузка ----------
   async open(name) {
-    const turn = this.turn = (this.turn || 0) + 1, R = this.data.rooms[name], ids = [...new Set([...R.wall, ...R.floor, ...R.top].map(q => q.id))], raw = {}, urls = [['#', R.empty]];
+    const turn = this.turn = (this.turn || 0) + 1, R = this.data.rooms[name], ids = [...new Set([...R.wall, ...R.floor, ...R.top].map(q => q.id).concat(R.rig || []))], raw = {}, urls = [['#', R.empty]]; if (R.front) urls.push(['#front', R.front]);
     for (const id of ids) { urls.push([id, this.items[id].image]); if (this.items[id].shadow) urls.push([id + '~', this.items[id].shadow.image]); }
     let n = 0; const step = () => this.hooks.onLoad && turn === this.turn && this.hooks.onLoad(++n / urls.length);
     await Promise.all(urls.map(async ([k, u]) => { raw[k] = await loadImg(this.base + u); step(); }));
     if (turn !== this.turn) return false;
-    this.name = name; this.state.room = name; this.R = R; this.empty = raw['#']; this.sprites = {};
+    this.name = name; this.state.room = name; this.R = R; this.empty = raw['#']; this.fore = raw['#front']; this.sprites = {};
     const neon = R.glow > 0;
     for (const id of ids) {
       const it = this.items[id], im = raw[id], t = /neon/.test(id) && it.slot === 'wall' ? [1, 1, 1] : R.lift[id] || R.light;
@@ -108,11 +108,11 @@ export class IsoRoom {
       for (let i = 0; i < d.length; i += 4) { d[i] *= t[0]; d[i + 1] *= t[1]; d[i + 2] *= t[2]; }     // Uint8Clamped сам ограничит 255
       g.putImageData(px, 0, 0);
       const s = this.sprites[id] = { img: c, px, ratio: c.height / c.width, shadow: raw[id + '~'], soft: null, glow: null };
-      if ([...R.top, ...R.wall].some(q => q.id === id)) s.soft = blurred(c, 40, .2, 1, (r_, g_, b, a) => [8, 6, 12, a / 255 * .47]);
-      const rig = /^rig_/.test(id), desk = id === 'desk_common';
-      if (neon || rig || desk) s.glow = blurred(c, 64, .4, 4, neon
+      if ([...R.top, ...R.wall].some(q => q.id === id) || (R.rig || []).includes(id)) s.soft = blurred(c, 40, .2, 1, (r_, g_, b, a) => [8, 6, 12, a / 255 * .47]);
+      const rig = /^rig_/.test(id), desk = id === 'desk_common', lit = /^(meter|desk_garage|bay)/.test(id);
+      if (neon || rig || desk || lit) s.glow = blurred(c, 64, .4, 4, neon
         ? (r, g2, b, a) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, a < 200 ? 0 : clamp((mx - 140) / 70, 0, 1) * clamp((st - 65) / 60, 0, 1)]; }
-        : (r, g2, b, a, y) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, a < 200 || (rig && y > .55) || (desk && b < r * 1.05) ? 0 : clamp((st - 38) / 40, 0, 1) * clamp((mx - 105) / 50, 0, 1)]; });
+        : (r, g2, b, a, y) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, a < 200 || (lit && (g2 < r * 1.15 || b < r * 1.05)) || (rig && y > .55) || (desk && b < r * 1.05) ? 0 : clamp((st - 38) / 40, 0, 1) * clamp((mx - 105) / 50, 0, 1)]; });
     }
     this.roomGlow = neon ? blurred(this.empty, 120, 0, 3, (r, g2, b) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, clamp((mx - 150) / 70, 0, 1) * clamp((st - 70) / 60, 0, 1)]; }) : null;
     this.home = Object.fromEntries(R.floor.map(f => [f.key, f])); this.selected = null;
@@ -128,7 +128,7 @@ export class IsoRoom {
   has(key) { return !this.stored[key]; }
   get keys() { return Object.keys(this.home).filter(k => this.has(k)); }
   get movable() { return [...Object.keys(this.home), ...this.R.wall.filter(w => w.id !== 'wall_socket').map(w => '|' + w.id)]; }
-  get storage() { return this.movable.filter(k => !this.has(k)).map(key => { const id = key[0] === '|' ? key.slice(1) : this.home[key].id, r = roleOf(id); return { key, name: this.items[id].name, role: r === 'cat' ? null : r, img: this.sprites[id].img }; }); }
+  get storage() { return this.movable.filter(k => !this.has(k)).map(key => { const id = key[0] === '|' ? key.slice(1) : this.home[key].id, r = roleOf(id); return { key, name: this.items[id].name, role: r === 'cat' || r === 'slot' ? null : r, img: this.sprites[id].img }; }); }
   changed() { this.selected = null; this.dirty = true; this.hooks.onSelect && this.hooks.onSelect(null); this.hooks.onLayout(); }
   putAway(key = this.selected) { if (!key || !this.movable.includes(key)) return false; this.stored[key] = 1; this.changed(); return true; }
   clearRoom() { for (const k of this.movable) this.stored[k] = 1; this.changed(); }
@@ -155,7 +155,7 @@ export class IsoRoom {
       : Array.from({ length: 16 }, (_, i) => { const a = gr.shape === 'flat' ? w / 2 : gr.base * w / 2, b = gr.shape === 'flat' ? h / 2 : a * SLOPE, t = i * Math.PI / 8; return [at[0] + a * Math.cos(t), at[1] + b * Math.sin(t)]; });
     return { x: at[0] - fx * w, y: at[1] - fy * h, w, h, at, out };
   }
-  settle(f) { const b = this.box(f), [dx, dy] = keepInside(b.out), [u, v] = unproject(b.at[0] + dx, b.at[1] + dy); return { ...f, u, v }; }
+  settle(f) { const b = this.box(f), [dx, dy] = this.R.outline ? keepInside(b.out, 6, 3, this.R.outline) : keepInside(b.out), [u, v] = unproject(b.at[0] + dx, b.at[1] + dy); return { ...f, u, v }; }
   area(f) { const p = this.box(f).out.map(q => unproject(...q)), u = p.map(q => q[0]), v = p.map(q => q[1]); return [Math.min(...u), Math.min(...v), Math.max(...u), Math.max(...v)]; }
   clash(f, all = this.keys.map(k => this.spot(k))) {     // насколько вещь стоит внутри других, доля меньшей из двух
     const free = id => /^(rug|chair)_/.test(id); if (free(f.id)) return 0;
@@ -167,6 +167,10 @@ export class IsoRoom {
     }
     return worst;
   }
+  // ---------- слоты под фермы ----------
+  get slots() { return this.R.floor.filter(f => /^bay/.test(f.id)).map(f => f.key); }
+  rigOn(key) { const n = this.slots.indexOf(key), on = this.state.rigs[this.name]; return n >= 0 && on && on[key] ? this.R.rig[n % this.R.rig.length] : null; }
+  topsOf(key) { const id = this.rigOn(key), t = this.R.top.filter(q => q.on === key); return id ? [...t, { on: key, id, du: 0, dv: 0, z: .045, scale: this.R.rig_scale || 1, foot: true }] : t; }
   syncItems() { this.dirty = true; }
   resetLayout() { this.state.places[this.name] = {}; this.state.stored[this.name] = {}; this.changed(); }
   rotateSelected() {
@@ -184,11 +188,11 @@ export class IsoRoom {
     this.dirty = false; const R = this.R, ops = [], things = [], topH = (id, b) => (b.h - b.w * SLOPE) / (AZ * M); this.hits = []; this.glows = []; this.cat = null;
     for (const w of R.wall) {
       if (!this.has('|' + w.id)) continue;
-      const it = this.items[w.id], s = this.sprites[w.id], ww = Math.round(it.width * w.scale), hh = ww * s.ratio / .866, drop = ww * SLOPE, L = w.side === 'left';
+      const it = this.items[w.id], s = this.sprites[w.id], iso = it.iso, ww = Math.round(it.width * w.scale), hh = ww * s.ratio / (iso ? 1 : .866), drop = iso ? 0 : ww * SLOPE, L = w.side === 'left';
       const x = CX + (L ? -1 : 1) * w.along * AX * M - ww / 2, y = CY + w.along * AY * M - w.height * AZ * M - (hh + drop) / 2;
-      const skew = (g, fn) => { g.save(); g.transform(1, L ? -SLOPE : SLOPE, 0, 1, x, y + (L ? drop : 0)); fn(); g.restore(); };
+      const skew = (g, fn) => { g.save(); g.transform(1, iso ? 0 : L ? -SLOPE : SLOPE, 0, 1, x, y + (L ? drop : 0)); fn(); g.restore(); };
       ops.push(g => { skew(g, () => drawPad(g, s.soft, 4, 5, ww, hh)); skew(g, () => g.drawImage(s.img, 0, 0, ww, hh)); });
-      if (w.id !== 'wall_socket') this.hits.push({ key: '|' + w.id, id: w.id, s, x, y, w: ww, h: hh, tilt: L ? -SLOPE : SLOPE, drop: L ? drop : 0 });
+      if (w.id !== 'wall_socket') this.hits.push({ key: '|' + w.id, id: w.id, s, x, y, w: ww, h: hh, tilt: iso ? 0 : L ? -SLOPE : SLOPE, drop: L ? drop : 0 });
       if (s.glow) this.glows.push({ role: null, draw: g => skew(g, () => drawPad(g, s.glow, 0, 0, ww, hh)) });
     }
     const list = this.keys.map(k => { const f = this.spot(k); return { f, b: this.box(f) }; })
@@ -201,21 +205,21 @@ export class IsoRoom {
       if (/^cat_/.test(f.id)) { this.cat = { at: ops.length, body, x: b.x + b.w / 2, y: b.y + b.h, top: b.y }; } else ops.push(body);
       this.hits.push({ key: f.key, id: f.id, s, x: b.x, y: b.y, w: b.w, h: b.h, flip: f.flip });
       if (s.glow) this.glows.push({ role: roleOf(f.id), draw: g => mirror(g, f.flip, b.x, b.w, () => drawPad(g, s.glow, b.x, b.y, b.w, b.h)) });
-      const uv = b.out.map(q => unproject(...q)), zt = /^desk/.test(f.id) ? .775 : /^(stand|rig|miner|shelf)/.test(f.id) ? topH(f.id, b) : /^bed/.test(f.id) ? .5 : 9;
+      const uv = b.out.map(q => unproject(...q)), zt = /^desk/.test(f.id) ? .775 : /^(stand|rig|miner|shelf|bay|box|car|workbench)/.test(f.id) ? topH(f.id, b) : /^bed/.test(f.id) ? .5 : 9;
       if (!/^rug_/.test(f.id)) things.push({ k: f.key, box: [Math.max(...uv.map(q => q[0])), Math.max(...uv.map(q => q[1])), zt], draw: body, r: [b.x, b.y, b.w, b.h] });
-      for (const t of R.top) if (t.on === f.key) {
+      for (const t of this.topsOf(f.key)) {
         const q = this.items[t.id], ts = this.sprites[t.id], w = q.width * t.scale, h = w * ts.ratio, z = t.z || topH(f.id, b), swap = f.flip !== this.home[f.key].flip, u = f.u + (swap ? t.dv : t.du), v = f.v + (swap ? t.du : t.dv);
-        const p = project(u, v, z), x = p[0] - w / 2, y = p[1] - h + w * .25, a = w / 2 / M * .9, tb = cut(ts, x, y, w, h, false);
+        const p = project(u, v, z), x = p[0] - w / 2, y = t.foot ? p[1] - h * q.ground.foot[1] : p[1] - h + w * .25, a = w / 2 / M * .9, tb = cut(ts, x, y, w, h, false);
         ops.push(g => drawPad(g, ts.soft, x + 2, y + 2, w, h));
         if (/^cat_/.test(t.id)) { this.cat = { at: ops.length, body: tb, x: x + w / 2, y: y + h, top: y }; } else ops.push(tb);
         this.hits.push({ key: f.key, id: t.id, s: ts, x, y, w, h, flip: false });
-        if (ts.glow) this.glows.push({ role: null, draw: g => drawPad(g, ts.glow, x, y, w, h) });
+        if (ts.glow) this.glows.push({ role: roleOf(t.id), draw: g => drawPad(g, ts.glow, x, y, w, h) });
         things.push({ k: f.key + '/' + t.id, box: [u + a, v + a, 9], draw: tb, r: [x, y, w, h] });
       }
     }
     const paint = (c, part, bg) => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(K, 0, 0, K, 0, -TOP * K); g.imageSmoothingQuality = 'high'; if (bg) g.drawImage(this.empty, 0, 0, W, H); part.forEach(o => o(g)); };
     const at = this.cat ? this.cat.at : ops.length;
-    paint(this.back, ops.slice(0, at), true); paint(this.front, ops.slice(at), false); if (!(this.ptr && this.ptr.moved && this.n++ % 3)) this.cables(things);
+    paint(this.back, ops.slice(0, at), true); paint(this.front, ops.slice(at), false); this.holo(things); if (!(this.ptr && this.ptr.moved && this.n++ % 3)) this.cables(things);
   }
 
   /** Конец провода едет вместе с вещью; середина плавно догоняет. */
@@ -283,13 +287,14 @@ export class IsoRoom {
     g.setTransform(k, 0, 0, k, this.cv.width / 2 - this.cam[0] * k, this.cv.height / 2 - this.cam[1] * k); g.imageSmoothingQuality = 'high';
     g.drawImage(this.empty, 0, 0, W, H); g.drawImage(this.back, ...box);
     if (this.cat) { const q = 1 + .013 * Math.sin(t * 1.9); g.save(); g.translate(0, this.cat.y); g.scale(1, q); g.translate(0, -this.cat.y); this.cat.body(g); g.restore(); }
-    g.drawImage(this.front, ...box); g.drawImage(this.wires, ...box);
+    g.drawImage(this.front, ...box); g.drawImage(this.wires, ...box); if (this.fore) g.drawImage(this.fore, ...box);
+    if (this.mode === 'play') { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = .8 + .2 * Math.sin(t * 2.2); g.drawImage(this.holos, ...box); g.restore(); }
     g.globalCompositeOperation = 'screen';
     if (this.roomGlow) { g.globalAlpha = .75; g.drawImage(this.roomGlow.img, 0, 0, W, H); }
     this.glows.forEach((o, i) => { g.globalAlpha = o.role === 'miner' ? .8 + .2 * Math.sin(t * 5 + i) : o.role === 'pc' ? .72 + .06 * Math.sin(t * 2.3 + i) + (Math.sin(t * 13) > .97 ? -.12 : 0) : .75; o.draw(g); });
     for (const l of this.R.lights) { const [x, y] = project(...l.at), r = l.radius * 1.5, q = g.createRadialGradient(0, 0, 0, 0, 0, r), c = l.color.join(); q.addColorStop(0, `rgba(${c},${l.power})`); q.addColorStop(.5, `rgba(${c},${l.power * .55})`); q.addColorStop(1, `rgba(${c},0)`); g.globalAlpha = 1; g.save(); g.translate(x, y); g.scale(1, .7); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    for (const [y0, y1] of [[455, 330], [1445, 1530]]) {        // фон плавно уходит в ровный цвет, без полос по краю рисунка
+    for (const [y0, y1] of [[455, 330], this.fore ? [1525, 1600] : [1445, 1530]]) {        // фон плавно уходит в ровный цвет, без полос по краю рисунка
       const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, 'rgba(27,40,54,0)'); q.addColorStop(1, 'rgb(27,40,54)');
       g.fillStyle = q; y1 < y0 ? g.fillRect(0, 0, W, y0) : g.fillRect(0, y0, W, H - y0);
     }
@@ -304,19 +309,37 @@ export class IsoRoom {
     this.placeBubbles();
   }
 
+  /** Голубая голограмма над пустым слотом: рисуется один раз, ближние вещи её закрывают. */
+  holo(order) {
+    const out = this.holos.getContext('2d'), g = this.tmp.getContext('2d'); out.setTransform(1, 0, 0, 1, 0, 0); out.clearRect(0, 0, this.holos.width, this.holos.height);
+    for (const key of this.slots) {
+      if (!this.has(key) || this.rigOn(key)) continue;
+      const f = this.spot(key), b = this.box(f), r = this.items[f.id].width / (4 * AX * M) * .56, c = [[-r, -r], [r, -r], [r, r], [-r, r]].map(([a, d]) => [f.u + a, f.v + d]);
+      const X = Math.floor((b.x - 6) * K), Y = Math.floor((b.y - 80 - TOP) * K); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 512, 512); g.setTransform(K, 0, 0, K, -X, -TOP * K - Y);
+      for (const [p, q, a] of [[c[0], c[1], .16], [c[3], c[0], .16], [c[1], c[2], .26], [c[2], c[3], .26]]) {
+        const A = project(...p, .05), B = project(...q, .05), C = project(...q, .5), D = project(...p, .5), l = g.createLinearGradient(0, (A[1] + B[1]) / 2, 0, (C[1] + D[1]) / 2);
+        l.addColorStop(0, `rgba(90,215,255,${a * 1.6})`); l.addColorStop(1, 'rgba(90,215,255,0)'); g.fillStyle = l; g.beginPath(); [A, B, C, D].forEach((e, n) => g[n ? 'lineTo' : 'moveTo'](...e)); g.fill();
+        g.strokeStyle = l; g.lineWidth = 1.6; g.beginPath(); g.moveTo(...D); g.lineTo(...A); g.stroke(); g.strokeStyle = 'rgba(150,235,255,.75)'; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke();
+      }
+      g.globalCompositeOperation = 'destination-out'; order.slice(order.findIndex(t => t.k === key) + 1).forEach(t => t.draw(g));
+      g.globalCompositeOperation = 'source-over'; out.drawImage(this.tmp, X, Y);
+    }
+  }
+
   // ---------- плашки ----------
   makeBubbles() {
     Object.values(this.bubbles).forEach(b => b.el.remove()); this.bubbles = {};
-    for (const f of [...this.R.floor].reverse()) {
-      const role = roleOf(f.id); if (!role || role === 'cat' || this.bubbles[role]) continue;
-      const el = document.createElement('div'); el.className = 'bubble'; const i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('span'); el.append(i, b, s); this.cv.parentElement.append(el);
+    for (const f of [...[...this.R.floor].reverse(), ...this.R.wall]) {
+      const kind = roleOf(f.id), role = kind === 'slot' ? 'slot:' + f.key : kind; if (!role || role === 'cat' || this.bubbles[role]) continue;
+      const el = document.createElement('div'); el.className = kind === 'slot' ? 'bubble slot' : 'bubble'; const i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('span'); el.append(i, b, s); this.cv.parentElement.append(el);
       this.bubbles[role] = { el, b, s };
     }
   }
   placeBubbles() {
     for (const [role, q] of Object.entries(this.bubbles)) {
-      const at = this.R.floor.filter(f => roleOf(f.id) === role && this.has(f.key)).pop(), show = this.mode === 'play' && at; q.el.style.opacity = show ? 1 : 0; if (!show) continue;
-      const d = this.hooks.bubble(role), b = this.box(this.spot(at.key)), [x, y] = this.toScreen(b.x + b.w / 2, b.y + (role === 'bed' ? b.h * .3 : 0));
+      const slot = role.startsWith('slot:') && role.slice(5), pin = !slot && (this.hits || []).find(h => h.key[0] === '|' && roleOf(h.id) === role);
+      const at = slot ? this.has(slot) && !this.rigOn(slot) && { key: slot } : this.R.floor.filter(f => roleOf(f.id) === role && this.has(f.key)).pop() || pin, show = this.mode === 'play' && at; q.el.style.opacity = show ? 1 : 0; if (!show) continue;
+      const d = this.hooks.bubble(slot ? 'slot' : role, slot), b = at === pin ? pin : this.box(this.spot(at.key)), [x, y] = this.toScreen(b.x + b.w / 2, b.y + (role === 'bed' ? b.h * .3 : slot ? b.h * .22 : 0));
       if (q.b.textContent !== d.l1) q.b.textContent = d.l1; if (q.s.textContent !== d.l2) q.s.textContent = d.l2; q.el.classList.toggle('hot', !!d.hot);
       q.el.style.transform = `translate(${x}px,${y - 8}px) translate(-50%,-100%)`;
     }
@@ -361,7 +384,7 @@ export class IsoRoom {
       if (e.type === 'pointercancel') { undo(p); return; }
       if (p.drag && p.moved) { if (p.bad) { undo(p); this.hooks.onBlocked && this.hooks.onBlocked(); } else this.hooks.onLayout(); this.dirty = true; }
       else if (!p.moved) {
-        if (this.mode === 'play') { const r = p.hit && (roleOf(p.hit.id) || roleOf((this.home[p.hit.key] || p.hit).id)); if (r) this.hooks.onTap(r); }
+        if (this.mode === 'play') { const r = p.hit && (roleOf(p.hit.id) || roleOf((this.home[p.hit.key] || p.hit).id)); if (r) this.hooks.onTap(r === 'slot' && this.rigOn(p.hit.key) ? 'miner' : r, p.hit.key); }
         else if (!p.hit) { this.selected = null; this.hooks.onSelect && this.hooks.onSelect(null); }
       }
     };

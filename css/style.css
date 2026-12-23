@@ -177,3 +177,6 @@ button:disabled { opacity: .35; cursor: default; }
 .store-row .btn { height: 36px; padding: 0 12px; font-size: 12px; flex: none; }
 #arrange-tools button { padding: 9px 14px; }
 .store-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .store-top .btn { height: 42px; padding: 0 8px; font-size: 12.5px; }
+.bubble.slot { border-color: #57d6ff; }
+.card.car img { display: block; height: 120px; margin: 0 auto 8px; object-fit: contain; }
+.bubble.slot { padding: 3px 8px; } .bubble.slot b { font-size: 10px; color: #bfefff; } .bubble.slot.hot b { color: #8ff0c0; } .bubble.slot span { display: none; }

@@ -40,7 +40,7 @@ def test_cables_connect_two_things_and_lie_on_the_floor(room):
 @pytest.mark.parametrize("room", list(DATA["rooms"]))
 def test_no_thing_sticks_out_of_the_room(room):
     st = DATA["rooms"][room]; out = Image.new("L", (1080, 1500), 255)
-    ImageDraw.Draw(out).polygon([(540, 468), (978, 738), (978, 1175), (541, 1428), (102, 1175), (102, 738)], fill=0)
+    ImageDraw.Draw(out).polygon([(540, 468), (978, 738), (978, 1175), (541, 1428), (102, 1175), (102, 738)] if "outline" not in st else [(540, 635), (974, 899), *map(tuple, st["outline"][1:]), (106, 899)], fill=0)
     spots = {f["key"]: f for f in st["floor"]}
     for f in st["floor"]:
         it = ITEMS[f["id"]]; im = Image.open(ROOMS / it["image"]).convert("RGBA"); im = im.transpose(Image.FLIP_LEFT_RIGHT) if f["flip"] else im

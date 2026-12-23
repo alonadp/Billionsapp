@@ -24,6 +24,9 @@ export const CONFIG = {
     levels: { miner: 1, bed: 1, kitchen: 1, pc: 1 },
   },
 
+  // Фермы в слотах: каждая добавляет долю к доходу и вместимости буфера
+  slots: { boost: 0.5, base: 150, growth: 1.6 },
+
   // Попытки для игр на ПК
   attempts: {
     baseCooldownMin: 60,   // 1 попытка в 60 минут (до влияния кровати)
