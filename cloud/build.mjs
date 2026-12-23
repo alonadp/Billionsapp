@@ -11,6 +11,7 @@ const saved = path.join(here, '.tgcloud', 'credentials');
 const token = process.env.TGCLOUD_TOKEN || (fs.existsSync(saved) ? JSON.parse(fs.readFileSync(saved, 'utf8')).token : '');
 const app = (/^(app\d+):/.exec(token) || [])[1];
 if (!app) { console.error('Сначала привяжите бота: npx tgcloud login'); process.exit(1); }
+fs.mkdirSync(path.join(here, 'tgcloud/lib'), { recursive: true });      // git не хранит пустые папки
 fs.writeFileSync(path.join(here, 'tgcloud/lib/app.js'), `export const APP_URL = 'https://${app}.tgcloud.ai/';\n`);
 
 fs.rmSync(dist, { recursive: true, force: true });
