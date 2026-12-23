@@ -7,7 +7,7 @@
 const pow = Math.pow;
 
 export const CONFIG = {
-  saveKey: 'billions.coderRoom.v1',
+  saveKey: 'steelrock.v1',
   autosaveMs: 5000,
   tickMs: 250,
   maxOfflineSec: 7 * 24 * 3600,   // сколько реального времени засчитывать при возврате
@@ -36,7 +36,7 @@ export const CONFIG = {
   // ----------------------------------------------------------
   items: {
     miner: {
-      name: 'Майнинг-ферма', icon: '',
+      name: 'Ферма', icon: '',
       desc: 'Видеокарты на ящиках генерируют монеты в буфер. Не забывай забирать!',
       maxLevel: 10,
       size: { w: 2, d: 2 }, height: 62,
@@ -56,7 +56,7 @@ export const CONFIG = {
       extraAttempts: l => Math.floor((l - 1) / 3),       // +1 к запасу каждые 3 уровня
     },
     kitchen: {
-      name: 'Кухня', icon: '',
+      name: 'Запасы еды', icon: '',
       desc: 'Еда держит персонажа сытым. Голодный — медленнее восстанавливает попытки.',
       maxLevel: 10,
       size: { w: 2, d: 2 }, height: 104,

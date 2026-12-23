@@ -1,0 +1,7 @@
+{
+  "name": "steelrock-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "deploy": "node build.mjs && tgcloud push" },
+  "devDependencies": { "@tgcloud/cli": "0.3.0" }
+}

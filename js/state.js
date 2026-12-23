@@ -19,7 +19,8 @@ export function createState() {
     attemptProgress: 0,
     levels: { ...S.levels },
     layout: defaultLayout(),
-    layers: {},                 // смещения/зеркало предметов в слоёной комнате {id:{dx,dy,flip}}
+    room: 'coder',              // открытая комната
+    places: {},                 // расстановка {комната:{вещь:{u,v,flip}}}, метры по полу
     pendingReward: 0,           // награда мини-игры, ещё не забранная
     lastTs: Date.now(),         // момент последнего пересчёта (для офлайн-прогресса)
   };
@@ -63,8 +64,11 @@ export function loadState() {
       }
     }
     if (!layoutValid(base.layout)) base.layout = defaultLayout();
-    if (s.layers && typeof s.layers === 'object') {
-      for (const [id, o] of Object.entries(s.layers)) if (CONFIG.items[id] && o && isFinite(o.dx) && isFinite(o.dy)) base.layers[id] = { dx: o.dx, dy: o.dy, flip: o.flip ? 1 : 0 };
+    if (typeof s.room === 'string') base.room = s.room;
+    if (s.places && typeof s.places === 'object') for (const [room, all] of Object.entries(s.places)) {
+      if (!all || typeof all !== 'object') continue;
+      base.places[room] = {};
+      for (const [key, o] of Object.entries(all)) if (o && Number.isFinite(o.u) && Number.isFinite(o.v)) base.places[room][key] = { u: Math.min(4, Math.max(0, o.u)), v: Math.min(4, Math.max(0, o.v)), flip: o.flip ? 1 : 0 };
     }
   } catch (e) { console.warn('save load failed', e); }
   return base;

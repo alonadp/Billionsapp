@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadState, saveState, resetSave, catchUp, defaultLayout } from './state.js';
+import { loadState, saveState, resetSave, catchUp } from './state.js';
 import * as L from './logic.js';
 import { createRoom } from './roomfactory.js';
 import { GAMES } from './minigames/index.js';
@@ -10,7 +10,7 @@ import { $, h, fmt, fmtTime, toast, haptic, openSheet, closeSheet, updateSheet, 
 // ---- Telegram Mini App ----
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
-  try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0b1220'); tg.setBackgroundColor && tg.setBackgroundColor('#0b1220'); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) { /* ignore */ }
+  try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#1b2836'); tg.setBackgroundColor && tg.setBackgroundColor('#1b2836'); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) { /* ignore */ }
 }
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
@@ -61,43 +61,58 @@ const ctx = {
 function bubble(id) {
   const l = state.levels[id], it = CONFIG.items[id], maxed = l >= it.maxLevel;
   const canUp = !maxed && state.balance >= L.upgradeCost(id, l);
-  const l1 = maxed ? `Ур. ${l} · MAX` : canUp ? `Ур. ${l} → ${l + 1}` : `Ур. ${l}`;
-  let l2 = 'ТАП', hot = canUp;
-  if (id === 'miner') { const n = Math.floor(state.buffer); l2 = n >= 1 ? `забрать +${n}` : 'буфер пуст'; hot = hot || n >= Math.max(1, L.derive(state).bufferCap * 0.8); }
-  if (id === 'bed') { const d = L.derive(state); l2 = `попытки ${state.attempts}/${d.maxAttempts}`; }
-  if (id === 'kitchen') { l2 = `сытость ${Math.round(state.satiety)}%`; hot = hot || state.satiety < 30; }
-  if (id === 'pc') { l2 = state.attempts > 0 ? `играть · ${state.attempts}/${L.derive(state).maxAttempts}` : 'нет попыток'; hot = hot || state.attempts > 0; }
+  const l1 = maxed ? `Ур. ${l} · MAX` : canUp ? `Ур. ${l} ↑` : `Ур. ${l}`;
+  let l2 = 'ТАП', hot = false;
+  if (id === 'miner') { const n = Math.floor(state.buffer); l2 = n >= 1 ? `Забрать +${n}` : `+${Math.round(L.derive(state).incomePerHour)} монет/час`; hot = hot || n >= Math.max(1, L.derive(state).bufferCap * 0.8); }
+  if (id === 'bed') l2 = 'Отдых';
+  if (id === 'kitchen') { l2 = `Сытость ${Math.round(state.satiety)}%`; hot = hot || state.satiety < 30; }
+  if (id === 'pc') { l2 = state.attempts > 0 ? `Играть ${state.attempts}/${L.derive(state).maxAttempts}` : 'Нет попыток'; hot = hot || state.attempts > 0; }
   return { l1, l2, hot };
 }
 
-const room = await createRoom($('#scene'), state, {
-  onTap(id) { haptic('light'); openItemSheet(id, ctx); },
+let room;
+try { room = await createRoom($('#scene'), state, {
+  onTap(id) { haptic('light'); if (id === 'cat') toast('Мур-р-р'); else openItemSheet(id, ctx); },
+  onLoad(p) { el('load').hidden = p >= 1; el('load-bar').style.width = p * 100 + '%'; },
   bubble,
   onLayout() { persist(); updateArrangeButtons(); },
   onSelect() { updateArrangeButtons(); },
-  onBlocked() { toast('Сюда нельзя', 'bad'); haptic('error'); },
-});
+  onBlocked() { toast('Сюда нельзя: место занято', 'bad'); haptic('error'); },
+}); } catch (e) { el('load-text').textContent = 'Не загрузилось. Закройте и откройте игру ещё раз.'; throw e; }
 
 // ---- Режимы ----
 function setMode(m) {
   closeSheet();
   room.setMode(m);
   document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-  el('arrange-tools').hidden = m !== 'arrange';
+  el('arrange-tools').hidden = m !== 'arrange'; el('rooms').hidden = m === 'arrange';
   el('hint').textContent = m === 'arrange'
     ? 'Перетащи предмет, чтобы переставить. Тап — выбрать, затем «Повернуть».'
     : 'Тапни по предмету. Свайпом двигай камеру.';
   updateArrangeButtons();
 }
-function updateArrangeButtons() { el('btn-rotate').disabled = !room.selected; }
+function updateArrangeButtons() { el('btn-rotate').disabled = !(room && room.selected); }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 el('btn-rotate').addEventListener('click', () => {
   if (!room.rotateSelected()) toast('Не удаётся повернуть — нет места', 'bad');
   else haptic('light');
 });
 el('btn-reset-layout').addEventListener('click', () => {
-  state.layout = defaultLayout(); state.layers = {}; room.selected = null; room.syncItems(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
+  room.resetLayout(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
 });
+
+// ---- Комнаты ----
+const tabs = el('rooms');
+for (const r of room.rooms) tabs.append(h('button', { 'data-room': r.id, onclick: () => goRoom(r.id) }, r.title));
+tabs.append(h('button', { class: 'soon', onclick: () => toast('Гараж скоро откроется') }, 'Гараж'));
+const markRoom = id => tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.room === id));
+async function goRoom(id) {
+  if (id === room.name) return;
+  haptic('light'); closeSheet(); markRoom(id);
+  try { await room.setRoom(id); } catch (e) { el('load').hidden = true; toast('Комната не загрузилась, проверьте интернет', 'bad'); }
+  markRoom(room.name);
+}
+markRoom(room.name);
 
 // ---- Мини-игры ----
 function startGame(gid) {

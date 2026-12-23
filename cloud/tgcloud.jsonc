@@ -1,0 +1,4 @@
+{
+  // Файлы мини-аппа собирает build.mjs; выкладка: deploy/steelrock.sh
+  "static": { "source": "dist" }
+}

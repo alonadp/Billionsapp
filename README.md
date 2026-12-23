@@ -1,4 +1,4 @@
-# Billions — комната кодера (Telegram Mini App, прототип)
+# SteelRock (Telegram Mini App, прототип)
 
 Чистый HTML5/CSS/JS (ES-модули, без сборки). Запуск: `python3 -m http.server` и открыть `index.html`
 (для отладки: `?debug` — читы в меню ⚙). В Telegram подключается через `telegram-web-app.js`.
@@ -8,7 +8,8 @@
 - `js/state.js` — состояние, localStorage, пересчёт по реальному времени (`catchUp`).
 - `js/logic.js` — расчёты (`derive`, `advance`) и действия (забрать, улучшить, покормить).
 - `js/sprites.js` — модели предметов из боксов (цвета, светящиеся грани, неоновые полосы).
-- `js/room3d.js` — 3D-сцена на Three.js (неоновый low-poly + bloom): камера с границами, тапы, режим «Расстановка».
+- `js/isoroom.js` — рисованные комнаты слоями (сейчас в игре); выкладка: `deploy/steelrock.sh`.
+- `js/room3d.js` — старая 3D-сцена на Three.js, не используется (неоновый low-poly + bloom): камера с границами, тапы, режим «Расстановка».
 - `vendor/three` — Three.js (MIT), подключён через import map, сборка не нужна.
 - `js/sheets.js`, `js/ui.js` — окна действий и UI-хелперы.
 - `js/minigames/*` — оболочка (`runner.js`) и 4 игры: `packet`, `port`, `pulse`, `bugs`.
