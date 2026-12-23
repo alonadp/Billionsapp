@@ -58,6 +58,7 @@ for i in items:
     n=i['id']; i.pop('kind',None); i.pop('stars',None); k=SPEC.get(n) or (None if n in('chair_garage','cat_garage') else kindof(n))
     if k: r=RAR.get(n) or i['rarity']; i['rarity']=r; i['kind']=k; i['stars']=dict(zip(('common','rare','legendary'),next(q for q in KINDS if q[0]==k)[2:]))[r]
 next(i for i in items if i['id']=='bay_room')['width']=165
+next(i for i in items if i['id']=='desk_garage')['width']=267      # в магазине, значит в игре мельче в 1,5 раза: на сцене 178
 L['items']=items; I={i['id']:i for i in items}; L['kinds']=[dict(id=k,title=t) for k,t,*_ in KINDS]
 LOOK=[('warm','Светлая штукатурка','Тёплый орех',0,0),('white','Белая краска','Шахматная плитка',25,40),('loft','Кирпич','Бетон',60,45),('sage','Зелёная с панелями','Паркет ёлочкой',80,90),('neon','Неоновая','Фиолетовые доски',150,120),('gold','Чёрный мрамор','Мрамор с золотом',350,300)]
 L['looks']=dict(wall=[dict(id=n,name=a,stars=x,image=f'shell/wall_{n}.webp') for n,a,_,x,_2 in LOOK],floor=[dict(id=n,name=b,stars=y,image=f'shell/floor_{n}.webp') for n,_,b,_1,y in LOOK])

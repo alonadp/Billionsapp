@@ -36,3 +36,12 @@ def test_studio_is_furnished_and_everything_has_variants():
 
 def test_bot_sends_garage_pictures():
     assert {"garage.jpg", "garage_sport.jpg"} <= {p.name for p, _ in news.pictures()}
+
+
+def test_garage_things_keep_their_size_when_they_are_in_the_shop():
+    for f in DATA["rooms"]["garage"]["floor"]:
+        it = ITEMS[f["id"]]
+        if f["id"] == "desk_garage":
+            assert "kind" in it and round(it["width"] * 2 / 3) == 178
+        else:
+            assert "kind" not in it, f["id"]
