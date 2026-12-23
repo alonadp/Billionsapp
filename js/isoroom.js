@@ -122,6 +122,32 @@ export class IsoRoom {
 
   // ---------- расстановка ----------
   get places() { const p = this.state.places; return p[this.name] || (p[this.name] = {}); }
+  // ---------- склад ----------
+  get stored() { const p = this.state.stored; return p[this.name] || (p[this.name] = {}); }
+  /** Ключ вещи на стене: '|плакат'. Розетка часть комнаты, её не убирают. */
+  has(key) { return !this.stored[key]; }
+  get keys() { return Object.keys(this.home).filter(k => this.has(k)); }
+  get movable() { return [...Object.keys(this.home), ...this.R.wall.filter(w => w.id !== 'wall_socket').map(w => '|' + w.id)]; }
+  get storage() { return this.movable.filter(k => !this.has(k)).map(key => { const id = key[0] === '|' ? key.slice(1) : this.home[key].id, r = roleOf(id); return { key, name: this.items[id].name, role: r === 'cat' ? null : r, img: this.sprites[id].img }; }); }
+  changed() { this.selected = null; this.dirty = true; this.hooks.onSelect && this.hooks.onSelect(null); this.hooks.onLayout(); }
+  putAway(key = this.selected) { if (!key || !this.movable.includes(key)) return false; this.stored[key] = 1; this.changed(); return true; }
+  clearRoom() { for (const k of this.movable) this.stored[k] = 1; this.changed(); }
+  /** Достать со склада: на прежнее место, а если оно занято, на ближайшее свободное. */
+  takeOut(key) {
+    if (this.has(key)) return false;
+    if (key[0] !== '|') {
+      const f = this.spot(key), h = this.home[key], own = f.u === h.u && f.v === h.v ? this.homeClash(key) + .01 : 0;
+      if (this.clash(f) > Math.max(.2, own)) {
+        let best = null, near = 1e9;
+        for (let u = .2; u < 4; u += .2) for (let v = .2; v < 4; v += .2) { const n = this.settle({ ...f, u, v }), d = Math.hypot(n.u - f.u, n.v - f.v); if (d < near && this.clash(n) < .02) { best = n; near = d; } }
+        if (!best) return false;
+        this.places[key] = { u: best.u, v: best.v, flip: best.flip ? 1 : 0 };
+      }
+    }
+    delete this.stored[key]; this.changed(); if (key[0] !== '|') { this.selected = key; this.hooks.onSelect && this.hooks.onSelect(key); } return true;
+  }
+  homeClash(key) { return this.clash(this.home[key], Object.values(this.home)); }
+
   spot(key) { const h = this.home[key], p = this.places[key]; return p ? { id: h.id, key, u: p.u, v: p.v, flip: !!p.flip } : h; }
   box(f) {       // прямоугольник картинки на экране и её опора
     const it = this.items[f.id], w = it.width, h = w * this.sprites[f.id].ratio, gr = it.ground, m = x => (f.flip ? 1 - x : x), at = project(f.u, f.v), fx = m(gr.foot[0]), fy = gr.foot[1];
@@ -131,20 +157,20 @@ export class IsoRoom {
   }
   settle(f) { const b = this.box(f), [dx, dy] = keepInside(b.out), [u, v] = unproject(b.at[0] + dx, b.at[1] + dy); return { ...f, u, v }; }
   area(f) { const p = this.box(f).out.map(q => unproject(...q)), u = p.map(q => q[0]), v = p.map(q => q[1]); return [Math.min(...u), Math.min(...v), Math.max(...u), Math.max(...v)]; }
-  clash(f) {     // насколько вещь стоит внутри других, доля меньшей из двух
+  clash(f, all = this.keys.map(k => this.spot(k))) {     // насколько вещь стоит внутри других, доля меньшей из двух
     const free = id => /^(rug|chair)_/.test(id); if (free(f.id)) return 0;
     const a = this.area(f), S = r => (r[2] - r[0]) * (r[3] - r[1]); let worst = 0;
-    for (const key of Object.keys(this.home)) {
-      const o = this.spot(key); if (key === f.key || free(o.id)) continue;
+    for (const o of all) {
+      if (o.key === f.key || free(o.id)) continue;
       const b = this.area(o), w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
       if (w > 0 && h > 0) worst = Math.max(worst, w * h / Math.min(S(a), S(b)));
     }
     return worst;
   }
   syncItems() { this.dirty = true; }
-  resetLayout() { this.state.places[this.name] = {}; this.selected = null; this.dirty = true; }
+  resetLayout() { this.state.places[this.name] = {}; this.state.stored[this.name] = {}; this.changed(); }
   rotateSelected() {
-    if (!this.selected) return false;
+    if (!this.home[this.selected]) return false;
     const f = this.spot(this.selected), n = this.settle({ ...f, flip: !f.flip });
     if (this.clash(n) > Math.max(.2, this.clash(f) + .01)) return false;
     this.places[f.key] = { u: n.u, v: n.v, flip: n.flip ? 1 : 0 }; this.dirty = true; this.hooks.onLayout(); return true;
@@ -157,13 +183,15 @@ export class IsoRoom {
   compose() {
     this.dirty = false; const R = this.R, ops = [], things = [], topH = (id, b) => (b.h - b.w * SLOPE) / (AZ * M); this.hits = []; this.glows = []; this.cat = null;
     for (const w of R.wall) {
+      if (!this.has('|' + w.id)) continue;
       const it = this.items[w.id], s = this.sprites[w.id], ww = Math.round(it.width * w.scale), hh = ww * s.ratio / .866, drop = ww * SLOPE, L = w.side === 'left';
       const x = CX + (L ? -1 : 1) * w.along * AX * M - ww / 2, y = CY + w.along * AY * M - w.height * AZ * M - (hh + drop) / 2;
       const skew = (g, fn) => { g.save(); g.transform(1, L ? -SLOPE : SLOPE, 0, 1, x, y + (L ? drop : 0)); fn(); g.restore(); };
       ops.push(g => { skew(g, () => drawPad(g, s.soft, 4, 5, ww, hh)); skew(g, () => g.drawImage(s.img, 0, 0, ww, hh)); });
+      if (w.id !== 'wall_socket') this.hits.push({ key: '|' + w.id, id: w.id, s, x, y, w: ww, h: hh, tilt: L ? -SLOPE : SLOPE, drop: L ? drop : 0 });
       if (s.glow) this.glows.push({ role: null, draw: g => skew(g, () => drawPad(g, s.glow, 0, 0, ww, hh)) });
     }
-    const list = Object.keys(this.home).map(k => { const f = this.spot(k); return { f, b: this.box(f) }; })
+    const list = this.keys.map(k => { const f = this.spot(k); return { f, b: this.box(f) }; })
       .sort((p, q) => (/^rug_/.test(p.f.id) ? 0 : 1) - (/^rug_/.test(q.f.id) ? 0 : 1) || p.b.at[1] - q.b.at[1]);
     const mirror = (g, on, x, w, fn) => { g.save(); if (on) { g.translate(2 * x + w, 0); g.scale(-1, 1); } fn(); g.restore(); };
     const cut = (s, x, y, w, h, flip) => g => mirror(g, flip, x, w, () => g.drawImage(s.img, x, y, w, h));
@@ -203,7 +231,9 @@ export class IsoRoom {
   cables(things) {
     const out = this.wires.getContext('2d'), tmp = this.tmp.getContext('2d'), S = this.tiny.getContext('2d', { willReadFrequently: true });
     out.setTransform(1, 0, 0, 1, 0, 0); out.clearRect(0, 0, this.wires.width, this.wires.height); S.drawImage(this.back, 0, 0, 108, 108); S.drawImage(this.front, 0, 0, 108, 108); const lum = S.getImageData(0, 0, 108, 108).data;
+    const owner = id => this.home[id] ? id : (this.R.top.find(t => t.id === id) || {}).on;
     for (const c of this.R.cables) {
+      if ([c.from, c.to].some(id => owner(id) && !this.has(owner(id)))) continue;       // нет вещи, нет и провода
       const line = route(this.bend(c)), n = line.length, at = line.map(p => project(...p)), mine = k => id => id !== undefined && !c.behind.includes(id) && (k === id || k.startsWith(id + '/') || k.endsWith('/' + id));
       const cover = line.map((p, i) => things.filter(t => {
         const b = t.box, z = c.behind.includes(t.k) ? 9 : b[2]; if (!(p[0] < b[0] - .005 && p[1] < b[1] - .005 && p[2] < z - .005)) return false;
@@ -265,7 +295,9 @@ export class IsoRoom {
     }
     if (this.cat) for (let i = 0; i < 3; i++) { const p = (t * .28 + i / 3) % 1; g.globalAlpha = Math.sin(p * Math.PI) * .85; g.fillStyle = '#e8ecff'; g.font = `600 ${11 + 9 * p}px system-ui,sans-serif`; g.fillText('z', this.cat.x + 14 + 18 * p + 4 * Math.sin(p * 9), this.cat.top + 6 - 42 * p); }
     g.globalAlpha = 1;
-    if (this.mode === 'arrange' && this.selected) {       // выбранная вещь: рамка опоры на полу
+    const pic = this.mode === 'arrange' && this.selected && this.selected[0] === '|' && this.hits.find(h => h.key === this.selected);
+    if (pic) { const y = pic.y + pic.drop, d = pic.w * pic.tilt; g.strokeStyle = '#8fe3ff'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(pic.x, y); g.lineTo(pic.x + pic.w, y + d); g.lineTo(pic.x + pic.w, y + d + pic.h); g.lineTo(pic.x, y + pic.h); g.closePath(); g.stroke(); }
+    if (this.mode === 'arrange' && this.home[this.selected]) {       // выбранная вещь: рамка опоры на полу
       const f = this.spot(this.selected), bad = this.ptr && this.ptr.bad, a = this.area(f), q = [[a[0], a[1]], [a[2], a[1]], [a[2], a[3]], [a[0], a[3]]].map(e => project(...e));
       g.strokeStyle = bad ? '#ff5a78' : '#8fe3ff'; g.fillStyle = bad ? 'rgba(255,90,120,.22)' : 'rgba(143,227,255,.16)'; g.lineWidth = 2.5; g.beginPath(); q.forEach((e, i) => g[i ? 'lineTo' : 'moveTo'](...e)); g.closePath(); g.fill(); g.stroke();
     }
@@ -278,13 +310,13 @@ export class IsoRoom {
     for (const f of [...this.R.floor].reverse()) {
       const role = roleOf(f.id); if (!role || role === 'cat' || this.bubbles[role]) continue;
       const el = document.createElement('div'); el.className = 'bubble'; const i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('span'); el.append(i, b, s); this.cv.parentElement.append(el);
-      this.bubbles[role] = { el, b, s, key: f.key };
+      this.bubbles[role] = { el, b, s };
     }
   }
   placeBubbles() {
     for (const [role, q] of Object.entries(this.bubbles)) {
-      const show = this.mode === 'play'; q.el.style.opacity = show ? 1 : 0; if (!show) continue;
-      const d = this.hooks.bubble(role), b = this.box(this.spot(q.key)), [x, y] = this.toScreen(b.x + b.w / 2, b.y + (role === 'bed' ? b.h * .3 : 0));
+      const at = this.R.floor.filter(f => roleOf(f.id) === role && this.has(f.key)).pop(), show = this.mode === 'play' && at; q.el.style.opacity = show ? 1 : 0; if (!show) continue;
+      const d = this.hooks.bubble(role), b = this.box(this.spot(at.key)), [x, y] = this.toScreen(b.x + b.w / 2, b.y + (role === 'bed' ? b.h * .3 : 0));
       if (q.b.textContent !== d.l1) q.b.textContent = d.l1; if (q.s.textContent !== d.l2) q.s.textContent = d.l2; q.el.classList.toggle('hot', !!d.hot);
       q.el.style.transform = `translate(${x}px,${y - 8}px) translate(-50%,-100%)`;
     }
@@ -296,7 +328,7 @@ export class IsoRoom {
     for (const h of [...this.hits].reverse()) for (const r of [0, 9]) {      // сначала точно по рисунку, потом с запасом под палец
       if (r && near) continue;
       for (const [dx, dy] of r ? [[r, 0], [-r, 0], [0, r], [0, -r]] : [[0, 0]]) {
-        let a = (x + dx - h.x) / h.w; const b = (y + dy - h.y) / h.h; if (a < 0 || a >= 1 || b < 0 || b >= 1) continue; if (h.flip) a = 1 - a - 1e-6;
+        let a = (x + dx - h.x) / h.w; const b = (y + dy - h.y - (h.tilt ? h.drop + h.tilt * (x + dx - h.x) : 0)) / h.h; if (a < 0 || a >= 1 || b < 0 || b >= 1) continue; if (h.flip) a = 1 - a - 1e-6;
         const i = ((b * h.s.px.height | 0) * h.s.px.width + (a * h.s.px.width | 0)) * 4 + 3; if (h.s.px.data[i] > 90) { if (!r) return h; near = near || h; }
       }
     }
@@ -311,7 +343,7 @@ export class IsoRoom {
       if (this.ptrs.size === 2) { undo(this.ptr); this.ptr = null; const [d, x, y] = gap(); this.pinch = { d, zoom: this.zoom, at: this.toStage(x, y) }; return; }
       if (this.ptrs.size > 1 || !this.R) return;
       const h = this.hit(...q); this.ptr = { id: e.pointerId, s: q, cam: this.cam.slice(), hit: h, moved: false };
-      if (this.mode === 'arrange' && h) { this.selected = h.key; this.ptr.drag = { ...this.spot(h.key) }; this.ptr.before = this.places[h.key] && { ...this.places[h.key] }; this.ptr.start = this.clash(this.ptr.drag); this.hooks.onSelect && this.hooks.onSelect(h.key); }
+      if (this.mode === 'arrange' && h) { this.selected = h.key; const f = this.home[h.key] && this.spot(h.key); if (f) { this.ptr.drag = { ...f }; this.ptr.before = this.places[h.key] && { ...this.places[h.key] }; this.ptr.start = this.clash(this.ptr.drag); } this.hooks.onSelect && this.hooks.onSelect(h.key); }
     });
     c.addEventListener('pointermove', e => {
       if (!this.ptrs.has(e.pointerId)) return; const q = pos(e); this.ptrs.set(e.pointerId, q);
@@ -329,7 +361,7 @@ export class IsoRoom {
       if (e.type === 'pointercancel') { undo(p); return; }
       if (p.drag && p.moved) { if (p.bad) { undo(p); this.hooks.onBlocked && this.hooks.onBlocked(); } else this.hooks.onLayout(); this.dirty = true; }
       else if (!p.moved) {
-        if (this.mode === 'play') { const r = p.hit && (roleOf(p.hit.id) || roleOf(this.home[p.hit.key].id)); if (r) this.hooks.onTap(r); }
+        if (this.mode === 'play') { const r = p.hit && (roleOf(p.hit.id) || roleOf((this.home[p.hit.key] || p.hit).id)); if (r) this.hooks.onTap(r); }
         else if (!p.hit) { this.selected = null; this.hooks.onSelect && this.hooks.onSelect(null); }
       }
     };

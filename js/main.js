@@ -87,19 +87,42 @@ function setMode(m) {
   document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   el('arrange-tools').hidden = m !== 'arrange'; el('rooms').hidden = m === 'arrange';
   el('hint').textContent = m === 'arrange'
-    ? 'Перетащи предмет, чтобы переставить. Тап — выбрать, затем «Повернуть».'
+    ? 'Перетащи предмет, чтобы переставить. Тап: выбрать вещь.'
     : 'Тапни по предмету. Свайпом двигай камеру.';
   updateArrangeButtons();
 }
-function updateArrangeButtons() { el('btn-rotate').disabled = !(room && room.selected); }
+function updateArrangeButtons() {
+  const key = room && room.selected, n = room ? room.storage.length : 0;
+  el('btn-rotate').disabled = !key || key[0] === '|'; el('btn-away').disabled = !key;
+  el('btn-store').textContent = n ? `Склад · ${n}` : 'Склад';
+}
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 el('btn-rotate').addEventListener('click', () => {
   if (!room.rotateSelected()) toast('Не удаётся повернуть — нет места', 'bad');
   else haptic('light');
 });
-el('btn-reset-layout').addEventListener('click', () => {
-  room.resetLayout(); persist(); updateArrangeButtons(); toast('Расстановка сброшена');
-});
+el('btn-away').addEventListener('click', () => { if (room.putAway()) { haptic('light'); toast('Вещь на складе', 'ok'); } });
+el('btn-store').addEventListener('click', openStorage);
+function openStorage() {
+  openSheet({ title: 'Склад', icon: '', build: body => {
+    const list = h('div', { class: 'store' }), clear = h('button', { class: 'btn', onclick: () => { room.clearRoom(); haptic('light'); draw(); } }, 'Очистить комнату');
+    let sure = false;
+    const back = h('button', { class: 'btn', onclick: () => {
+      if (!sure) { sure = true; back.textContent = 'Точно вернуть?'; return; }
+      room.resetLayout(); closeSheet(); toast('Комната как в начале', 'ok');
+    } }, 'Вернуть как было');
+    const draw = () => {
+      const all = room.storage; clear.disabled = all.length === room.movable.length;
+      list.replaceChildren(...(all.length ? all.map(it => {
+        const pic = h('canvas', { width: 96, height: 96 }), k = Math.min(96 / it.img.width, 96 / it.img.height); pic.getContext('2d').drawImage(it.img, 48 - it.img.width * k / 2, 48 - it.img.height * k / 2, it.img.width * k, it.img.height * k);
+        return h('div', { class: 'store-row' }, pic, h('span', {}, it.name),
+          it.role && h('button', { class: 'btn', onclick: () => openItemSheet(it.role, ctx) }, 'Открыть'),
+          h('button', { class: 'btn primary', onclick: () => { if (room.takeOut(it.key)) { haptic('light'); toast('Вещь снова в комнате', 'ok'); draw(); } else toast('Нет свободного места', 'bad'); } }, 'Поставить'));
+      }) : [h('p', { class: 'desc' }, 'Склад пуст. Выберите вещь в комнате и нажмите «Убрать».')]));
+    };
+    draw(); body.append(h('div', { class: 'store-top' }, clear, back), list);
+  } });
+}
 
 // ---- Комнаты ----
 const tabs = el('rooms');
