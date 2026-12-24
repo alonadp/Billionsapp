@@ -10,7 +10,7 @@ export function createState() {
     room: 'studio',             // открытая комната
     rigs: {},                   // фермы, поставленные в слоты {комната:{слот:1}}
     stored: {},                 // склад {комната:{вещь:1}}
-    places: {},                 // расстановка {комната:{вещь:{u,v,flip} или {side,along,height}}}
+    places: {},                 // расстановка {комната:{вещь:{u,v,flip,back} или {side,along,height}}}
     skins: {},                  // выбранный вариант вещи {комната:{вещь:id}}
     extra: {},                  // вещи из магазина {комната:{ключ:{id,...место}}}
     looks: {},                  // стены и пол {комната:{wall,floor}}
@@ -22,7 +22,7 @@ export function createState() {
 const obj = o => (o && typeof o === 'object' ? o : {});
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 const lim = (v, a, b) => Math.min(b, Math.max(a, v));
-const place = o => !o ? null : Number.isFinite(o.u) && Number.isFinite(o.v) ? { u: lim(o.u, 0, 4.2), v: lim(o.v, 0, 4.2), flip: o.flip ? 1 : 0 }
+const place = o => !o ? null : Number.isFinite(o.u) && Number.isFinite(o.v) ? { u: lim(o.u, 0, 4.2), v: lim(o.v, 0, 4.2), flip: o.flip ? 1 : 0, back: o.back ? 1 : 0 }
   : /^(left|right)$/.test(o.side) && Number.isFinite(o.along) && Number.isFinite(o.height) ? { side: o.side, along: lim(o.along, 0, 4.2), height: lim(o.height, 0, 2.6) } : null;
 /** {комната:{ключ:значение}} с проверкой каждого значения. */
 const table = (src, fn) => Object.fromEntries(Object.entries(obj(src)).map(([room, all]) => [room, Object.fromEntries(Object.entries(obj(all)).map(([k, v]) => [k, fn(v)]).filter(e => e[1]))]));

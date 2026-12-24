@@ -88,8 +88,8 @@ function updateArrangeButtons() {
   el('btn-store').textContent = n ? `Склад · ${n}` : 'Склад';
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-el('btn-rotate').addEventListener('click', () => {
-  if (!room.rotateSelected()) toast('Не удаётся повернуть — нет места', 'bad');
+el('btn-rotate').addEventListener('click', async () => {
+  if (!await room.rotateSelected()) toast('Не удаётся повернуть — нет места', 'bad');
   else haptic('light');
 });
 el('btn-away').addEventListener('click', () => { if (room.putAway()) { haptic('light'); toast('Вещь на складе', 'ok'); } });

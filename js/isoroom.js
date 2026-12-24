@@ -71,6 +71,9 @@ function blurred(src, small, pad, r, pixel) {
 }
 const drawPad = (g, s, x, y, w, h) => g.drawImage(s.img, x - s.pad * w, y - s.pad * w, w * (1 + 2 * s.pad), h + 2 * s.pad * w);
 
+const BACK = '@b';
+/** Место вещи для сохранения. */
+const keep = f => ({ u: f.u, v: f.v, flip: f.flip ? 1 : 0, back: f.back ? 1 : 0 });
 /** Что делает вещь при тапе. */
 export const roleOf = id => /^desk_/.test(id) ? 'pc' : /^bay/.test(id) ? 'slot' : /^car_/.test(id) ? 'car' : /^(power_panel|meter)$/.test(id) ? 'miner' : /^(rig|miner)_/.test(id) ? 'miner' : /^cat_/.test(id) ? 'cat' : null;
 
@@ -87,6 +90,7 @@ export class IsoRoom {
   constructor(cv, state, hooks, base, data) {
     Object.assign(this, { cv, g: cv.getContext('2d'), state, hooks, base, data, mode: 'play', selected: null, active: true, zoom: 1, cam: [CX, 1060], ptrs: new Map(), ptr: null, bubbles: {}, dirty: true, last: 0, n: 0 });
     this.items = Object.fromEntries(data.items.map(i => [i.id, i]));
+    for (const i of data.items) if (i.back) this.items[i.id + BACK] = { ...i, ...i.back };      // вид сзади: та же вещь, другая картинка
     this.back = canvas(SIDE * K, SIDE * K); this.front = canvas(SIDE * K, SIDE * K); this.wires = canvas(SIDE * K, SIDE * K); this.holos = canvas(SIDE * K, SIDE * K); this.tmp = canvas(512, 512);      // провод рисуем кусочками: маленький холст в разы быстрее
      this.tiny = canvas(108, 108);
   }
@@ -96,7 +100,7 @@ export class IsoRoom {
   // ---------- загрузка ----------
   async open(name) {
     const turn = this.turn = (this.turn || 0) + 1, R = this.data.rooms[name], old = [this.name, this.R];
-    const ids = [...new Set([...this.floorOf(name), ...this.wallsOf(name), ...R.top].map(q => q.id).concat(R.rig || []))], n = { all: 0, done: 0 };
+    const ids = [...new Set([...this.floorOf(name), ...this.wallsOf(name), ...R.top].map(q => q.id).concat(R.rig || [], this.floorOf(name).filter(f => (this.part('places', name)[f.key] || f).back && this.items[f.id + BACK]).map(f => f.id + BACK)))], n = { all: 0, done: 0 };
     const get = async u => { n.all++; const i = await loadImg(this.base + u); n.done++; if (this.hooks.onLoad && turn === this.turn) this.hooks.onLoad(n.done / n.all); return i; };
     const shell = {}, made = {}, looks = this.state.looks[name] || {}, find = (part, id) => this.data.looks[part].find(l => l.id === id);
     const [empty, fore] = await Promise.all([R.empty && get(R.empty), R.front && get(R.front),
@@ -116,7 +120,7 @@ export class IsoRoom {
     g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
     const s = { img: c, px: g.getImageData(0, 0, c.width, c.height), ratio: c.height / c.width, shadow, glow: null };
     s.soft = blurred(c, 40, .2, 1, (r_, g_, b, a) => [8, 6, 12, a / 255 * .47]);
-    const neon = it.rarity === 'rare' || /^window_city/.test(id), rig = /^rig_/.test(id), desk = id === 'desk_common', lit = /^(meter|desk_garage|bay|tv_common)/.test(id);
+    const neon = it.rarity === 'rare' || /^window_city/.test(id), rig = /^rig_/.test(id), desk = id === 'desk_common', lit = !id.endsWith(BACK) && /^(meter|desk_garage|bay|tv_common)/.test(id);
     if (neon || rig || desk || lit) s.glow = blurred(c, 64, .4, 4, neon
       ? (r, g2, b, a) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, a < 200 ? 0 : clamp((mx - 140) / 70, 0, 1) * clamp((st - 65) / 60, 0, 1)]; }
       : (r, g2, b, a, y) => { const mx = Math.max(r, g2, b), st = mx - Math.min(r, g2, b); return [r, g2, b, a < 200 || (lit && (g2 < r * 1.15 || b < r * 1.05)) || (rig && y > .55) || (desk && b < r * 1.05) ? 0 : clamp((st - 38) / 40, 0, 1) * clamp((mx - 105) / 50, 0, 1)]; });
@@ -130,7 +134,7 @@ export class IsoRoom {
   part(what, name = this.name) { const p = this.state[what]; return p[name] || (p[name] = {}); }
   skin(name, key, id) { const n = this.part('skins', name)[key], it = this.items[n]; return it && it.kind === this.items[id].kind ? n : id; }
   extras(name) { return Object.entries(this.part('extra', name)).filter(([, e]) => this.items[e.id]).map(([key, e]) => ({ ...e, key })); }
-  floorOf(name) { return [...this.data.rooms[name].floor, ...this.extras(name).filter(e => !e.side).map(e => ({ ...e, flip: !!e.flip }))].map(f => ({ ...f, id: this.skin(name, f.key, f.id) })); }
+  floorOf(name) { return [...this.data.rooms[name].floor, ...this.extras(name).filter(e => !e.side).map(e => ({ ...e, flip: !!e.flip, back: !!e.back }))].map(f => ({ ...f, id: this.skin(name, f.key, f.id) })); }
   wallsOf(name) { const pl = this.part('places', name); return [...this.data.rooms[name].wall.map(w => ({ ...w, key: '|' + (w.key || w.id) })), ...this.extras(name).filter(e => e.side).map(e => ({ ...e, scale: 1 }))].map(w => { const p = pl[w.key]; return { ...w, id: this.skin(name, w.key, w.id), ...(p && p.side ? p : null) }; }); }
   idOf(key) { return key[0] === '|' ? (this.walls.find(w => w.key === key) || {}).id : (this.home[key] || {}).id; }
   kindOf(key) { const it = this.items[this.idOf(key)]; return it && it.kind; }
@@ -145,10 +149,10 @@ export class IsoRoom {
   /** Поставить другой вариант на то же место. Если он больше и мешает, подвинуть рядом. */
   async setSkin(key, id) {
     const name = this.name, was = this.idOf(key); if (!was || this.items[id].kind !== this.items[was].kind) return false;
-    await this.need(id); if (name !== this.name) return false;
+    await this.need(id); if (key[0] !== '|') await this.needBack({ ...this.spot(key), id }); if (name !== this.name) return false;
     if (key[0] !== '|' && this.has(key)) {
       const f = this.spot(key), n = this.settle({ ...f, id }), best = this.clash(n) <= Math.max(.2, this.clash(f) + .05) ? n : this.nearest(n, 1.2);
-      if (!best) return false; this.places[key] = { u: best.u, v: best.v, flip: best.flip ? 1 : 0 };
+      if (!best) return false; this.places[key] = keep(best);
     }
     this.part('skins')[key] = id; this.syncItems(); this.hooks.onLayout(); return true;
   }
@@ -158,14 +162,14 @@ export class IsoRoom {
     const all = this.part('extra'); let n = 1; const wall = it.slot === 'wall', key = () => `${wall ? '|' : ''}${id}+${n}`; while (all[key()]) n++;
     if (wall) { all[key()] = { id, ...this.freeWall(id) }; } else {
       const f = { id, key: key(), u: 2.2, v: 2.2, flip: false }, s = this.settle(f), best = this.clash(s) < .02 ? s : this.nearest(f); if (!best) return false;
-      all[f.key] = { id, u: best.u, v: best.v, flip: best.flip ? 1 : 0 };
+      all[f.key] = { id, ...keep(best) };
     }
     const k = key(); this.syncItems(); this.makeBubbles(); this.hooks.onLayout(); this.selected = k; this.hooks.onSelect && this.hooks.onSelect(k); return true;
   }
   /** Ближайшее свободное место на полу. */
-  nearest(f, far = 9) {
+  nearest(f, far = 9, flips = [f.flip, !f.flip]) {
     let best = null, near = far;
-    for (const flip of [f.flip, !f.flip]) { for (let u = .15; u < 4.1; u += .15) for (let v = .15; v < 4.1; v += .15) { const n = this.settle({ ...f, flip, u, v }), d = Math.hypot(n.u - f.u, n.v - f.v); if (d < near && this.clash(n) < .02) { best = n; near = d; } } if (best) break; }
+    for (const flip of flips) { for (let u = .15; u < 4.1; u += .15) for (let v = .15; v < 4.1; v += .15) { const n = this.settle({ ...f, flip, u, v }), d = Math.hypot(n.u - f.u, n.v - f.v); if (d < near && this.clash(n) < .02) { best = n; near = d; } } if (best) break; }
     return best;
   }
   /** Половины ширины и высоты вещи на стене в единицах комнаты. */
@@ -200,16 +204,19 @@ export class IsoRoom {
       const f = this.spot(key), h = this.home[key], own = f.u === h.u && f.v === h.v ? this.homeClash(key) + .01 : 0;
       if (this.clash(f) > Math.max(.2, own)) {
         const best = this.nearest(f); if (!best) return false;
-        this.places[key] = { u: best.u, v: best.v, flip: best.flip ? 1 : 0 };
+        this.places[key] = keep(best);
       }
     }
     delete this.stored[key]; this.changed(); if (key[0] !== '|') { this.selected = key; this.hooks.onSelect && this.hooks.onSelect(key); } return true;
   }
   homeClash(key) { return this.clash(this.home[key], Object.values(this.home)); }
 
-  spot(key) { const h = this.home[key], p = this.places[key]; return p && Number.isFinite(p.u) ? { id: h.id, key, u: p.u, v: p.v, flip: !!p.flip } : h; }
+  spot(key) { const h = this.home[key], p = this.places[key]; return p && Number.isFinite(p.u) ? { id: h.id, key, u: p.u, v: p.v, flip: !!p.flip, back: !!p.back } : h; }
+  /** Какой картинкой показать вещь: спереди или сзади. */
+  view(f) { return f.back && this.sprites[f.id + BACK] ? f.id + BACK : f.id; }
+  needBack(f) { return f.back && this.items[f.id + BACK] ? this.need(f.id + BACK) : null; }
   box(f) {       // прямоугольник картинки на экране и её опора
-    const it = this.items[f.id], w = this.wide(f.id), h = w * this.sprites[f.id].ratio, gr = it.ground, m = x => (f.flip ? 1 - x : x), at = project(f.u, f.v), fx = m(gr.foot[0]), fy = gr.foot[1];
+    const id = this.view(f), it = this.items[id], w = this.wide(id), h = w * this.sprites[id].ratio, gr = it.ground, m = x => (f.flip ? 1 - x : x), at = project(f.u, f.v), fx = m(gr.foot[0]), fy = gr.foot[1];
     const out = gr.shape === 'box' ? gr.corners.map(([x, y]) => [at[0] + (m(x) - fx) * w, at[1] + (y - fy) * h])
       : Array.from({ length: 16 }, (_, i) => { const a = gr.shape === 'flat' ? w / 2 : gr.base * w / 2, b = gr.shape === 'flat' ? h / 2 : a * SLOPE, t = i * Math.PI / 8; return [at[0] + a * Math.cos(t), at[1] + b * Math.sin(t)]; });
     return { x: at[0] - fx * w, y: at[1] - fy * h, w, h, at, out };
@@ -233,11 +240,20 @@ export class IsoRoom {
   syncItems() { this.home = Object.fromEntries(this.floorOf(this.name).map(f => [f.key, f])); this.walls = this.wallsOf(this.name); this.dirty = true; }
   /** Как в начале. Купленное в магазине не пропадает, а уходит на склад. */
   async resetLayout() { const n = this.name, s = this.state; s.places[n] = {}; s.skins[n] = {}; s.looks[n] = {}; s.stored[n] = Object.fromEntries(Object.keys(this.part('extra')).map(k => [k, 1])); await this.open(n); this.changed(); }
-  rotateSelected() {
-    if (!this.home[this.selected]) return false;
-    const f = this.spot(this.selected), n = this.settle({ ...f, flip: !f.flip });
-    if (this.clash(n) > Math.max(.2, this.clash(f) + .01)) return false;
-    this.places[f.key] = { u: n.u, v: n.v, flip: n.flip ? 1 : 0 }; this.dirty = true; this.hooks.onLayout(); return true;
+  /** Повернуть на четверть круга. Четыре стороны: спереди, сзади и их зеркала. Если вещь упирается, она чуть отъезжает, а если и так тесно, встаёт следующей стороной. */
+  async rotateSelected() {
+    const key = this.selected, name = this.name; if (!this.home[key] || this.turning) return false;
+    const f = this.spot(key), it = this.items[f.id], side = (flip, back) => ({ flip: !!flip, back: !!back });
+    const all = !it.back ? [side(0), side(1)] : it.back.face === 'v' ? [side(0), side(1, 1), side(0, 1), side(1)] : [side(0), side(1), side(0, 1), side(1, 1)];
+    const now = Math.max(0, all.findIndex(q => q.flip === !!f.flip && q.back === !!(f.back && it.back))), limit = Math.max(.2, this.clash(f) + .01);
+    const p = this.pivot, from = p && p.key === key && p.name === name && p.u === f.u && p.v === f.v ? p.home : { u: f.u, v: f.v };      // крутим вокруг места, где вещь стояла до поворотов
+    this.turning = true; try { if (it.back) await this.need(f.id + BACK); } finally { this.turning = false; }
+    if (name !== this.name || this.selected !== key || !this.has(key)) return true;
+    for (let i = 1; i < all.length; i++) {
+      const t = { ...f, ...from, ...all[(now + i) % all.length] }, s = this.settle(t), n = this.clash(s) <= limit ? s : this.nearest(t, .7, [t.flip]);
+      if (n) { this.places[key] = keep(n); this.pivot = { key, name, u: n.u, v: n.v, home: from }; this.dirty = true; this.hooks.onLayout(); return true; }
+    }
+    return false;
   }
   async setRoom(name) { const ok = await this.open(name); if (ok) this.hooks.onLayout(); return ok; }
   setMode(m) { this.mode = m; this.selected = null; }
@@ -260,7 +276,7 @@ export class IsoRoom {
     const mirror = (g, on, x, w, fn) => { g.save(); if (on) { g.translate(2 * x + w, 0); g.scale(-1, 1); } fn(); g.restore(); };
     const cut = (s, x, y, w, h, flip) => g => mirror(g, flip, x, w, () => g.drawImage(s.img, x, y, w, h));
     for (const { f, b } of list) {
-      const it = this.items[f.id], s = this.sprites[f.id], pad = it.shadow.pad * b.w, body = cut(s, b.x, b.y, b.w, b.h, f.flip);
+      const look = this.view(f), it = this.items[look], s = this.sprites[look], pad = it.shadow.pad * b.w, body = cut(s, b.x, b.y, b.w, b.h, f.flip);
       ops.push(g => mirror(g, f.flip, b.x, b.w, () => g.drawImage(s.shadow, b.x - pad, b.y - pad, b.w + 2 * pad, b.h + 2 * pad)));
       if (/^cat_/.test(f.id) && !this.cat) { this.cat = { at: ops.length, body, x: b.x + b.w / 2, y: b.y + b.h, top: b.y }; } else ops.push(body);
       this.hits.push({ key: f.key, id: f.id, s, x: b.x, y: b.y, w: b.w, h: b.h, flip: f.flip });
@@ -268,7 +284,9 @@ export class IsoRoom {
       const uv = b.out.map(q => unproject(...q)), zt = /^desk/.test(f.id) ? .775 * SC : /^(stand|rig|miner|shelf|bay|box|car|workbench|sofa|armchair|kitchen|fridge|dining|coffee|wardrobe)/.test(f.id) ? topH(f.id, b) : /^bed/.test(f.id) ? .5 * SC : 9;
       if (!/^rug_/.test(f.id)) things.push({ k: f.key, box: [Math.max(...uv.map(q => q[0])), Math.max(...uv.map(q => q[1])), zt], draw: body, r: [b.x, b.y, b.w, b.h] });
       for (const t of this.topsOf(f.key)) {
-        const q = this.items[t.id], ts = this.sprites[t.id], w = this.wide(t.id) * t.scale, h = w * ts.ratio, z = t.foot ? t.z : t.z ? t.z * SC : topH(f.id, b), swap = f.flip !== this.home[f.key].flip, u = f.u + (swap ? t.dv : t.du) * SC, v = f.v + (swap ? t.du : t.dv) * SC;
+        const q = this.items[t.id], ts = this.sprites[t.id], w = this.wide(t.id) * t.scale, h = w * ts.ratio, rear = look !== f.id, ride = rear && it.kind === 'sofa', z = t.foot ? t.z : t.z && !ride ? t.z * SC : topH(f.id, b);
+        const swap = f.flip !== this.home[f.key].flip, m = rear ? -SC : SC, A = this.area(f); let u = f.u + (swap ? t.dv : t.du) * m, v = f.v + (swap ? t.du : t.dv) * m;
+        if (ride) f.flip ? v = A[3] - .1 : u = A[2] - .1;          // диван спинкой к нам: кот лежит на спинке
         const p = project(u, v, z), x = p[0] - w / 2, y = t.foot ? p[1] - h * q.ground.foot[1] : p[1] - h + w * .25, a = w / 2 / M * .9, tb = cut(ts, x, y, w, h, false);
         ops.push(g => drawPad(g, ts.soft, x + 2, y + 2, w, h));
         if (/^cat_/.test(t.id) && !this.cat) { this.cat = { at: ops.length, body: tb, x: x + w / 2, y: y + h, top: y }; } else ops.push(tb);
@@ -298,7 +316,7 @@ export class IsoRoom {
   /** Конец провода едет вместе с вещью; середина плавно догоняет. */
   bend(c) {
     const own = id => this.home[id] ? id : (this.R.top.find(t => t.id === id) || {}).on, n = c.line.length;
-    const shift = (id, p) => { const k = own(id); if (!k) return [0, 0]; const h = this.home[k], f = this.spot(k), a = p[0] - h.u, b = p[1] - h.v, sw = f.flip !== h.flip; return [f.u + (sw ? b : a) - p[0], f.v + (sw ? a : b) - p[1]]; };
+    const shift = (id, p) => { const k = own(id); if (!k) return [0, 0]; const h = this.home[k], f = this.spot(k), a = p[0] - h.u, b = p[1] - h.v, sw = f.flip !== h.flip, m = this.view(f) === f.id ? 1 : -1; return [f.u + (sw ? b : a) * m - p[0], f.v + (sw ? a : b) * m - p[1]]; };
     const A = shift(c.from, c.line[0]), B = shift(c.to, c.line[n - 1]); if (![...A, ...B].some(v => Math.abs(v) > .001)) return c.line;
     const len = [0]; for (let i = 1; i < n; i++) len.push(len[i - 1] + Math.hypot(...c.line[i].map((v, j) => v - c.line[i - 1][j])));
     const L = len[n - 1];
@@ -456,7 +474,7 @@ export class IsoRoom {
         this.places[w.key] = { side: n.side, along: n.along, height: n.height }; this.dirty = true;
       } else if (p.drag) {
         const a = project(p.drag.u, p.drag.v), [u, v] = unproject(a[0] + dx, a[1] + dy), n = this.settle({ ...p.drag, u, v });
-        this.places[n.key] = { u: n.u, v: n.v, flip: n.flip ? 1 : 0 }; p.bad = this.clash(n) > Math.max(.2, p.start + .01); this.dirty = true;
+        this.places[n.key] = keep(n); p.bad = this.clash(n) > Math.max(.2, p.start + .01); this.dirty = true;
       } else { this.cam = [p.cam[0] - dx, p.cam[1] - dy]; this.clampCam(); }
     });
     const end = e => {

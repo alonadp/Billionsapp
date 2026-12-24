@@ -45,3 +45,13 @@ def test_garage_things_keep_their_size_when_they_are_in_the_shop():
             assert "kind" in it and round(it["width"] * 2 / 3) == 178
         else:
             assert "kind" not in it, f["id"]
+
+
+def test_furniture_turns_all_four_ways():
+    """У вещей с передом и спинкой есть вид сзади той же ширины опоры, иначе диван не развернуть к телевизору."""
+    same = {"shelf_rare", "shelf_legendary", "stand_common"}          # одинаковы с обеих сторон
+    for i in DATA["items"]:
+        if i.get("kind") in ("sofa", "armchair", "tv", "kitchen", "fridge", "bed", "desk", "chair", "shelf", "wardrobe", "stand", "speaker") and i["id"] not in same:
+            b = i["back"]; assert b["face"] in "uv" and all((ROOMS / f).is_file() for f in (b["image"], b["shadow"]["image"])), i["id"]
+            foot = lambda q: q["width"] * (q["ground"]["corners"][1][0] - q["ground"]["corners"][3][0] if q["ground"]["shape"] == "box" else q["ground"]["base"])
+            assert abs(foot(b) / foot(i) - 1) < .1, i["id"]

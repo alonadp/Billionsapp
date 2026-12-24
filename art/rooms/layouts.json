@@ -38,7 +38,41 @@
     "pad": 0.1891
    },
    "kind": "bed",
-   "stars": 15
+   "stars": 15,
+   "back": {
+    "face": "u",
+    "width": 342,
+    "image": "layers/bed_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4993,
+      0.6071
+     ],
+     "corners": [
+      [
+       0.3543,
+       0.216
+      ],
+      [
+       0.9974,
+       0.7211
+      ],
+      [
+       0.6444,
+       0.9983
+      ],
+      [
+       0.0013,
+       0.4932
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/bed_common_back_shadow.webp",
+     "pad": 0.1903
+    }
+   }
   },
   {
    "id": "bed_rare",
@@ -78,7 +112,41 @@
     "pad": 0.1908
    },
    "kind": "bed",
-   "stars": 100
+   "stars": 100,
+   "back": {
+    "face": "u",
+    "width": 333,
+    "image": "layers/bed_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.498,
+      0.6084
+     ],
+     "corners": [
+      [
+       0.3534,
+       0.2202
+      ],
+      [
+       0.9948,
+       0.7227
+      ],
+      [
+       0.6427,
+       0.9966
+      ],
+      [
+       0.0013,
+       0.4941
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/bed_rare_back_shadow.webp",
+     "pad": 0.1911
+    }
+   }
   },
   {
    "id": "bed_legendary",
@@ -118,7 +186,41 @@
     "pad": 0.1913
    },
    "kind": "bed",
-   "stars": 350
+   "stars": 350,
+   "back": {
+    "face": "u",
+    "width": 331,
+    "image": "layers/bed_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4974,
+      0.6128
+     ],
+     "corners": [
+      [
+       0.3208,
+       0.2272
+      ],
+      [
+       0.9935,
+       0.7496
+      ],
+      [
+       0.674,
+       0.9983
+      ],
+      [
+       0.0013,
+       0.476
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/bed_legendary_back_shadow.webp",
+     "pad": 0.1896
+    }
+   }
   },
   {
    "id": "desk_common",
@@ -158,7 +260,41 @@
     "pad": 0.1945
    },
    "kind": "desk",
-   "stars": 15
+   "stars": 15,
+   "back": {
+    "face": "u",
+    "width": 265,
+    "image": "layers/desk_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4993,
+      0.682
+     ],
+     "corners": [
+      [
+       0.6658,
+       0.3654
+      ],
+      [
+       0.9974,
+       0.5742
+      ],
+      [
+       0.3329,
+       0.9986
+      ],
+      [
+       0.0013,
+       0.7898
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/desk_common_back_shadow.webp",
+     "pad": 0.1908
+    }
+   }
   },
   {
    "id": "desk_rare",
@@ -198,7 +334,41 @@
     "pad": 0.1977
    },
    "kind": "desk",
-   "stars": 120
+   "stars": 120,
+   "back": {
+    "face": "u",
+    "width": 258,
+    "image": "layers/desk_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4987,
+      0.7335
+     ],
+     "corners": [
+      [
+       0.6595,
+       0.4682
+      ],
+      [
+       0.9946,
+       0.6482
+      ],
+      [
+       0.3378,
+       0.9988
+      ],
+      [
+       0.0027,
+       0.8188
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/desk_rare_back_shadow.webp",
+     "pad": 0.193
+    }
+   }
   },
   {
    "id": "desk_legendary",
@@ -238,7 +408,41 @@
     "pad": 0.198
    },
    "kind": "desk",
-   "stars": 400
+   "stars": 400,
+   "back": {
+    "face": "u",
+    "width": 256,
+    "image": "layers/desk_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4974,
+      0.7148
+     ],
+     "corners": [
+      [
+       0.6723,
+       0.4309
+      ],
+      [
+       0.9922,
+       0.6136
+      ],
+      [
+       0.3225,
+       0.9988
+      ],
+      [
+       0.0026,
+       0.816
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/desk_legendary_back_shadow.webp",
+     "pad": 0.1906
+    }
+   }
   },
   {
    "id": "miner_rare",
@@ -337,7 +541,24 @@
     "pad": 0.5486
    },
    "kind": "chair",
-   "stars": 8
+   "stars": 8,
+   "back": {
+    "face": "v",
+    "width": 132,
+    "image": "layers/chair_common_back.webp",
+    "ground": {
+     "shape": "round",
+     "foot": [
+      0.5076,
+      0.8153
+     ],
+     "base": 0.9798
+    },
+    "shadow": {
+     "image": "layers/chair_common_back_shadow.webp",
+     "pad": 0.5707
+    }
+   }
   },
   {
    "id": "chair_rare",
@@ -360,7 +581,24 @@
     "pad": 0.558
    },
    "kind": "chair",
-   "stars": 60
+   "stars": 60,
+   "back": {
+    "face": "v",
+    "width": 143,
+    "image": "layers/chair_rare_back.webp",
+    "ground": {
+     "shape": "round",
+     "foot": [
+      0.5501,
+      0.8152
+     ],
+     "base": 0.8951
+    },
+    "shadow": {
+     "image": "layers/chair_rare_back_shadow.webp",
+     "pad": 0.5315
+    }
+   }
   },
   {
    "id": "chair_legendary",
@@ -383,7 +621,24 @@
     "pad": 0.5319
    },
    "kind": "chair",
-   "stars": 220
+   "stars": 220,
+   "back": {
+    "face": "v",
+    "width": 160,
+    "image": "layers/chair_legendary_back.webp",
+    "ground": {
+     "shape": "round",
+     "foot": [
+      0.5531,
+      0.8221
+     ],
+     "base": 0.8479
+    },
+    "shadow": {
+     "image": "layers/chair_legendary_back_shadow.webp",
+     "pad": 0.5104
+    }
+   }
   },
   {
    "id": "shelf_common",
@@ -423,7 +678,41 @@
     "pad": 0.1994
    },
    "kind": "shelf",
-   "stars": 10
+   "stars": 10,
+   "back": {
+    "face": "v",
+    "width": 210,
+    "image": "layers/shelf_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4992,
+      0.7493
+     ],
+     "corners": [
+      [
+       0.2556,
+       0.5
+      ],
+      [
+       0.9952,
+       0.8707
+      ],
+      [
+       0.7428,
+       0.9987
+      ],
+      [
+       0.0032,
+       0.628
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/shelf_common_back_shadow.webp",
+     "pad": 0.2061
+    }
+   }
   },
   {
    "id": "shelf_rare",
@@ -583,7 +872,41 @@
     "pad": 0.2009
    },
    "kind": "stand",
-   "stars": 40
+   "stars": 40,
+   "back": {
+    "face": "u",
+    "width": 117,
+    "image": "layers/stand_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4986,
+      0.7337
+     ],
+     "corners": [
+      [
+       0.5071,
+       0.4698
+      ],
+      [
+       0.9915,
+       0.7286
+      ],
+      [
+       0.49,
+       0.9975
+      ],
+      [
+       0.0057,
+       0.7387
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/stand_rare_back_shadow.webp",
+     "pad": 0.2735
+    }
+   }
   },
   {
    "id": "stand_legendary",
@@ -623,7 +946,41 @@
     "pad": 0.2024
    },
    "kind": "stand",
-   "stars": 150
+   "stars": 150,
+   "back": {
+    "face": "u",
+    "width": 115,
+    "image": "layers/stand_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4942,
+      0.7369
+     ],
+     "corners": [
+      [
+       0.5043,
+       0.4763
+      ],
+      [
+       0.9884,
+       0.7307
+      ],
+      [
+       0.4841,
+       0.9975
+      ],
+      [
+       0.0,
+       0.7431
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/stand_legendary_back_shadow.webp",
+     "pad": 0.2754
+    }
+   }
   },
   {
    "id": "rug_rare",
@@ -799,7 +1156,41 @@
     "pad": 0.2814
    },
    "kind": "speaker",
-   "stars": 60
+   "stars": 60,
+   "back": {
+    "face": "v",
+    "width": 84,
+    "image": "layers/speaker_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.504,
+      0.868
+     ],
+     "corners": [
+      [
+       0.4563,
+       0.7377
+      ],
+      [
+       0.9841,
+       0.882
+      ],
+      [
+       0.5516,
+       0.9982
+      ],
+      [
+       0.0238,
+       0.8539
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/speaker_rare_back_shadow.webp",
+     "pad": 0.3333
+    }
+   }
   },
   {
    "id": "speaker_legendary",
@@ -839,7 +1230,41 @@
     "pad": 0.2831
    },
    "kind": "speaker",
-   "stars": 200
+   "stars": 200,
+   "back": {
+    "face": "v",
+    "width": 83,
+    "image": "layers/speaker_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5,
+      0.866
+     ],
+     "corners": [
+      [
+       0.4418,
+       0.7354
+      ],
+      [
+       0.992,
+       0.8818
+      ],
+      [
+       0.5582,
+       0.9965
+      ],
+      [
+       0.008,
+       0.8501
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/speaker_legendary_back_shadow.webp",
+     "pad": 0.3373
+    }
+   }
   },
   {
    "id": "cat_tabby",
@@ -2059,7 +2484,41 @@
     "pad": 0.221
    },
    "kind": "desk",
-   "stars": 15
+   "stars": 15,
+   "back": {
+    "face": "v",
+    "width": 258,
+    "image": "layers/desk_garage_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.502,
+      0.6957
+     ],
+     "corners": [
+      [
+       0.3171,
+       0.3927
+      ],
+      [
+       0.9842,
+       0.8125
+      ],
+      [
+       0.6868,
+       0.9986
+      ],
+      [
+       0.0197,
+       0.5788
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/desk_garage_back_shadow.webp",
+     "pad": 0.1908
+    }
+   }
   },
   {
    "id": "chair_garage",
@@ -2649,7 +3108,41 @@
     "pad": 0.1891
    },
    "kind": "sofa",
-   "stars": 15
+   "stars": 15,
+   "back": {
+    "face": "u",
+    "width": 322,
+    "image": "layers/sofa_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4955,
+      0.652
+     ],
+     "corners": [
+      [
+       0.6554,
+       0.3056
+      ],
+      [
+       0.9663,
+       0.5345
+      ],
+      [
+       0.3355,
+       0.9984
+      ],
+      [
+       0.0246,
+       0.7696
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/sofa_common_back_shadow.webp",
+     "pad": 0.1904
+    }
+   }
   },
   {
    "id": "sofa_neon2",
@@ -2689,7 +3182,41 @@
     "pad": 0.1903
    },
    "kind": "sofa",
-   "stars": 90
+   "stars": 90,
+   "back": {
+    "face": "u",
+    "width": 324,
+    "image": "layers/sofa_neon2_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4967,
+      0.7
+     ],
+     "corners": [
+      [
+       0.6527,
+       0.4014
+      ],
+      [
+       0.962,
+       0.5945
+      ],
+      [
+       0.3408,
+       0.9986
+      ],
+      [
+       0.0315,
+       0.8055
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/sofa_neon2_back_shadow.webp",
+     "pad": 0.1913
+    }
+   }
   },
   {
    "id": "sofa_legendary",
@@ -2729,7 +3256,41 @@
     "pad": 0.1861
    },
    "kind": "sofa",
-   "stars": 350
+   "stars": 350,
+   "back": {
+    "face": "u",
+    "width": 304,
+    "image": "layers/sofa_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.502,
+      0.6699
+     ],
+     "corners": [
+      [
+       0.6759,
+       0.3412
+      ],
+      [
+       0.9816,
+       0.5495
+      ],
+      [
+       0.3281,
+       0.9985
+      ],
+      [
+       0.0223,
+       0.7903
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/sofa_legendary_back_shadow.webp",
+     "pad": 0.1903
+    }
+   }
   },
   {
    "id": "tv_common",
@@ -2769,7 +3330,41 @@
     "pad": 0.2096
    },
    "kind": "tv",
-   "stars": 15
+   "stars": 15,
+   "back": {
+    "face": "u",
+    "width": 201,
+    "image": "layers/tv_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4992,
+      0.7077
+     ],
+     "corners": [
+      [
+       0.7114,
+       0.4169
+      ],
+      [
+       0.9967,
+       0.5847
+      ],
+      [
+       0.2869,
+       0.9984
+      ],
+      [
+       0.0017,
+       0.8307
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/tv_common_back_shadow.webp",
+     "pad": 0.209
+    }
+   }
   },
   {
    "id": "tv_rare",
@@ -2809,7 +3404,41 @@
     "pad": 0.2071
    },
    "kind": "tv",
-   "stars": 120
+   "stars": 120,
+   "back": {
+    "face": "u",
+    "width": 233,
+    "image": "layers/tv_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4992,
+      0.7442
+     ],
+     "corners": [
+      [
+       0.8083,
+       0.4897
+      ],
+      [
+       0.9954,
+       0.5863
+      ],
+      [
+       0.1902,
+       0.9987
+      ],
+      [
+       0.0031,
+       0.9021
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/tv_rare_back_shadow.webp",
+     "pad": 0.2025
+    }
+   }
   },
   {
    "id": "tv_legendary",
@@ -2849,7 +3478,41 @@
     "pad": 0.2065
    },
    "kind": "tv",
-   "stars": 400
+   "stars": 400,
+   "back": {
+    "face": "u",
+    "width": 234,
+    "image": "layers/tv_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4992,
+      0.7478
+     ],
+     "corners": [
+      [
+       0.807,
+       0.4968
+      ],
+      [
+       0.997,
+       0.5927
+      ],
+      [
+       0.1915,
+       0.9987
+      ],
+      [
+       0.0015,
+       0.9029
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/tv_legendary_back_shadow.webp",
+     "pad": 0.2021
+    }
+   }
   },
   {
    "id": "kitchen_common",
@@ -2889,7 +3552,41 @@
     "pad": 0.191
    },
    "kind": "kitchen",
-   "stars": 20
+   "stars": 20,
+   "back": {
+    "face": "u",
+    "width": 289,
+    "image": "layers/kitchen_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4993,
+      0.679
+     ],
+     "corners": [
+      [
+       0.7598,
+       0.3593
+      ],
+      [
+       0.9961,
+       0.5111
+      ],
+      [
+       0.2388,
+       0.9986
+      ],
+      [
+       0.0026,
+       0.8468
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/kitchen_common_back_shadow.webp",
+     "pad": 0.1903
+    }
+   }
   },
   {
    "id": "kitchen_rare",
@@ -2929,7 +3626,41 @@
     "pad": 0.191
    },
    "kind": "kitchen",
-   "stars": 140
+   "stars": 140,
+   "back": {
+    "face": "u",
+    "width": 288,
+    "image": "layers/kitchen_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5,
+      0.6773
+     ],
+     "corners": [
+      [
+       0.7658,
+       0.3573
+      ],
+      [
+       0.9987,
+       0.5069
+      ],
+      [
+       0.2342,
+       0.9972
+      ],
+      [
+       0.0013,
+       0.8476
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/kitchen_rare_back_shadow.webp",
+     "pad": 0.1908
+    }
+   }
   },
   {
    "id": "kitchen_legendary",
@@ -2969,7 +3700,41 @@
     "pad": 0.1913
    },
    "kind": "kitchen",
-   "stars": 450
+   "stars": 450,
+   "back": {
+    "face": "u",
+    "width": 287,
+    "image": "layers/kitchen_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5,
+      0.6778
+     ],
+     "corners": [
+      [
+       0.7576,
+       0.3583
+      ],
+      [
+       0.9987,
+       0.5125
+      ],
+      [
+       0.2424,
+       0.9972
+      ],
+      [
+       0.0013,
+       0.8431
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/kitchen_legendary_back_shadow.webp",
+     "pad": 0.191
+    }
+   }
   },
   {
    "id": "fridge_common",
@@ -3009,7 +3774,41 @@
     "pad": 0.2577
    },
    "kind": "fridge",
-   "stars": 12
+   "stars": 12,
+   "back": {
+    "face": "u",
+    "width": 143,
+    "image": "layers/fridge_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5052,
+      0.8557
+     ],
+     "corners": [
+      [
+       0.5429,
+       0.7139
+      ],
+      [
+       0.987,
+       0.8444
+      ],
+      [
+       0.4675,
+       0.9975
+      ],
+      [
+       0.0234,
+       0.867
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/fridge_common_back_shadow.webp",
+     "pad": 0.2597
+    }
+   }
   },
   {
    "id": "fridge_rare",
@@ -3049,7 +3848,41 @@
     "pad": 0.267
    },
    "kind": "fridge",
-   "stars": 90
+   "stars": 90,
+   "back": {
+    "face": "v",
+    "width": 138,
+    "image": "layers/fridge_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4987,
+      0.8456
+     ],
+     "corners": [
+      [
+       0.5198,
+       0.6938
+      ],
+      [
+       0.9974,
+       0.8384
+      ],
+      [
+       0.4776,
+       0.9974
+      ],
+      [
+       0.0,
+       0.8528
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/fridge_rare_back_shadow.webp",
+     "pad": 0.2612
+    }
+   }
   },
   {
    "id": "fridge_legendary",
@@ -3089,7 +3922,41 @@
     "pad": 0.2619
    },
    "kind": "fridge",
-   "stars": 300
+   "stars": 300,
+   "back": {
+    "face": "u",
+    "width": 143,
+    "image": "layers/fridge_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4988,
+      0.8461
+     ],
+     "corners": [
+      [
+       0.5087,
+       0.6946
+      ],
+      [
+       0.9926,
+       0.8436
+      ],
+      [
+       0.4888,
+       0.9975
+      ],
+      [
+       0.005,
+       0.8486
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/fridge_legendary_back_shadow.webp",
+     "pad": 0.2531
+    }
+   }
   },
   {
    "id": "dining_common",
@@ -3405,7 +4272,41 @@
     "pad": 0.2126
    },
    "kind": "armchair",
-   "stars": 10
+   "stars": 10,
+   "back": {
+    "face": "u",
+    "width": 208,
+    "image": "layers/armchair_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4992,
+      0.7158
+     ],
+     "corners": [
+      [
+       0.5208,
+       0.4332
+      ],
+      [
+       0.9551,
+       0.702
+      ],
+      [
+       0.4776,
+       0.9984
+      ],
+      [
+       0.0433,
+       0.7296
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/armchair_common_back_shadow.webp",
+     "pad": 0.2067
+    }
+   }
   },
   {
    "id": "armchair_rare",
@@ -3445,7 +4346,41 @@
     "pad": 0.2126
    },
    "kind": "armchair",
-   "stars": 60
+   "stars": 60,
+   "back": {
+    "face": "u",
+    "width": 202,
+    "image": "layers/armchair_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5116,
+      0.7098
+     ],
+     "corners": [
+      [
+       0.5264,
+       0.4229
+      ],
+      [
+       0.9818,
+       0.7015
+      ],
+      [
+       0.4967,
+       0.9967
+      ],
+      [
+       0.0413,
+       0.7181
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/armchair_rare_back_shadow.webp",
+     "pad": 0.2096
+    }
+   }
   },
   {
    "id": "armchair_legendary",
@@ -3485,7 +4420,41 @@
     "pad": 0.2126
    },
    "kind": "armchair",
-   "stars": 220
+   "stars": 220,
+   "back": {
+    "face": "u",
+    "width": 192,
+    "image": "layers/armchair_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4957,
+      0.7137
+     ],
+     "corners": [
+      [
+       0.5017,
+       0.4291
+      ],
+      [
+       0.9653,
+       0.7093
+      ],
+      [
+       0.4896,
+       0.9983
+      ],
+      [
+       0.026,
+       0.718
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/armchair_legendary_back_shadow.webp",
+     "pad": 0.2135
+    }
+   }
   },
   {
    "id": "arcade_rare",
@@ -3525,7 +4494,41 @@
     "pad": 0.2569
    },
    "kind": "fun",
-   "stars": 110
+   "stars": 110,
+   "back": {
+    "face": "u",
+    "width": 160,
+    "image": "layers/arcade_rare_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4989,
+      0.8266
+     ],
+     "corners": [
+      [
+       0.4656,
+       0.6545
+      ],
+      [
+       0.9931,
+       0.839
+      ],
+      [
+       0.5321,
+       0.9987
+      ],
+      [
+       0.0046,
+       0.8141
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/arcade_rare_back_shadow.webp",
+     "pad": 0.2431
+    }
+   }
   },
   {
    "id": "aquarium_rare",
@@ -3605,7 +4608,41 @@
     "pad": 0.241
    },
    "kind": "wardrobe",
-   "stars": 12
+   "stars": 12,
+   "back": {
+    "face": "u",
+    "width": 202,
+    "image": "layers/wardrobe_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4968,
+      0.8239
+     ],
+     "corners": [
+      [
+       0.6539,
+       0.6503
+      ],
+      [
+       0.9766,
+       0.7664
+      ],
+      [
+       0.3397,
+       0.9975
+      ],
+      [
+       0.017,
+       0.8813
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/wardrobe_common_back_shadow.webp",
+     "pad": 0.2357
+    }
+   }
   },
   {
    "id": "wardrobe_legendary",
@@ -3645,7 +4682,41 @@
     "pad": 0.2431
    },
    "kind": "wardrobe",
-   "stars": 260
+   "stars": 260,
+   "back": {
+    "face": "u",
+    "width": 200,
+    "image": "layers/wardrobe_legendary_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.5021,
+      0.8148
+     ],
+     "corners": [
+      [
+       0.6779,
+       0.631
+      ],
+      [
+       0.9958,
+       0.7497
+      ],
+      [
+       0.3263,
+       0.9987
+      ],
+      [
+       0.0084,
+       0.88
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/wardrobe_legendary_back_shadow.webp",
+     "pad": 0.2337
+    }
+   }
   },
   {
    "id": "washer_common",
@@ -3685,7 +4756,41 @@
     "pad": 0.2584
    },
    "kind": "fun",
-   "stars": 10
+   "stars": 10,
+   "back": {
+    "face": "u",
+    "width": 128,
+    "image": "layers/washer_common_back.webp",
+    "ground": {
+     "shape": "box",
+     "foot": [
+      0.4974,
+      0.7679
+     ],
+     "corners": [
+      [
+       0.513,
+       0.5377
+      ],
+      [
+       0.9948,
+       0.7599
+      ],
+      [
+       0.4818,
+       0.998
+      ],
+      [
+       0.0,
+       0.7758
+      ]
+     ]
+    },
+    "shadow": {
+     "image": "layers/washer_common_back_shadow.webp",
+     "pad": 0.2604
+    }
+   }
   },
   {
    "id": "rug_common",
